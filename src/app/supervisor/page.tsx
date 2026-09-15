@@ -29,7 +29,7 @@ export default async function SupervisorPage() {
         description={t("supervisor.signedInAs", { displayName: user.displayName })}
         actions={
           <div className="flex items-center gap-2">
-            <LocaleSwitcher size="sm" className="border border-border/70 rounded-full" />
+            <LocaleSwitcher size="sm" />
             <form action={logoutAction}>
               <Button type="submit" variant="outline" size="sm">
                 {t("common.logOut")}

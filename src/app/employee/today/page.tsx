@@ -136,7 +136,7 @@ export default async function EmployeeTodayPage() {
         description={t("employee.today.description", { displayName: user.displayName, farmDate })}
         actions={
           <div className="flex items-center gap-2">
-            <LocaleSwitcher size="sm" className="border border-border/70 rounded-full" />
+            <LocaleSwitcher size="sm" />
             <ThemeToggle size="sm" className="border border-border/70" />
             <form action={logoutAction}>
               <Button type="submit" variant="outline" size="sm">

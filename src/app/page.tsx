@@ -16,7 +16,7 @@ export default async function Home() {
   return (
     <PageShell>
       <div className="flex justify-end gap-2">
-        <LocaleSwitcher size="sm" className="glass-panel rounded-full" />
+        <LocaleSwitcher size="sm" />
         <ThemeToggle size="sm" className="glass-panel rounded-full" />
       </div>
       <Panel strong className="animate-rise">

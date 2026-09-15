@@ -25,7 +25,7 @@ export default async function LoginPage() {
   return (
     <PageShell width="wide">
       <div className="flex justify-end gap-2">
-        <LocaleSwitcher size="sm" className="glass-panel rounded-full" />
+        <LocaleSwitcher size="sm" />
         <ThemeToggle size="sm" className="glass-panel rounded-full" />
       </div>
       <div className="grid items-stretch gap-6 md:grid-cols-2 lg:gap-8">

@@ -40,7 +40,11 @@
     "locations": "Locations",
     "employees": "Employees",
     "cows": "Cows",
-    "employeeToday": "Employee Today"
+    "employeeToday": "Employee Today",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "more": "More"
   },
   "home": {
     "tagline": "Farm operations, tracked with clarity.",

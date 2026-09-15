@@ -265,10 +265,26 @@ a {
 }
 
 /* Native select dropdown list colors (OS chrome still varies) */
-select.field-control,
-select.field-control option {
+select.field-control {
   color: hsl(var(--foreground));
   background-color: hsl(var(--card));
+}
+
+select.field-control option,
+select.field-control optgroup {
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--card));
+}
+
+.dark select.field-control option,
+.dark select.field-control optgroup {
+  color: hsl(48 100% 96%);
+  background-color: hsl(0 0% 10%);
+}
+
+select.field-control option:checked,
+select.field-control option:hover {
+  background-color: hsl(var(--secondary));
 }
 
 select.field-control option:disabled {

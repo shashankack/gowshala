@@ -40,7 +40,11 @@
     "locations": "स्थान",
     "employees": "कर्मचारी",
     "cows": "गाय",
-    "employeeToday": "आज — कर्मचारी"
+    "employeeToday": "आज — कर्मचारी",
+    "menu": "मेनू",
+    "openMenu": "मेनू खोलें",
+    "closeMenu": "मेनू बंद करें",
+    "more": "और"
   },
   "home": {
     "tagline": "फार्म का काम, साफ़-साफ़ दर्ज।",
