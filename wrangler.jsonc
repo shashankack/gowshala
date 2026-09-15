@@ -27,7 +27,8 @@
 	},
 	"upload_source_maps": true,
 	"vars": {
-		"FARM_TIMEZONE": "Asia/Kolkata"
+		"FARM_TIMEZONE": "Asia/Kolkata",
+		"EMPLOYEE_UI_DEV_BYPASS": "false"
 	},
 	"d1_databases": [
 		{

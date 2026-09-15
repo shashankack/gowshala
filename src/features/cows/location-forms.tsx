@@ -15,16 +15,16 @@ export function CreateLocationForm() {
   return (
     <form action={action} className="grid gap-3 sm:grid-cols-2">
       <div className="space-y-2 sm:col-span-2">
-        <Label htmlFor="name">Name</Label>
-        <Input id="name" name="name" required placeholder="Main Cow Shed" />
+        <Label htmlFor="name">Shed / area name</Label>
+        <Input id="name" name="name" required placeholder="e.g. Main cow shed" />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="code">Code</Label>
-        <Input id="code" name="code" placeholder="MCS" />
+        <Label htmlFor="code">Short code (optional)</Label>
+        <Input id="code" name="code" placeholder="e.g. MCS" />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="description">Description</Label>
-        <Input id="description" name="description" />
+        <Label htmlFor="description">Note (optional)</Label>
+        <Input id="description" name="description" placeholder="e.g. Near the entrance gate" />
       </div>
       {state.error ? <p className="text-sm text-destructive sm:col-span-2">{state.error}</p> : null}
       {state.success ? <p className="text-sm text-muted-foreground sm:col-span-2">{state.success}</p> : null}

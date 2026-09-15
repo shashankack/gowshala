@@ -1,7 +1,10 @@
 import { redirect } from "next/navigation";
 
-import { AdminLoginForm, EmployeeLoginForm } from "@/features/auth/login-forms";
+import { AdminLoginForm } from "@/features/auth/login-forms";
+import { EmployeeLoginSection } from "@/features/auth/employee-login-section";
 import { PageShell, Panel } from "@/components/layout/page-shell";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { isEmployeeUiDevBypass } from "@/lib/env/runtime";
 import { getSessionUser } from "@/server/auth/session";
 import { getUserRoles } from "@/server/permissions/check";
 
@@ -14,8 +17,13 @@ export default async function LoginPage() {
     redirect("/employee/today");
   }
 
+  const bypass = isEmployeeUiDevBypass();
+
   return (
     <PageShell width="wide">
+      <div className="flex justify-end">
+        <ThemeToggle size="sm" className="glass-panel rounded-full" />
+      </div>
       <div className="grid items-stretch gap-6 md:grid-cols-2 lg:gap-8">
         <Panel strong className="flex flex-col justify-center animate-rise min-h-[280px] md:min-h-[420px]">
           <div className="space-y-5">
@@ -24,7 +32,8 @@ export default async function LoginPage() {
               Sign in to the farm system
             </h1>
             <p className="max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Admins use email and password. Field staff use employee code or phone with a PIN.
+              Admins can sign in on desktop. Employees must use a real mobile phone
+              {bypass ? " (dev bypass is on)." : "."}
             </p>
           </div>
         </Panel>
@@ -37,13 +46,8 @@ export default async function LoginPage() {
             </div>
             <AdminLoginForm />
           </div>
-          <div className="border-t border-border/70 pt-8 space-y-4">
-            <div className="space-y-1">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary/80">Employee</p>
-              <h2 className="font-display text-xl font-semibold">PIN access</h2>
-            </div>
-            <EmployeeLoginForm />
-          </div>
+
+          <EmployeeLoginSection devBypass={bypass} />
         </Panel>
       </div>
     </PageShell>

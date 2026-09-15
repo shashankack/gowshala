@@ -1,10 +1,13 @@
 "use server";
 
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
 import { loginWithEmailPassword, loginWithEmployeePin } from "@/server/auth/login";
 import { destroySession } from "@/server/auth/session";
+import { isEmployeeUiDevBypass } from "@/lib/env/runtime";
+import { isMobileUserAgent } from "@/lib/utils/mobile";
 import { getUserRoles } from "@/server/permissions/check";
 
 const adminSchema = z.object({
@@ -49,6 +52,11 @@ export async function employeeLoginAction(
   _prev: AuthActionState,
   formData: FormData,
 ): Promise<AuthActionState> {
+  const hdrs = await headers();
+  if (!isEmployeeUiDevBypass() && !isMobileUserAgent(hdrs.get("user-agent"))) {
+    return { error: "Employee login is only allowed from a mobile phone." };
+  }
+
   const parsed = employeeSchema.safeParse({
     identifier: formData.get("identifier"),
     pin: formData.get("pin"),

@@ -1,6 +1,8 @@
 import { z } from "zod";
 
 import { loginWithEmailPassword, loginWithEmployeePin } from "@/server/auth/login";
+import { isEmployeeUiDevBypass } from "@/lib/env/runtime";
+import { isMobileUserAgent } from "@/lib/utils/mobile";
 import { getUserRoles } from "@/server/permissions/check";
 
 const bodySchema = z.discriminatedUnion("mode", [
@@ -27,6 +29,17 @@ export async function POST(request: Request) {
   const parsed = bodySchema.safeParse(json);
   if (!parsed.success) {
     return Response.json({ error: "Invalid credentials payload" }, { status: 400 });
+  }
+
+  if (
+    parsed.data.mode === "employee" &&
+    !isEmployeeUiDevBypass() &&
+    !isMobileUserAgent(request.headers.get("user-agent"))
+  ) {
+    return Response.json(
+      { error: "Employee login is only allowed from a mobile phone." },
+      { status: 403 },
+    );
   }
 
   try {

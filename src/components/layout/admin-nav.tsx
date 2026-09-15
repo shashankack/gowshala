@@ -3,13 +3,20 @@
 import type { ComponentType } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Beef, LayoutDashboard, LogOut, MapPin, Users } from "lucide-react";
+import { ClipboardList, LayoutDashboard, LogOut, MapPin, Milk, Users } from "lucide-react";
 
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { logoutAction } from "@/features/auth/actions";
 import { cn } from "@/lib/utils";
 
 const links = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard, match: (path: string) => path === "/admin" },
+  {
+    href: "/admin/tasks",
+    label: "Tasks",
+    icon: ClipboardList,
+    match: (path: string) => path.startsWith("/admin/tasks"),
+  },
   {
     href: "/admin/locations",
     label: "Locations",
@@ -25,7 +32,7 @@ const links = [
   {
     href: "/admin/cows",
     label: "Cows",
-    icon: Beef,
+    icon: Milk,
     match: (path: string) => path.startsWith("/admin/cows"),
   },
 ];
@@ -110,6 +117,7 @@ export function AdminNav() {
             />
           ))}
           <div className="mx-1 h-6 w-px bg-border/80" />
+          <ThemeToggle />
           <form action={logoutAction}>
             <button
               type="submit"
@@ -138,6 +146,7 @@ export function AdminNav() {
               layout="mobile"
             />
           ))}
+          <ThemeToggle size="nav" />
           <form action={logoutAction} className="flex flex-1">
             <button
               type="submit"

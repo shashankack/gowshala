@@ -4,3 +4,11 @@ export { permissions, rolePermissions, roles, userRoles } from "./rbac";
 export { authRateLimits, sessions } from "./auth";
 export { farmLocations } from "./locations";
 export { cowGroupMembers, cowGroups, cows, cowTagHistory } from "./cows";
+export {
+  taskAssignments,
+  taskCategories,
+  taskInstances,
+  taskScheduleRules,
+  taskTemplates,
+  taskTemplateVersions,
+} from "./tasks";

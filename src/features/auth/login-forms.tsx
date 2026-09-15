@@ -20,7 +20,14 @@ export function AdminLoginForm() {
     <form action={action} className="flex flex-col gap-4">
       <div className="space-y-2">
         <Label htmlFor="admin-email">Email</Label>
-        <Input id="admin-email" name="email" type="email" autoComplete="username" required />
+        <Input
+          id="admin-email"
+          name="email"
+          type="email"
+          autoComplete="username"
+          required
+          placeholder="e.g. admin@gowshala.local"
+        />
       </div>
       <div className="space-y-2">
         <Label htmlFor="admin-password">Password</Label>
@@ -31,6 +38,7 @@ export function AdminLoginForm() {
           autoComplete="current-password"
           required
           minLength={8}
+          placeholder="At least 8 characters"
         />
       </div>
       {state.error ? <p className="text-sm text-destructive">{state.error}</p> : null}
@@ -47,13 +55,13 @@ export function EmployeeLoginForm() {
   return (
     <form action={action} className="flex flex-col gap-4">
       <div className="space-y-2">
-        <Label htmlFor="employee-id">Employee code or phone</Label>
+        <Label htmlFor="employee-id">Your code or phone</Label>
         <Input
           id="employee-id"
           name="identifier"
           autoComplete="username"
           required
-          placeholder="EMP001"
+          placeholder="e.g. EMP001 or 9876543210"
         />
       </div>
       <div className="space-y-2">
@@ -68,6 +76,7 @@ export function EmployeeLoginForm() {
           pattern="\d{4,6}"
           minLength={4}
           maxLength={6}
+          placeholder="4–6 digit PIN"
         />
       </div>
       {state.error ? <p className="text-sm text-destructive">{state.error}</p> : null}

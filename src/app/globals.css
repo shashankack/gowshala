@@ -1,6 +1,48 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light — default tokens */
 :root {
+  --background: 40 8% 97%;
+  --foreground: 0 0% 10%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 10%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 10%;
+  --primary: 45 95% 42%;
+  --primary-foreground: 0 0% 8%;
+  --secondary: 40 12% 93%;
+  --secondary-foreground: 0 0% 18%;
+  --muted: 40 10% 92%;
+  --muted-foreground: 30 8% 40%;
+  --accent: 45 90% 48%;
+  --accent-foreground: 0 0% 8%;
+  --destructive: 0 72% 48%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 35 12% 84%;
+  --input: 35 12% 88%;
+  --ring: 45 95% 42%;
+  --radius: 0.875rem;
+  --glow: 45 95% 42%;
+  --panel: 0 0% 100% / 0.78;
+  --field-inset: 0 0% 100% / 0.55;
+  --scene-top: 40 10% 98%;
+  --scene-mid: 40 8% 95%;
+  --scene-bottom: 40 10% 97%;
+  --glass-from: 0 0% 100% / 0.82;
+  --glass-to: 40 20% 96% / 0.72;
+  --glass-border: 45 40% 40% / 0.2;
+  --glass-shadow: 30 20% 40% / 0.12;
+  --glass-strong-from: 0 0% 100% / 0.92;
+  --glass-strong-to: 40 16% 97% / 0.88;
+  --glass-strong-border: 45 55% 42% / 0.28;
+  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Dark */
+.dark {
   --background: 0 0% 4%;
   --foreground: 48 100% 96%;
   --card: 0 0% 7%;
@@ -20,11 +62,19 @@
   --border: 45 20% 18%;
   --input: 0 0% 14%;
   --ring: 48 100% 50%;
-  --radius: 0.875rem;
   --glow: 48 100% 50%;
   --panel: 0 0% 8% / 0.72;
-  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --field-inset: 0 0% 100% / 0.04;
+  --scene-top: 0 0% 5%;
+  --scene-mid: 0 0% 3.5%;
+  --scene-bottom: 0 0% 4.5%;
+  --glass-from: 0 0% 12% / 0.78;
+  --glass-to: 0 0% 6% / 0.62;
+  --glass-border: 48 40% 40% / 0.18;
+  --glass-shadow: 0 0% 0% / 0.45;
+  --glass-strong-from: 0 0% 14% / 0.88;
+  --glass-strong-to: 0 0% 7% / 0.78;
+  --glass-strong-border: 48 60% 45% / 0.22;
 }
 
 @theme inline {
@@ -59,8 +109,12 @@
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
   scroll-behavior: smooth;
+}
+
+html.dark {
+  color-scheme: dark;
 }
 
 body {
@@ -109,9 +163,9 @@ a {
   overflow-x: hidden;
   background: linear-gradient(
     180deg,
-    hsl(0 0% 5%),
-    hsl(0 0% 3.5%) 50%,
-    hsl(0 0% 4.5%)
+    hsl(var(--scene-top)),
+    hsl(var(--scene-mid)) 50%,
+    hsl(var(--scene-bottom))
   );
 }
 
@@ -148,36 +202,42 @@ a {
 }
 
 .glass-panel {
-  background: linear-gradient(
-    160deg,
-    hsl(0 0% 12% / 0.78),
-    hsl(0 0% 6% / 0.62)
-  );
-  border: 1px solid hsl(48 40% 40% / 0.18);
+  background: linear-gradient(160deg, hsl(var(--glass-from)), hsl(var(--glass-to)));
+  border: 1px solid hsl(var(--glass-border));
   box-shadow:
-    0 0 0 1px hsl(0 0% 100% / 0.03) inset,
-    0 24px 60px hsl(0 0% 0% / 0.45),
-    0 0 40px hsl(48 100% 50% / 0.04);
+    0 0 0 1px hsl(var(--field-inset)) inset,
+    0 24px 60px hsl(var(--glass-shadow)),
+    0 0 40px hsl(var(--glow) / 0.04);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
 
 .glass-panel-strong {
-  background: linear-gradient(
-    165deg,
-    hsl(0 0% 14% / 0.88),
-    hsl(0 0% 7% / 0.78)
-  );
-  border: 1px solid hsl(48 60% 45% / 0.22);
+  background: linear-gradient(165deg, hsl(var(--glass-strong-from)), hsl(var(--glass-strong-to)));
+  border: 1px solid hsl(var(--glass-strong-border));
   box-shadow:
-    0 0 0 1px hsl(48 100% 70% / 0.05) inset,
-    0 28px 70px hsl(0 0% 0% / 0.5),
-    0 0 60px hsl(48 100% 50% / 0.06);
+    0 0 0 1px hsl(var(--glow) / 0.05) inset,
+    0 28px 70px hsl(var(--glass-shadow)),
+    0 0 60px hsl(var(--glow) / 0.06);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
 }
 
 .brand-mark {
+  background: linear-gradient(
+    105deg,
+    hsl(48 100% 52%),
+    hsl(42 100% 42%),
+    hsl(48 100% 58%)
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 7s linear infinite;
+}
+
+.dark .brand-mark {
   background: linear-gradient(
     105deg,
     hsl(48 100% 62%),
@@ -187,8 +247,6 @@ a {
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
-  color: transparent;
-  animation: shimmer 7s linear infinite;
 }
 
 .stat-tile {
@@ -200,14 +258,21 @@ a {
 
 .stat-tile:hover {
   transform: translateY(-3px);
-  border-color: hsl(48 80% 50% / 0.35);
+  border-color: hsl(var(--glow) / 0.35);
   box-shadow:
-    0 16px 40px hsl(0 0% 0% / 0.35),
-    0 0 30px hsl(48 100% 50% / 0.08);
+    0 16px 40px hsl(var(--glass-shadow)),
+    0 0 30px hsl(var(--glow) / 0.08);
 }
 
-select {
-  color-scheme: dark;
+/* Native select dropdown list colors (OS chrome still varies) */
+select.field-control,
+select.field-control option {
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--card));
+}
+
+select.field-control option:disabled {
+  color: hsl(var(--muted-foreground));
 }
 
 @media (prefers-reduced-motion: reduce) {

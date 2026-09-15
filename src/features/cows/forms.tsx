@@ -5,6 +5,7 @@ import { useActionState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Select } from "@/components/ui/select";
 import {
   changeTagAction,
   createCowAction,
@@ -26,78 +27,58 @@ export function CreateCowForm({
   return (
     <form action={action} className="grid gap-3 sm:grid-cols-2">
       <div className="space-y-2">
-        <Label htmlFor="internalCode">Internal code</Label>
-        <Input id="internalCode" name="internalCode" required placeholder="COW-0001" />
+        <Label htmlFor="internalCode">Farm ID</Label>
+        <Input id="internalCode" name="internalCode" required placeholder="e.g. COW-0001" />
       </div>
       <div className="space-y-2">
         <Label htmlFor="name">Name</Label>
-        <Input id="name" name="name" required placeholder="Gauri" />
+        <Input id="name" name="name" required placeholder="e.g. Gauri" />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="tagNumber">Tag number</Label>
-        <Input id="tagNumber" name="tagNumber" placeholder="438721" />
+        <Label htmlFor="tagNumber">Ear tag (optional)</Label>
+        <Input id="tagNumber" name="tagNumber" placeholder="e.g. 438721" />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="breed">Breed</Label>
-        <Input id="breed" name="breed" placeholder="Gir" />
+        <Label htmlFor="breed">Breed (optional)</Label>
+        <Input id="breed" name="breed" placeholder="e.g. Gir, Sahiwal" />
       </div>
       <div className="space-y-2">
         <Label htmlFor="gender">Gender</Label>
-        <select
-          id="gender"
-          name="gender"
-          defaultValue="FEMALE"
-          className="flex h-11 w-full rounded-xl border border-border/80 bg-secondary/50 px-3.5 text-sm text-foreground"
-        >
+        <Select id="gender" name="gender" defaultValue="FEMALE">
           <option value="FEMALE">Female</option>
           <option value="MALE">Male</option>
-        </select>
+        </Select>
       </div>
       <div className="space-y-2">
         <Label htmlFor="locationId">Location</Label>
-        <select
-          id="locationId"
-          name="locationId"
-          className="flex h-11 w-full rounded-xl border border-border/80 bg-secondary/50 px-3.5 text-sm text-foreground"
-          defaultValue=""
-        >
-          <option value="">—</option>
+        <Select id="locationId" name="locationId" defaultValue="">
+          <option value="">Skip for now</option>
           {locations.map((loc) => (
             <option key={loc.id} value={loc.id}>
               {loc.name}
             </option>
           ))}
-        </select>
+        </Select>
       </div>
       <div className="space-y-2">
         <Label htmlFor="groupId">Group</Label>
-        <select
-          id="groupId"
-          name="groupId"
-          className="flex h-11 w-full rounded-xl border border-border/80 bg-secondary/50 px-3.5 text-sm text-foreground"
-          defaultValue=""
-        >
-          <option value="">—</option>
+        <Select id="groupId" name="groupId" defaultValue="">
+          <option value="">Skip for now</option>
           {groups.map((g) => (
             <option key={g.id} value={g.id}>
               {g.name}
             </option>
           ))}
-        </select>
+        </Select>
       </div>
       <div className="space-y-2">
         <Label htmlFor="lactationStatus">Lactation</Label>
-        <select
-          id="lactationStatus"
-          name="lactationStatus"
-          className="flex h-11 w-full rounded-xl border border-border/80 bg-secondary/50 px-3.5 text-sm text-foreground"
-          defaultValue=""
-        >
-          <option value="">—</option>
-          <option value="LACTATING">Lactating</option>
-          <option value="DRY">Dry</option>
-          <option value="HEIFER">Heifer</option>
-        </select>
+        <Select id="lactationStatus" name="lactationStatus" defaultValue="">
+          <option value="">Skip for now</option>
+          <option value="LACTATING">Lactating — milking</option>
+          <option value="DRY">Dry — not milking</option>
+          <option value="HEIFER">Heifer — young female</option>
+        </Select>
       </div>
       {state.error ? <p className="text-sm text-destructive sm:col-span-2">{state.error}</p> : null}
       {state.success ? <p className="text-sm text-muted-foreground sm:col-span-2">{state.success}</p> : null}
@@ -115,8 +96,16 @@ export function ChangeTagForm({ cowId, currentTag }: { cowId: string; currentTag
     <form action={action} className="flex flex-wrap items-end gap-2">
       <input type="hidden" name="cowId" value={cowId} />
       <div className="space-y-1">
-        <Label htmlFor={`tag-${cowId}`}>New tag (was {currentTag ?? "none"})</Label>
-        <Input id={`tag-${cowId}`} name="tagNumber" required className="w-36" />
+        <Label htmlFor={`tag-${cowId}`}>
+          New ear tag {currentTag ? `(was ${currentTag})` : "(none yet)"}
+        </Label>
+        <Input
+          id={`tag-${cowId}`}
+          name="tagNumber"
+          required
+          className="w-40"
+          placeholder="e.g. 438722"
+        />
       </div>
       <Button type="submit" size="sm" disabled={pending} variant="outline">
         Replace tag
@@ -134,11 +123,11 @@ export function CreateGroupForm() {
     <form action={action} className="grid gap-3 sm:grid-cols-2">
       <div className="space-y-2">
         <Label htmlFor="group-name">Group name</Label>
-        <Input id="group-name" name="name" required placeholder="Lactating" />
+        <Input id="group-name" name="name" required placeholder="e.g. Lactating herd" />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="group-code">Code</Label>
-        <Input id="group-code" name="code" placeholder="LACT" />
+        <Label htmlFor="group-code">Short code (optional)</Label>
+        <Input id="group-code" name="code" placeholder="e.g. LACT" />
       </div>
       {state.error ? <p className="text-sm text-destructive sm:col-span-2">{state.error}</p> : null}
       {state.success ? <p className="text-sm text-muted-foreground sm:col-span-2">{state.success}</p> : null}

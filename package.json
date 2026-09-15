@@ -42,12 +42,14 @@
 		"db:generate": "drizzle-kit generate",
 		"db:migrate:local": "wrangler d1 migrations apply gowshala --local",
 		"db:migrate:remote": "wrangler d1 migrations apply gowshala --remote",
-		"db:seed:local": "wrangler d1 execute gowshala --local --file=./scripts/seed.sql && wrangler d1 execute gowshala --local --file=./scripts/seed-users.sql && wrangler d1 execute gowshala --local --file=./scripts/seed-farm.sql",
-		"db:seed:remote": "wrangler d1 execute gowshala --remote --file=./scripts/seed.sql && wrangler d1 execute gowshala --remote --file=./scripts/seed-users.sql && wrangler d1 execute gowshala --remote --file=./scripts/seed-farm.sql",
+		"db:seed:local": "wrangler d1 execute gowshala --local --file=./scripts/seed.sql && wrangler d1 execute gowshala --local --file=./scripts/seed-users.sql && wrangler d1 execute gowshala --local --file=./scripts/seed-farm.sql && wrangler d1 execute gowshala --local --file=./scripts/seed-tasks.sql",
+		"db:seed:remote": "wrangler d1 execute gowshala --remote --file=./scripts/seed.sql && wrangler d1 execute gowshala --remote --file=./scripts/seed-users.sql && wrangler d1 execute gowshala --remote --file=./scripts/seed-farm.sql && wrangler d1 execute gowshala --remote --file=./scripts/seed-tasks.sql",
 		"db:seed-users:local": "wrangler d1 execute gowshala --local --file=./scripts/seed-users.sql",
 		"db:seed-users:remote": "wrangler d1 execute gowshala --remote --file=./scripts/seed-users.sql",
 		"db:seed-farm:local": "wrangler d1 execute gowshala --local --file=./scripts/seed-farm.sql",
 		"db:seed-farm:remote": "wrangler d1 execute gowshala --remote --file=./scripts/seed-farm.sql",
+		"db:seed-tasks:local": "wrangler d1 execute gowshala --local --file=./scripts/seed-tasks.sql",
+		"db:seed-tasks:remote": "wrangler d1 execute gowshala --remote --file=./scripts/seed-tasks.sql",
 		"db:studio": "drizzle-kit studio"
 	}
 }

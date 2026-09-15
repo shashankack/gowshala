@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/layout/empty-state";
 import { PageHeader, PageShell, Panel } from "@/components/layout/page-shell";
 import { toggleLocationAction } from "@/app/admin/locations/actions";
 import { CreateLocationForm } from "@/features/cows/location-forms";
@@ -30,7 +31,12 @@ export default async function LocationsPage() {
           <h2 className="font-display text-lg font-semibold">All locations ({locations.length})</h2>
         </div>
         {locations.length === 0 ? (
-          <p className="px-4 py-6 text-sm text-muted-foreground sm:px-6">No locations yet.</p>
+          <div className="px-4 py-6 sm:px-6">
+            <EmptyState
+              title="No sheds yet"
+              hint="Add one above — e.g. Main cow shed — so you can place cows later."
+            />
+          </div>
         ) : (
           <ul className="divide-y divide-border/50">
             {locations.map((loc) => (

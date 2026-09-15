@@ -7,6 +7,7 @@ import { listCows, listCowGroups } from "@/server/cows/service";
 import { listEmployees } from "@/server/employees/service";
 import { listLocations } from "@/server/locations/service";
 import { requirePermission } from "@/server/permissions/check";
+import { listTemplates } from "@/server/tasks/service";
 
 export default async function AdminPage() {
   let user;
@@ -16,11 +17,12 @@ export default async function AdminPage() {
     redirect("/login");
   }
 
-  const [employees, locations, cows, groups] = await Promise.all([
+  const [employees, locations, cows, groups, templates] = await Promise.all([
     listEmployees(),
     listLocations(),
     listCows(),
     listCowGroups(),
+    listTemplates(),
   ]);
 
   return (
@@ -31,11 +33,12 @@ export default async function AdminPage() {
         description={`Signed in as ${user.displayName}`}
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 animate-rise-delay-1">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5 animate-rise-delay-1">
         <Stat label="Employees" value={employees.length} href="/admin/employees" />
         <Stat label="Locations" value={locations.length} href="/admin/locations" />
         <Stat label="Cows" value={cows.length} href="/admin/cows" />
         <Stat label="Groups" value={groups.length} href="/admin/cows" />
+        <Stat label="Templates" value={templates.length} href="/admin/tasks" />
       </div>
 
       <Panel className="animate-rise-delay-2">

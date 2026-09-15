@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 import { PageShell, Panel } from "@/components/layout/page-shell";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { getSessionUser } from "@/server/auth/session";
 
 export const revalidate = 0;
@@ -11,6 +12,9 @@ export default async function Home() {
 
   return (
     <PageShell>
+      <div className="flex justify-end">
+        <ThemeToggle size="sm" className="glass-panel rounded-full" />
+      </div>
       <Panel strong className="animate-rise">
         <div className="space-y-8">
           <div className="space-y-4">
@@ -33,9 +37,11 @@ export default async function Home() {
                 <Button asChild size="lg">
                   <Link href="/admin">Admin</Link>
                 </Button>
-                <Button asChild variant="secondary" size="lg">
-                  <Link href="/employee/today">Employee Today</Link>
-                </Button>
+                <span className="contents md:hidden">
+                  <Button asChild variant="secondary" size="lg">
+                    <Link href="/employee/today">Employee Today</Link>
+                  </Button>
+                </span>
               </>
             ) : (
               <Button asChild size="lg">

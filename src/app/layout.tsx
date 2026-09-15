@@ -2,6 +2,8 @@ import type { CSSProperties, ReactNode } from "react";
 import type { Metadata } from "next";
 import { DM_Sans, Syne } from "next/font/google";
 
+import { ThemeProvider, themeBootScript } from "@/components/theme/theme-provider";
+
 import "./globals.css";
 
 const syne = Syne({
@@ -28,9 +30,12 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   } as CSSProperties;
 
   return (
-    <html lang="en" className={`${syne.variable} ${dmSans.variable}`}>
+    <html lang="en" className={`${syne.variable} ${dmSans.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+      </head>
       <body className="min-h-dvh antialiased" style={fontVars}>
-        {children}
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );
