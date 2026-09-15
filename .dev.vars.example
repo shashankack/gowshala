@@ -1,0 +1,8 @@
+# Local Wrangler secrets / vars (not committed)
+# Copy to .dev.vars and fill in values.
+
+SESSION_SECRET=replace-with-a-long-random-string
+
+# Seeded local accounts (see scripts/seed-users.sql):
+# Admin: admin@gowshala.local / Admin123!
+# Employee: EMP001 / 123456

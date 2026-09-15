@@ -1,0 +1,79 @@
+import type { ReactNode } from "react";
+
+import { cn } from "@/lib/utils";
+
+export function PageShell({
+  children,
+  className,
+  width = "default",
+}: {
+  children: ReactNode;
+  className?: string;
+  width?: "narrow" | "default" | "wide";
+}) {
+  const max =
+    width === "narrow" ? "max-w-lg" : width === "wide" ? "max-w-5xl" : "max-w-4xl";
+
+  return (
+    <main className={cn("app-scene relative px-4 py-8 text-foreground sm:px-6 sm:py-10", className)}>
+      <div className={cn("relative z-10 mx-auto flex w-full flex-col gap-6 sm:gap-8", max)}>
+        {children}
+      </div>
+    </main>
+  );
+}
+
+export function Panel({
+  children,
+  className,
+  strong = false,
+}: {
+  children: ReactNode;
+  className?: string;
+  strong?: boolean;
+}) {
+  return (
+    <section
+      className={cn(
+        strong ? "glass-panel-strong" : "glass-panel",
+        "rounded-2xl p-4 sm:p-6",
+        className,
+      )}
+    >
+      {children}
+    </section>
+  );
+}
+
+export function PageHeader({
+  eyebrow,
+  title,
+  description,
+  actions,
+}: {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  actions?: ReactNode;
+}) {
+  return (
+    <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between animate-rise">
+      <div className="space-y-2">
+        {eyebrow ? (
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary/80">
+            {eyebrow}
+          </p>
+        ) : null}
+        <h1 className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+          {title}
+        </h1>
+        {description ? (
+          <p className="max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+            {description}
+          </p>
+        ) : null}
+      </div>
+      {actions ? <div className="shrink-0">{actions}</div> : null}
+    </div>
+  );
+}

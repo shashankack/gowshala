@@ -6,6 +6,10 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "gowshala",
 	"compatibility_date": "2026-09-05",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"account_id": "ebfbb19e89e35d0e51c2564bc1032d1e",
 	"main": "vinext/server/fetch-handler",
 	"assets": {
 		"directory": "dist/client",
@@ -21,28 +25,27 @@
 	"observability": {
 		"enabled": true
 	},
-	"upload_source_maps": true
-	/**
-	 * Smart Placement
-	 * https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
-	 */
-	// "placement": {  "mode": "smart" }
-	/**
-	 * Bindings
-	 * Bindings allow your Worker to interact with resources on the Cloudflare Developer Platform, including
-	 * databases, object storage, AI inference, real-time communication and more.
-	 * https://developers.cloudflare.com/workers/runtime-apis/bindings/
-	 */
-	/**
-	 * Environment Variables
-	 * https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables
-	 * Note: Use secrets to store sensitive data.
-	 * https://developers.cloudflare.com/workers/configuration/secrets/
-	 */
-	// "vars": {  "MY_VARIABLE": "production_value" }
-	/**
-	 * Service Bindings (communicate between multiple Workers)
-	 * https://developers.cloudflare.com/workers/wrangler/configuration/#service-bindings
-	 */
-	// "services": [  {   "binding": "MY_SERVICE",   "service": "my-service"  } ]
+	"upload_source_maps": true,
+	"vars": {
+		"FARM_TIMEZONE": "Asia/Kolkata"
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "gowshala",
+			"database_id": "936a5ab8-07d8-49f0-84be-53ba7e5aee01",
+			"migrations_dir": "drizzle"
+		}
+	],
+	"r2_buckets": [
+		{
+			"binding": "R2",
+			"bucket_name": "gowshala-media"
+		},
+		{
+			"bucket_name": "gowshala-media",
+			"binding": "gowshala_media",
+			"remote": true
+		}
+	]
 }

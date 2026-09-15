@@ -1,0 +1,146 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { z } from "zod";
+
+import { requirePermission } from "@/server/permissions/check";
+import {
+  addCowToGroup,
+  changeCowTag,
+  createCow,
+  createCowGroup,
+  updateCow,
+} from "@/server/cows/service";
+
+export type FormState = { error?: string; success?: string };
+
+export async function createCowAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  try {
+    await requirePermission("cow.create");
+  } catch {
+    redirect("/login");
+  }
+
+  const ageRaw = formData.get("approximateAgeYears");
+  const parsed = z
+    .object({
+      internalCode: z.string().min(1),
+      name: z.string().min(1),
+      tagNumber: z.string().optional(),
+      breed: z.string().optional(),
+      gender: z.enum(["FEMALE", "MALE"]).default("FEMALE"),
+      locationId: z.string().optional(),
+      groupId: z.string().optional(),
+      lactationStatus: z.string().optional(),
+      pregnancyStatus: z.string().optional(),
+      notes: z.string().optional(),
+      approximateAgeYears: z.number().int().positive().optional(),
+    })
+    .safeParse({
+      internalCode: formData.get("internalCode"),
+      name: formData.get("name"),
+      tagNumber: formData.get("tagNumber") || undefined,
+      breed: formData.get("breed") || undefined,
+      gender: formData.get("gender") || "FEMALE",
+      locationId: formData.get("locationId") || undefined,
+      groupId: formData.get("groupId") || undefined,
+      lactationStatus: formData.get("lactationStatus") || undefined,
+      pregnancyStatus: formData.get("pregnancyStatus") || undefined,
+      notes: formData.get("notes") || undefined,
+      approximateAgeYears: ageRaw ? Number(ageRaw) : undefined,
+    });
+
+  if (!parsed.success) return { error: "Internal code and name are required." };
+
+  try {
+    await createCow(parsed.data);
+    revalidatePath("/admin/cows");
+    return { success: "Cow created." };
+  } catch (error) {
+    return { error: error instanceof Error ? error.message : "Failed to create cow" };
+  }
+}
+
+export async function changeTagAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  try {
+    await requirePermission("cow.update");
+  } catch {
+    redirect("/login");
+  }
+
+  const parsed = z
+    .object({
+      cowId: z.string().min(1),
+      tagNumber: z.string().min(1),
+      notes: z.string().optional(),
+    })
+    .safeParse({
+      cowId: formData.get("cowId"),
+      tagNumber: formData.get("tagNumber"),
+      notes: formData.get("notes") || undefined,
+    });
+
+  if (!parsed.success) return { error: "Cow and new tag are required." };
+
+  try {
+    await changeCowTag(parsed.data.cowId, parsed.data.tagNumber, parsed.data.notes);
+    revalidatePath("/admin/cows");
+    return { success: "Tag updated. Previous tag kept in history." };
+  } catch (error) {
+    return { error: error instanceof Error ? error.message : "Failed to change tag" };
+  }
+}
+
+export async function archiveCowAction(formData: FormData) {
+  try {
+    await requirePermission("cow.archive");
+  } catch {
+    redirect("/login");
+  }
+  const id = String(formData.get("id") ?? "");
+  await updateCow(id, { status: "ARCHIVED" });
+  redirect("/admin/cows");
+}
+
+export async function createGroupAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  try {
+    await requirePermission("cow.create");
+  } catch {
+    redirect("/login");
+  }
+
+  const parsed = z
+    .object({
+      name: z.string().min(1),
+      code: z.string().optional(),
+      description: z.string().optional(),
+    })
+    .safeParse({
+      name: formData.get("name"),
+      code: formData.get("code") || undefined,
+      description: formData.get("description") || undefined,
+    });
+
+  if (!parsed.success) return { error: "Group name is required." };
+
+  try {
+    await createCowGroup(parsed.data);
+    revalidatePath("/admin/cows");
+    return { success: "Group created." };
+  } catch (error) {
+    return { error: error instanceof Error ? error.message : "Failed to create group" };
+  }
+}
+
+export async function assignCowToGroupAction(formData: FormData) {
+  try {
+    await requirePermission("cow.update");
+  } catch {
+    redirect("/login");
+  }
+  const groupId = String(formData.get("groupId") ?? "");
+  const cowId = String(formData.get("cowId") ?? "");
+  await addCowToGroup(groupId, cowId);
+  redirect("/admin/cows");
+}
