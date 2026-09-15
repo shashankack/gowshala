@@ -6,6 +6,8 @@ import { PageHeader, PageShell, Panel } from "@/components/layout/page-shell";
 import { generateTasksAction } from "@/features/tasks/actions";
 import { CreateCategoryForm, CreateTemplateForm } from "@/features/tasks/forms";
 import { farmDateKey } from "@/lib/formatting/farm-time";
+import type { Translator } from "@/i18n/get-dictionary";
+import { getTranslator } from "@/i18n/server";
 import { requirePermission } from "@/server/permissions/check";
 import {
   listAssignableEmployees,
@@ -13,6 +15,12 @@ import {
   listInstancesForFarmDate,
   listTemplates,
 } from "@/server/tasks/service";
+
+function statusLabel(t: Translator, status: string) {
+  const key = `status.${status}`;
+  const label = t(key);
+  return label === key ? status : label;
+}
 
 export default async function TasksAdminPage({
   searchParams,
@@ -25,23 +33,32 @@ export default async function TasksAdminPage({
     redirect("/login");
   }
 
+  const t = await getTranslator();
   const params = searchParams ? await searchParams : {};
+  const farmDate = farmDateKey();
   const [categories, templates, employees, todayTasks] = await Promise.all([
     listCategories(),
     listTemplates(),
     listAssignableEmployees(),
-    listInstancesForFarmDate(farmDateKey()),
+    listInstancesForFarmDate(farmDate),
   ]);
+
+  const templatePrereqHint =
+    categories.length === 0 && employees.length === 0
+      ? t("admin.tasks.emptyTemplatePrereqBoth")
+      : categories.length === 0
+        ? t("admin.tasks.emptyTemplatePrereqCategory")
+        : t("admin.tasks.emptyTemplatePrereqEmployee");
 
   return (
     <PageShell width="wide">
       <PageHeader
-        eyebrow="Admin"
-        title="Tasks"
-        description="Categories, templates, schedules, and today's generated work."
+        eyebrow={t("admin.tasks.eyebrow")}
+        title={t("admin.tasks.title")}
+        description={t("admin.tasks.description")}
         actions={
           <form action={generateTasksAction}>
-            <Button type="submit">Generate next 7 days</Button>
+            <Button type="submit">{t("admin.tasks.generateButton")}</Button>
           </form>
         }
       />
@@ -49,20 +66,20 @@ export default async function TasksAdminPage({
       {params.generated != null ? (
         <Panel className="animate-rise">
           <p className="text-sm text-primary">
-            Generated {params.generated} new task instance(s). Existing occurrences were skipped.
+            {t("admin.tasks.generatedBanner", { count: params.generated })}
           </p>
         </Panel>
       ) : null}
 
       <div className="grid gap-6 lg:grid-cols-2 animate-rise-delay-1">
         <Panel>
-          <h2 className="mb-4 font-display text-lg font-semibold">Add category</h2>
+          <h2 className="mb-4 font-display text-lg font-semibold">{t("admin.tasks.addCategoryHeading")}</h2>
           <CreateCategoryForm />
           {categories.length === 0 ? (
             <EmptyState
               className="mt-4"
-              title="No categories yet"
-              hint="Add one above — e.g. Milking or Feeding — then create templates."
+              title={t("admin.tasks.emptyCategoriesTitle")}
+              hint={t("admin.tasks.emptyCategoriesHint")}
             />
           ) : (
             <ul className="mt-4 space-y-1.5 text-sm text-muted-foreground">
@@ -76,18 +93,9 @@ export default async function TasksAdminPage({
         </Panel>
 
         <Panel>
-          <h2 className="mb-4 font-display text-lg font-semibold">Add template</h2>
+          <h2 className="mb-4 font-display text-lg font-semibold">{t("admin.tasks.addTemplateHeading")}</h2>
           {categories.length === 0 || employees.length === 0 ? (
-            <EmptyState
-              title="Almost ready"
-              hint={
-                categories.length === 0 && employees.length === 0
-                  ? "Add a category here and at least one employee first."
-                  : categories.length === 0
-                    ? "Add a category on the left first."
-                    : "Add an employee under Admin → Employees first."
-              }
-            />
+            <EmptyState title={t("admin.tasks.emptyTemplatePrereqTitle")} hint={templatePrereqHint} />
           ) : (
             <CreateTemplateForm categories={categories} employees={employees} />
           )}
@@ -96,22 +104,27 @@ export default async function TasksAdminPage({
 
       <Panel className="animate-rise-delay-2 !p-0 overflow-hidden">
         <div className="border-b border-border/60 px-4 py-3 sm:px-6">
-          <h2 className="font-display text-lg font-semibold">Templates ({templates.length})</h2>
+          <h2 className="font-display text-lg font-semibold">
+            {t("admin.tasks.templatesHeading", { count: templates.length })}
+          </h2>
         </div>
         {templates.length === 0 ? (
           <div className="px-4 py-6 sm:px-6">
             <EmptyState
-              title="No task templates yet"
-              hint="Create a template above, then hit Generate to put work on today’s list."
+              title={t("admin.tasks.emptyTemplatesTitle")}
+              hint={t("admin.tasks.emptyTemplatesHint")}
             />
           </div>
         ) : (
           <ul className="divide-y divide-border/50">
-            {templates.map((t) => (
-              <li key={t.id} className="px-4 py-3.5 sm:px-6">
-                <p className="font-medium">{t.name}</p>
+            {templates.map((template) => (
+              <li key={template.id} className="px-4 py-3.5 sm:px-6">
+                <p className="font-medium">{template.name}</p>
                 <p className="text-sm text-muted-foreground">
-                  {t.categoryName} · {t.isActive ? "Active" : "Archived"}
+                  {t("admin.tasks.templateMeta", {
+                    categoryName: template.categoryName,
+                    status: template.isActive ? t("common.active") : t("common.archived"),
+                  })}
                 </p>
               </li>
             ))}
@@ -122,15 +135,12 @@ export default async function TasksAdminPage({
       <Panel className="!p-0 overflow-hidden">
         <div className="border-b border-border/60 px-4 py-3 sm:px-6">
           <h2 className="font-display text-lg font-semibold">
-            Today ({farmDateKey()}) · {todayTasks.length} tasks
+            {t("admin.tasks.todayHeading", { farmDate, count: todayTasks.length })}
           </h2>
         </div>
         {todayTasks.length === 0 ? (
           <div className="px-4 py-6 sm:px-6">
-            <EmptyState
-              title="Nothing scheduled today"
-              hint="Create a template, then click Generate next 7 days."
-            />
+            <EmptyState title={t("admin.tasks.emptyTodayTitle")} hint={t("admin.tasks.emptyTodayHint")} />
           </div>
         ) : (
           <ul className="divide-y divide-border/50">
@@ -138,7 +148,7 @@ export default async function TasksAdminPage({
               <li key={task.id} className="px-4 py-3.5 sm:px-6">
                 <p className="font-medium">{task.name}</p>
                 <p className="text-sm text-muted-foreground">
-                  {task.categoryName} · {task.status} ·{" "}
+                  {task.categoryName} · {statusLabel(t, task.status)} ·{" "}
                   {new Date(task.dueStartAt).toLocaleTimeString("en-IN", {
                     timeZone: "Asia/Kolkata",
                     hour: "2-digit",

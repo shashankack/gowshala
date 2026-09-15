@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
+import { getTranslator } from "@/i18n/server";
 import { requirePermission } from "@/server/permissions/check";
 import {
   createEmployee,
@@ -13,10 +14,16 @@ import {
 
 export type FormState = { error?: string; success?: string };
 
+function translateActionError(message: string, fallbackKey: string, t: (key: string) => string) {
+  if (message.startsWith("errors.") || message.startsWith("success.")) return t(message);
+  return t(fallbackKey);
+}
+
 export async function createEmployeeAction(
   _prev: FormState,
   formData: FormData,
 ): Promise<FormState> {
+  const t = await getTranslator();
   try {
     await requirePermission("employee.create");
   } catch {
@@ -42,15 +49,16 @@ export async function createEmployeeAction(
     });
 
   if (!parsed.success) {
-    return { error: "Fill employee code, name, and a 4–6 digit PIN." };
+    return { error: t("errors.employee.codeNamePinRequired") };
   }
 
   try {
     await createEmployee(parsed.data);
     revalidatePath("/admin/employees");
-    return { success: "Employee created." };
+    return { success: t("success.employeeCreated") };
   } catch (error) {
-    return { error: error instanceof Error ? error.message : "Failed to create employee" };
+    const message = error instanceof Error ? error.message : "";
+    return { error: translateActionError(message, "errors.employee.failedCreateEmployee", t) };
   }
 }
 
@@ -69,6 +77,7 @@ export async function resetEmployeePinAction(
   _prev: FormState,
   formData: FormData,
 ): Promise<FormState> {
+  const t = await getTranslator();
   try {
     await requirePermission("employee.update");
   } catch {
@@ -85,13 +94,14 @@ export async function resetEmployeePinAction(
       pin: formData.get("pin"),
     });
 
-  if (!parsed.success) return { error: "PIN must be 4–6 digits." };
+  if (!parsed.success) return { error: t("errors.employee.pinDigits") };
 
   try {
     await updateEmployee(parsed.data.profileId, { pin: parsed.data.pin });
     revalidatePath("/admin/employees");
-    return { success: "PIN updated." };
+    return { success: t("success.pinUpdated") };
   } catch (error) {
-    return { error: error instanceof Error ? error.message : "Failed to update PIN" };
+    const message = error instanceof Error ? error.message : "";
+    return { error: translateActionError(message, "errors.employee.failedUpdatePin", t) };
   }
 }

@@ -12,6 +12,7 @@ import {
   createGroupAction,
   type FormState,
 } from "@/features/cows/actions";
+import { useT } from "@/i18n/locale-provider";
 
 const initial: FormState = {};
 
@@ -22,37 +23,38 @@ export function CreateCowForm({
   locations: { id: string; name: string }[];
   groups: { id: string; name: string }[];
 }) {
+  const t = useT();
   const [state, action, pending] = useActionState(createCowAction, initial);
 
   return (
     <form action={action} className="grid gap-3 sm:grid-cols-2">
       <div className="space-y-2">
-        <Label htmlFor="internalCode">Farm ID</Label>
-        <Input id="internalCode" name="internalCode" required placeholder="e.g. COW-0001" />
+        <Label htmlFor="internalCode">{t("forms.cow.farmIdLabel")}</Label>
+        <Input id="internalCode" name="internalCode" required placeholder={t("forms.cow.farmIdPlaceholder")} />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="name">Name</Label>
-        <Input id="name" name="name" required placeholder="e.g. Gauri" />
+        <Label htmlFor="name">{t("forms.cow.nameLabel")}</Label>
+        <Input id="name" name="name" required placeholder={t("forms.cow.namePlaceholder")} />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="tagNumber">Ear tag (optional)</Label>
-        <Input id="tagNumber" name="tagNumber" placeholder="e.g. 438721" />
+        <Label htmlFor="tagNumber">{t("forms.cow.earTagOptionalLabel")}</Label>
+        <Input id="tagNumber" name="tagNumber" placeholder={t("forms.cow.earTagPlaceholder")} />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="breed">Breed (optional)</Label>
-        <Input id="breed" name="breed" placeholder="e.g. Gir, Sahiwal" />
+        <Label htmlFor="breed">{t("forms.cow.breedOptionalLabel")}</Label>
+        <Input id="breed" name="breed" placeholder={t("forms.cow.breedPlaceholder")} />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="gender">Gender</Label>
+        <Label htmlFor="gender">{t("forms.cow.genderLabel")}</Label>
         <Select id="gender" name="gender" defaultValue="FEMALE">
-          <option value="FEMALE">Female</option>
-          <option value="MALE">Male</option>
+          <option value="FEMALE">{t("forms.cow.genderFemale")}</option>
+          <option value="MALE">{t("forms.cow.genderMale")}</option>
         </Select>
       </div>
       <div className="space-y-2">
-        <Label htmlFor="locationId">Location</Label>
+        <Label htmlFor="locationId">{t("forms.cow.locationLabel")}</Label>
         <Select id="locationId" name="locationId" defaultValue="">
-          <option value="">Skip for now</option>
+          <option value="">{t("common.skipForNow")}</option>
           {locations.map((loc) => (
             <option key={loc.id} value={loc.id}>
               {loc.name}
@@ -61,9 +63,9 @@ export function CreateCowForm({
         </Select>
       </div>
       <div className="space-y-2">
-        <Label htmlFor="groupId">Group</Label>
+        <Label htmlFor="groupId">{t("forms.cow.groupLabel")}</Label>
         <Select id="groupId" name="groupId" defaultValue="">
-          <option value="">Skip for now</option>
+          <option value="">{t("common.skipForNow")}</option>
           {groups.map((g) => (
             <option key={g.id} value={g.id}>
               {g.name}
@@ -72,24 +74,25 @@ export function CreateCowForm({
         </Select>
       </div>
       <div className="space-y-2">
-        <Label htmlFor="lactationStatus">Lactation</Label>
+        <Label htmlFor="lactationStatus">{t("forms.cow.lactationLabel")}</Label>
         <Select id="lactationStatus" name="lactationStatus" defaultValue="">
-          <option value="">Skip for now</option>
-          <option value="LACTATING">Lactating — milking</option>
-          <option value="DRY">Dry — not milking</option>
-          <option value="HEIFER">Heifer — young female</option>
+          <option value="">{t("common.skipForNow")}</option>
+          <option value="LACTATING">{t("forms.cow.lactationLactating")}</option>
+          <option value="DRY">{t("forms.cow.lactationDry")}</option>
+          <option value="HEIFER">{t("forms.cow.lactationHeifer")}</option>
         </Select>
       </div>
       {state.error ? <p className="text-sm text-destructive sm:col-span-2">{state.error}</p> : null}
       {state.success ? <p className="text-sm text-muted-foreground sm:col-span-2">{state.success}</p> : null}
       <Button type="submit" disabled={pending} className="sm:col-span-2">
-        {pending ? "Saving…" : "Add cow"}
+        {pending ? t("common.saving") : t("forms.cow.submitAddCow")}
       </Button>
     </form>
   );
 }
 
 export function ChangeTagForm({ cowId, currentTag }: { cowId: string; currentTag: string | null }) {
+  const t = useT();
   const [state, action, pending] = useActionState(changeTagAction, initial);
 
   return (
@@ -97,18 +100,20 @@ export function ChangeTagForm({ cowId, currentTag }: { cowId: string; currentTag
       <input type="hidden" name="cowId" value={cowId} />
       <div className="space-y-1">
         <Label htmlFor={`tag-${cowId}`}>
-          New ear tag {currentTag ? `(was ${currentTag})` : "(none yet)"}
+          {currentTag
+            ? t("forms.cow.changeTagWas", { tag: currentTag })
+            : t("forms.cow.changeTagNone")}
         </Label>
         <Input
           id={`tag-${cowId}`}
           name="tagNumber"
           required
           className="w-40"
-          placeholder="e.g. 438722"
+          placeholder={t("forms.cow.changeTagPlaceholder")}
         />
       </div>
       <Button type="submit" size="sm" disabled={pending} variant="outline">
-        Replace tag
+        {t("forms.cow.replaceTag")}
       </Button>
       {state.error ? <p className="w-full text-sm text-destructive">{state.error}</p> : null}
       {state.success ? <p className="w-full text-sm text-muted-foreground">{state.success}</p> : null}
@@ -117,22 +122,23 @@ export function ChangeTagForm({ cowId, currentTag }: { cowId: string; currentTag
 }
 
 export function CreateGroupForm() {
+  const t = useT();
   const [state, action, pending] = useActionState(createGroupAction, initial);
 
   return (
     <form action={action} className="grid gap-3 sm:grid-cols-2">
       <div className="space-y-2">
-        <Label htmlFor="group-name">Group name</Label>
-        <Input id="group-name" name="name" required placeholder="e.g. Lactating herd" />
+        <Label htmlFor="group-name">{t("forms.cow.groupNameLabel")}</Label>
+        <Input id="group-name" name="name" required placeholder={t("forms.cow.groupNamePlaceholder")} />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="group-code">Short code (optional)</Label>
-        <Input id="group-code" name="code" placeholder="e.g. LACT" />
+        <Label htmlFor="group-code">{t("forms.cow.groupCodeOptionalLabel")}</Label>
+        <Input id="group-code" name="code" placeholder={t("forms.cow.groupCodePlaceholder")} />
       </div>
       {state.error ? <p className="text-sm text-destructive sm:col-span-2">{state.error}</p> : null}
       {state.success ? <p className="text-sm text-muted-foreground sm:col-span-2">{state.success}</p> : null}
       <Button type="submit" disabled={pending} className="sm:col-span-2">
-        {pending ? "Saving…" : "Add group"}
+        {pending ? t("common.saving") : t("forms.cow.submitAddGroup")}
       </Button>
     </form>
   );

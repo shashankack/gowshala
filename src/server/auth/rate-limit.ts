@@ -19,7 +19,7 @@ export async function assertNotRateLimited(key: string) {
   if (!row) return;
 
   if (row.lockedUntil && new Date(row.lockedUntil).getTime() > Date.now()) {
-    throw new Error("Too many login attempts. Try again later.");
+    throw new Error("errors.auth.tooManyLoginAttempts");
   }
 }
 

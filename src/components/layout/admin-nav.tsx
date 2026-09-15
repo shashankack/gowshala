@@ -7,35 +7,42 @@ import { ClipboardList, LayoutDashboard, LogOut, MapPin, Milk, Users } from "luc
 
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { logoutAction } from "@/features/auth/actions";
+import { LocaleSwitcher } from "@/i18n/locale-switcher";
+import { useT } from "@/i18n/locale-provider";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { href: "/admin", label: "Dashboard", icon: LayoutDashboard, match: (path: string) => path === "/admin" },
+  {
+    href: "/admin",
+    labelKey: "nav.dashboard",
+    icon: LayoutDashboard,
+    match: (path: string) => path === "/admin",
+  },
   {
     href: "/admin/tasks",
-    label: "Tasks",
+    labelKey: "nav.tasks",
     icon: ClipboardList,
     match: (path: string) => path.startsWith("/admin/tasks"),
   },
   {
     href: "/admin/locations",
-    label: "Locations",
+    labelKey: "nav.locations",
     icon: MapPin,
     match: (path: string) => path.startsWith("/admin/locations"),
   },
   {
     href: "/admin/employees",
-    label: "Employees",
+    labelKey: "nav.employees",
     icon: Users,
     match: (path: string) => path.startsWith("/admin/employees"),
   },
   {
     href: "/admin/cows",
-    label: "Cows",
+    labelKey: "nav.cows",
     icon: Milk,
     match: (path: string) => path.startsWith("/admin/cows"),
   },
-];
+] as const;
 
 function NavLink({
   href,
@@ -89,6 +96,7 @@ function NavLink({
 }
 
 export function AdminNav() {
+  const t = useT();
   const pathname = usePathname() ?? "/admin";
 
   return (
@@ -96,27 +104,28 @@ export function AdminNav() {
       {/* Desktop — center floating */}
       <div className="pointer-events-none fixed inset-x-0 top-5 z-50 hidden justify-center px-4 md:flex">
         <nav
-          aria-label="Admin"
+          aria-label={t("nav.ariaLabelAdmin")}
           className="pointer-events-auto glass-panel-strong flex items-center gap-1 rounded-full p-1.5 pl-2 shadow-[0_18px_50px_hsl(0_0%_0%/0.55)]"
         >
           <Link
             href="/admin"
             className="mr-1 rounded-full px-3 py-1.5 font-display text-sm font-semibold tracking-tight text-primary"
           >
-            Gowshala
+            {t("common.brand")}
           </Link>
           <div className="mx-1 h-6 w-px bg-border/80" />
           {links.map((link) => (
             <NavLink
               key={link.href}
               href={link.href}
-              label={link.label}
+              label={t(link.labelKey)}
               icon={link.icon}
               active={link.match(pathname)}
               layout="desktop"
             />
           ))}
           <div className="mx-1 h-6 w-px bg-border/80" />
+          <LocaleSwitcher size="sm" />
           <ThemeToggle />
           <form action={logoutAction}>
             <button
@@ -124,7 +133,7 @@ export function AdminNav() {
               className="inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:bg-secondary/80 hover:text-foreground"
             >
               <LogOut className="size-4" />
-              Log out
+              {t("common.logOut")}
             </button>
           </form>
         </nav>
@@ -133,14 +142,14 @@ export function AdminNav() {
       {/* Mobile — bottom bar */}
       <div className="fixed inset-x-0 bottom-0 z-50 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
         <nav
-          aria-label="Admin"
+          aria-label={t("nav.ariaLabelAdmin")}
           className="glass-panel-strong mx-auto flex max-w-lg items-stretch gap-0.5 rounded-2xl p-1.5 shadow-[0_-12px_40px_hsl(0_0%_0%/0.45)]"
         >
           {links.map((link) => (
             <NavLink
               key={link.href}
               href={link.href}
-              label={link.label}
+              label={t(link.labelKey)}
               icon={link.icon}
               active={link.match(pathname)}
               layout="mobile"
@@ -155,7 +164,7 @@ export function AdminNav() {
               <span className="flex size-9 items-center justify-center rounded-xl">
                 <LogOut className="size-[1.15rem]" />
               </span>
-              <span className="truncate text-[10px] font-semibold tracking-wide">Log out</span>
+              <span className="truncate text-[10px] font-semibold tracking-wide">{t("common.logOut")}</span>
             </button>
           </form>
         </nav>

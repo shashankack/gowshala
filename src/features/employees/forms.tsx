@@ -7,51 +7,53 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { createEmployeeAction, type FormState } from "@/features/employees/actions";
+import { useT } from "@/i18n/locale-provider";
 
 const initial: FormState = {};
 
 export function CreateEmployeeForm() {
+  const t = useT();
   const [state, action, pending] = useActionState(createEmployeeAction, initial);
 
   return (
     <form action={action} className="grid gap-3 sm:grid-cols-2">
       <div className="space-y-2">
-        <Label htmlFor="employeeCode">Staff code</Label>
+        <Label htmlFor="employeeCode">{t("forms.employee.staffCodeLabel")}</Label>
         <Input
           id="employeeCode"
           name="employeeCode"
           required
-          placeholder="e.g. EMP002"
+          placeholder={t("forms.employee.staffCodePlaceholder")}
           autoComplete="off"
         />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="displayName">Full name</Label>
+        <Label htmlFor="displayName">{t("forms.employee.fullNameLabel")}</Label>
         <Input
           id="displayName"
           name="displayName"
           required
-          placeholder="e.g. Ramesh Kumar"
+          placeholder={t("forms.employee.fullNamePlaceholder")}
           autoComplete="name"
         />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="phone">Phone (optional)</Label>
+        <Label htmlFor="phone">{t("forms.employee.phoneOptionalLabel")}</Label>
         <Input
           id="phone"
           name="phone"
           type="tel"
           inputMode="numeric"
-          placeholder="e.g. 9876543210"
+          placeholder={t("forms.employee.phonePlaceholder")}
           autoComplete="tel"
         />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="team">Team (optional)</Label>
-        <Input id="team" name="team" placeholder="e.g. Morning milking" />
+        <Label htmlFor="team">{t("forms.employee.teamOptionalLabel")}</Label>
+        <Input id="team" name="team" placeholder={t("forms.employee.teamPlaceholder")} />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="pin">Login PIN</Label>
+        <Label htmlFor="pin">{t("forms.employee.pinLabel")}</Label>
         <Input
           id="pin"
           name="pin"
@@ -60,21 +62,21 @@ export function CreateEmployeeForm() {
           minLength={4}
           maxLength={6}
           inputMode="numeric"
-          placeholder="e.g. 123456"
+          placeholder={t("forms.employee.pinPlaceholder")}
           autoComplete="new-password"
         />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="role">Role</Label>
+        <Label htmlFor="role">{t("forms.employee.roleLabel")}</Label>
         <Select id="role" name="role" defaultValue="EMPLOYEE">
-          <option value="EMPLOYEE">Employee — phone app</option>
-          <option value="SUPERVISOR">Supervisor — oversee work</option>
+          <option value="EMPLOYEE">{t("forms.employee.roleEmployee")}</option>
+          <option value="SUPERVISOR">{t("forms.employee.roleSupervisor")}</option>
         </Select>
       </div>
       {state.error ? <p className="text-sm text-destructive sm:col-span-2">{state.error}</p> : null}
       {state.success ? <p className="text-sm text-muted-foreground sm:col-span-2">{state.success}</p> : null}
       <Button type="submit" disabled={pending} className="sm:col-span-2">
-        {pending ? "Saving…" : "Add employee"}
+        {pending ? t("common.saving") : t("forms.employee.submitAddEmployee")}
       </Button>
     </form>
   );

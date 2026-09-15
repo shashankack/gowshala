@@ -3,6 +3,7 @@ import { z } from "zod";
 import { loginWithEmailPassword, loginWithEmployeePin } from "@/server/auth/login";
 import { isEmployeeUiDevBypass } from "@/lib/env/runtime";
 import { isMobileUserAgent } from "@/lib/utils/mobile";
+import { getTranslator } from "@/i18n/server";
 import { getUserRoles } from "@/server/permissions/check";
 
 const bodySchema = z.discriminatedUnion("mode", [
@@ -19,6 +20,8 @@ const bodySchema = z.discriminatedUnion("mode", [
 ]);
 
 export async function POST(request: Request) {
+  const t = await getTranslator();
+
   let json: unknown;
   try {
     json = await request.json();
@@ -36,10 +39,7 @@ export async function POST(request: Request) {
     !isEmployeeUiDevBypass() &&
     !isMobileUserAgent(request.headers.get("user-agent"))
   ) {
-    return Response.json(
-      { error: "Employee login is only allowed from a mobile phone." },
-      { status: 403 },
-    );
+    return Response.json({ error: t("errors.auth.employeeMobileOnly") }, { status: 403 });
   }
 
   try {
@@ -55,9 +55,8 @@ export async function POST(request: Request) {
       roles,
     });
   } catch (error) {
-    return Response.json(
-      { error: error instanceof Error ? error.message : "Login failed" },
-      { status: 401 },
-    );
+    const message = error instanceof Error ? error.message : "errors.auth.loginFailed";
+    const translated = message.startsWith("errors.") ? t(message) : t("errors.auth.loginFailed");
+    return Response.json({ error: translated }, { status: 401 });
   }
 }

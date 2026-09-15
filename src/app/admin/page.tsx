@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
 import { PageHeader, PageShell, Panel } from "@/components/layout/page-shell";
+import { getTranslator } from "@/i18n/server";
 import { listCows, listCowGroups } from "@/server/cows/service";
 import { listEmployees } from "@/server/employees/service";
 import { listLocations } from "@/server/locations/service";
@@ -17,6 +18,8 @@ export default async function AdminPage() {
     redirect("/login");
   }
 
+  const t = await getTranslator();
+
   const [employees, locations, cows, groups, templates] = await Promise.all([
     listEmployees(),
     listLocations(),
@@ -28,22 +31,22 @@ export default async function AdminPage() {
   return (
     <PageShell>
       <PageHeader
-        eyebrow="Admin"
-        title="Dashboard"
-        description={`Signed in as ${user.displayName}`}
+        eyebrow={t("admin.dashboard.eyebrow")}
+        title={t("admin.dashboard.title")}
+        description={t("admin.dashboard.signedInAs", { displayName: user.displayName })}
       />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5 animate-rise-delay-1">
-        <Stat label="Employees" value={employees.length} href="/admin/employees" />
-        <Stat label="Locations" value={locations.length} href="/admin/locations" />
-        <Stat label="Cows" value={cows.length} href="/admin/cows" />
-        <Stat label="Groups" value={groups.length} href="/admin/cows" />
-        <Stat label="Templates" value={templates.length} href="/admin/tasks" />
+        <Stat label={t("admin.dashboard.statEmployees")} value={employees.length} href="/admin/employees" />
+        <Stat label={t("admin.dashboard.statLocations")} value={locations.length} href="/admin/locations" />
+        <Stat label={t("admin.dashboard.statCows")} value={cows.length} href="/admin/cows" />
+        <Stat label={t("admin.dashboard.statGroups")} value={groups.length} href="/admin/cows" />
+        <Stat label={t("admin.dashboard.statTemplates")} value={templates.length} href="/admin/tasks" />
       </div>
 
       <Panel className="animate-rise-delay-2">
         <Button asChild variant="secondary">
-          <Link href="/api/health">Health check</Link>
+          <Link href="/api/health">{t("common.healthCheck")}</Link>
         </Button>
       </Panel>
     </PageShell>

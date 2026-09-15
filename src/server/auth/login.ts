@@ -20,13 +20,13 @@ export async function loginWithEmailPassword(email: string, password: string) {
 
   if (!user?.passwordHash || !user.isActive) {
     await recordFailedLogin(key);
-    throw new Error("Invalid email or password");
+    throw new Error("errors.auth.invalidEmailOrPassword");
   }
 
   const ok = await verifySecret(password, user.passwordHash);
   if (!ok) {
     await recordFailedLogin(key);
-    throw new Error("Invalid email or password");
+    throw new Error("errors.auth.invalidEmailOrPassword");
   }
 
   await clearRateLimit(key);
@@ -41,7 +41,7 @@ export async function loginWithEmployeePin(identifier: string, pin: string) {
 
   if (!/^\d{4,6}$/.test(pin)) {
     await recordFailedLogin(key);
-    throw new Error("Invalid employee code/phone or PIN");
+    throw new Error("errors.auth.invalidEmployeeCodeOrPin");
   }
 
   const db = getDb();
@@ -61,18 +61,18 @@ export async function loginWithEmployeePin(identifier: string, pin: string) {
 
   if (!user?.pinHash || !user.isActive) {
     await recordFailedLogin(key);
-    throw new Error("Invalid employee code/phone or PIN");
+    throw new Error("errors.auth.invalidEmployeeCodeOrPin");
   }
 
   if (profile && profile.employmentStatus !== "ACTIVE") {
     await recordFailedLogin(key);
-    throw new Error("Invalid employee code/phone or PIN");
+    throw new Error("errors.auth.invalidEmployeeCodeOrPin");
   }
 
   const ok = await verifySecret(pin, user.pinHash);
   if (!ok) {
     await recordFailedLogin(key);
-    throw new Error("Invalid employee code/phone or PIN");
+    throw new Error("errors.auth.invalidEmployeeCodeOrPin");
   }
 
   await clearRateLimit(key);

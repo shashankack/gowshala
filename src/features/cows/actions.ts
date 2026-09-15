@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
+import { getTranslator } from "@/i18n/server";
 import { requirePermission } from "@/server/permissions/check";
 import {
   addCowToGroup,
@@ -15,7 +16,13 @@ import {
 
 export type FormState = { error?: string; success?: string };
 
+function translateActionError(message: string, fallbackKey: string, t: (key: string) => string) {
+  if (message.startsWith("errors.") || message.startsWith("success.")) return t(message);
+  return t(fallbackKey);
+}
+
 export async function createCowAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const t = await getTranslator();
   try {
     await requirePermission("cow.create");
   } catch {
@@ -51,18 +58,20 @@ export async function createCowAction(_prev: FormState, formData: FormData): Pro
       approximateAgeYears: ageRaw ? Number(ageRaw) : undefined,
     });
 
-  if (!parsed.success) return { error: "Internal code and name are required." };
+  if (!parsed.success) return { error: t("errors.cow.internalCodeAndNameRequired") };
 
   try {
     await createCow(parsed.data);
     revalidatePath("/admin/cows");
-    return { success: "Cow created." };
+    return { success: t("success.cowCreated") };
   } catch (error) {
-    return { error: error instanceof Error ? error.message : "Failed to create cow" };
+    const message = error instanceof Error ? error.message : "";
+    return { error: translateActionError(message, "errors.cow.failedCreateCow", t) };
   }
 }
 
 export async function changeTagAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const t = await getTranslator();
   try {
     await requirePermission("cow.update");
   } catch {
@@ -81,14 +90,15 @@ export async function changeTagAction(_prev: FormState, formData: FormData): Pro
       notes: formData.get("notes") || undefined,
     });
 
-  if (!parsed.success) return { error: "Cow and new tag are required." };
+  if (!parsed.success) return { error: t("errors.cow.cowAndTagRequired") };
 
   try {
     await changeCowTag(parsed.data.cowId, parsed.data.tagNumber, parsed.data.notes);
     revalidatePath("/admin/cows");
-    return { success: "Tag updated. Previous tag kept in history." };
+    return { success: t("success.tagUpdated") };
   } catch (error) {
-    return { error: error instanceof Error ? error.message : "Failed to change tag" };
+    const message = error instanceof Error ? error.message : "";
+    return { error: translateActionError(message, "errors.cow.failedChangeTag", t) };
   }
 }
 
@@ -104,6 +114,7 @@ export async function archiveCowAction(formData: FormData) {
 }
 
 export async function createGroupAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const t = await getTranslator();
   try {
     await requirePermission("cow.create");
   } catch {
@@ -122,14 +133,15 @@ export async function createGroupAction(_prev: FormState, formData: FormData): P
       description: formData.get("description") || undefined,
     });
 
-  if (!parsed.success) return { error: "Group name is required." };
+  if (!parsed.success) return { error: t("errors.cow.groupNameRequired") };
 
   try {
     await createCowGroup(parsed.data);
     revalidatePath("/admin/cows");
-    return { success: "Group created." };
+    return { success: t("success.groupCreated") };
   } catch (error) {
-    return { error: error instanceof Error ? error.message : "Failed to create group" };
+    const message = error instanceof Error ? error.message : "";
+    return { error: translateActionError(message, "errors.cow.failedCreateGroup", t) };
   }
 }
 

@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
+import { getTranslator } from "@/i18n/server";
 import { requirePermission } from "@/server/permissions/check";
 import {
   completeTask,
@@ -15,10 +16,16 @@ import {
 
 export type FormState = { error?: string; success?: string };
 
+function translateActionError(message: string, fallbackKey: string, t: (key: string) => string) {
+  if (message.startsWith("errors.") || message.startsWith("success.")) return t(message);
+  return t(fallbackKey);
+}
+
 export async function createCategoryAction(
   _prev: FormState,
   formData: FormData,
 ): Promise<FormState> {
+  const t = await getTranslator();
   try {
     await requirePermission("task_category.manage");
   } catch {
@@ -35,14 +42,15 @@ export async function createCategoryAction(
       code: formData.get("code"),
     });
 
-  if (!parsed.success) return { error: "Name and code are required." };
+  if (!parsed.success) return { error: t("errors.tasks.nameAndCodeRequired") };
 
   try {
     await createCategory(parsed.data);
     revalidatePath("/admin/tasks");
-    return { success: "Category created." };
+    return { success: t("success.categoryCreated") };
   } catch (error) {
-    return { error: error instanceof Error ? error.message : "Failed to create category" };
+    const message = error instanceof Error ? error.message : "";
+    return { error: translateActionError(message, "errors.tasks.failedCreateCategory", t) };
   }
 }
 
@@ -50,6 +58,7 @@ export async function createTemplateAction(
   _prev: FormState,
   formData: FormData,
 ): Promise<FormState> {
+  const t = await getTranslator();
   try {
     await requirePermission("task_template.create");
   } catch {
@@ -96,7 +105,7 @@ export async function createTemplateAction(
     });
 
   if (!parsed.success) {
-    return { error: "Fill name, category, assignee, schedule, and time window." };
+    return { error: t("errors.tasks.templateFieldsRequired") };
   }
 
   try {
@@ -106,9 +115,10 @@ export async function createTemplateAction(
       scopeType: "GENERAL",
     });
     revalidatePath("/admin/tasks");
-    return { success: "Task template created." };
+    return { success: t("success.taskTemplateCreated") };
   } catch (error) {
-    return { error: error instanceof Error ? error.message : "Failed to create template" };
+    const message = error instanceof Error ? error.message : "";
+    return { error: translateActionError(message, "errors.tasks.failedCreateTemplate", t) };
   }
 }
 

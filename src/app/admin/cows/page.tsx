@@ -5,9 +5,17 @@ import { EmptyState } from "@/components/layout/empty-state";
 import { PageHeader, PageShell, Panel } from "@/components/layout/page-shell";
 import { archiveCowAction } from "@/features/cows/actions";
 import { ChangeTagForm, CreateCowForm, CreateGroupForm } from "@/features/cows/forms";
+import { getTranslator } from "@/i18n/server";
+import type { Translator } from "@/i18n/get-dictionary";
 import { requirePermission } from "@/server/permissions/check";
 import { listCowGroups, listCows } from "@/server/cows/service";
 import { listLocations } from "@/server/locations/service";
+
+function statusLabel(t: Translator, status: string) {
+  const key = `status.${status}`;
+  const label = t(key);
+  return label === key ? status : label;
+}
 
 export default async function CowsPage() {
   try {
@@ -15,6 +23,8 @@ export default async function CowsPage() {
   } catch {
     redirect("/login");
   }
+
+  const t = await getTranslator();
 
   const [cowList, locations, groups] = await Promise.all([
     listCows(),
@@ -27,21 +37,25 @@ export default async function CowsPage() {
 
   return (
     <PageShell width="wide">
-      <PageHeader eyebrow="Admin" title="Cows" description="Herd profiles, tags, and groups." />
+      <PageHeader
+        eyebrow={t("admin.cows.eyebrow")}
+        title={t("admin.cows.title")}
+        description={t("admin.cows.description")}
+      />
 
       <div className="grid gap-6 lg:grid-cols-2 animate-rise-delay-1">
         <Panel>
-          <h2 className="mb-4 font-display text-lg font-semibold">Add cow</h2>
+          <h2 className="mb-4 font-display text-lg font-semibold">{t("admin.cows.addCowHeading")}</h2>
           <CreateCowForm locations={activeLocations} groups={activeGroups} />
         </Panel>
         <Panel>
-          <h2 className="mb-4 font-display text-lg font-semibold">Add group</h2>
+          <h2 className="mb-4 font-display text-lg font-semibold">{t("admin.cows.addGroupHeading")}</h2>
           <CreateGroupForm />
           {groups.length === 0 ? (
             <EmptyState
               className="mt-4"
-              title="No groups yet"
-              hint="Optional — use groups like Lactating or Dry to batch cows later."
+              title={t("admin.cows.emptyGroupsTitle")}
+              hint={t("admin.cows.emptyGroupsHint")}
             />
           ) : (
             <ul className="mt-4 space-y-1.5 text-sm text-muted-foreground">
@@ -57,12 +71,11 @@ export default async function CowsPage() {
       </div>
 
       <section className="space-y-3 animate-rise-delay-2">
-        <h2 className="font-display text-lg font-semibold">Herd ({cowList.length})</h2>
+        <h2 className="font-display text-lg font-semibold">
+          {t("admin.cows.herdHeading", { count: cowList.length })}
+        </h2>
         {cowList.length === 0 ? (
-          <EmptyState
-            title="Herd is empty"
-            hint="Add a cow above — farm ID and name are enough to start."
-          />
+          <EmptyState title={t("admin.cows.emptyHerdTitle")} hint={t("admin.cows.emptyHerdHint")} />
         ) : (
           <ul className="space-y-4">
             {cowList.map((cow) => (
@@ -74,16 +87,19 @@ export default async function CowsPage() {
                         {cow.internalCode} · {cow.name}
                       </p>
                       <p className="mt-1 text-sm text-muted-foreground">
-                        Tag{" "}
-                        <span className="text-primary">{cow.currentTagNumber ?? "—"}</span> ·{" "}
-                        {cow.breed ?? "Breed n/a"} · {cow.locationName ?? "No location"} · {cow.status}
+                        {t("admin.cows.cowMeta", {
+                          tag: cow.currentTagNumber ?? t("common.notAvailable"),
+                          breed: cow.breed ?? t("admin.cows.breedUnknown"),
+                          location: cow.locationName ?? t("admin.cows.noLocation"),
+                          status: statusLabel(t, cow.status),
+                        })}
                       </p>
                     </div>
                     {cow.status === "ACTIVE" ? (
                       <form action={archiveCowAction}>
                         <input type="hidden" name="id" value={cow.id} />
                         <Button type="submit" size="sm" variant="outline">
-                          Archive
+                          {t("common.archive")}
                         </Button>
                       </form>
                     ) : null}

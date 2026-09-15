@@ -7,6 +7,9 @@ import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { completeTaskAction, startTaskAction } from "@/features/tasks/actions";
 import { logoutAction } from "@/features/auth/actions";
 import { farmDateKey } from "@/lib/formatting/farm-time";
+import type { Translator } from "@/i18n/get-dictionary";
+import { LocaleSwitcher } from "@/i18n/locale-switcher";
+import { getTranslator } from "@/i18n/server";
 import { requirePermission } from "@/server/permissions/check";
 import { bucketTasks, listTasksForUser } from "@/server/tasks/service";
 
@@ -19,8 +22,15 @@ function formatWindow(startIso: string, endIso: string) {
   return `${new Date(startIso).toLocaleTimeString("en-IN", opts)}–${new Date(endIso).toLocaleTimeString("en-IN", opts)} IST`;
 }
 
+function statusLabel(t: Translator, status: string) {
+  const key = `status.${status}`;
+  const label = t(key);
+  return label === key ? status : label;
+}
+
 function TaskCard({
   task,
+  t,
 }: {
   task: {
     id: string;
@@ -32,19 +42,24 @@ function TaskCard({
     dueEndAt: string;
     proofType: string;
   };
+  t: Translator;
 }) {
   return (
     <li className="rounded-xl border border-border/60 bg-secondary/30 p-4 space-y-3">
       <div>
         <p className="font-display text-lg font-semibold">{task.name}</p>
         <p className="mt-1 text-sm text-muted-foreground">
-          {task.categoryName} · {formatWindow(task.dueStartAt, task.dueEndAt)} · {task.status}
+          {t("employee.today.taskMeta", {
+            categoryName: task.categoryName,
+            timeWindow: formatWindow(task.dueStartAt, task.dueEndAt),
+            status: statusLabel(t, task.status),
+          })}
         </p>
         {task.instructions ? (
           <p className="mt-2 text-sm leading-relaxed text-foreground/85">{task.instructions}</p>
         ) : null}
         {task.proofType === "VIDEO" ? (
-          <p className="mt-2 text-xs text-primary/80">Live video proof required (upload in next phase).</p>
+          <p className="mt-2 text-xs text-primary/80">{t("employee.today.videoProofNotice")}</p>
         ) : null}
       </div>
       <div className="flex flex-wrap gap-2">
@@ -52,7 +67,7 @@ function TaskCard({
           <form action={startTaskAction}>
             <input type="hidden" name="taskId" value={task.id} />
             <Button type="submit" size="sm">
-              Start
+              {t("common.start")}
             </Button>
           </form>
         ) : null}
@@ -60,7 +75,7 @@ function TaskCard({
           <form action={completeTaskAction}>
             <input type="hidden" name="taskId" value={task.id} />
             <Button type="submit" size="sm" variant="secondary">
-              Complete
+              {t("common.complete")}
             </Button>
           </form>
         ) : null}
@@ -69,31 +84,30 @@ function TaskCard({
   );
 }
 
-const SECTION_HINTS: Record<string, string> = {
-  Overdue: "You’re clear — nothing overdue.",
-  "Due now": "No tasks in the current window. Check Upcoming.",
-  Upcoming: "Nothing later today. Take a breather.",
-  Completed: "Finish a task and it will show up here.",
-};
-
 function Section({
   title,
+  sectionKey,
+  hintKey,
   tasks,
+  t,
 }: {
   title: string;
+  sectionKey: string;
+  hintKey: string;
   tasks: Parameters<typeof TaskCard>[0]["task"][];
+  t: Translator;
 }) {
   return (
     <Panel className="space-y-3">
       <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-primary/80">
-        {title} ({tasks.length})
+        {t("employee.today.sectionHeading", { title, count: tasks.length })}
       </h2>
       {tasks.length === 0 ? (
-        <EmptyState title={`No ${title.toLowerCase()} tasks`} hint={SECTION_HINTS[title]} />
+        <EmptyState title={t("employee.today.emptySectionTitle", { section: sectionKey })} hint={t(hintKey)} />
       ) : (
         <ul className="space-y-3">
           {tasks.map((task) => (
-            <TaskCard key={task.id} task={task} />
+            <TaskCard key={task.id} task={task} t={t} />
           ))}
         </ul>
       )}
@@ -109,21 +123,24 @@ export default async function EmployeeTodayPage() {
     redirect("/login");
   }
 
-  const tasks = await listTasksForUser(user.id, farmDateKey());
+  const t = await getTranslator();
+  const farmDate = farmDateKey();
+  const tasks = await listTasksForUser(user.id, farmDate);
   const buckets = bucketTasks(tasks);
 
   return (
     <PageShell width="narrow">
       <PageHeader
-        eyebrow="Employee"
-        title="Today"
-        description={`${user.displayName} · ${farmDateKey()}`}
+        eyebrow={t("employee.today.eyebrow")}
+        title={t("employee.today.title")}
+        description={t("employee.today.description", { displayName: user.displayName, farmDate })}
         actions={
           <div className="flex items-center gap-2">
+            <LocaleSwitcher size="sm" className="border border-border/70 rounded-full" />
             <ThemeToggle size="sm" className="border border-border/70" />
             <form action={logoutAction}>
               <Button type="submit" variant="outline" size="sm">
-                Log out
+                {t("common.logOut")}
               </Button>
             </form>
           </div>
@@ -131,10 +148,34 @@ export default async function EmployeeTodayPage() {
       />
 
       <div className="space-y-4 animate-rise-delay-1">
-        <Section title="Overdue" tasks={buckets.overdue} />
-        <Section title="Due now" tasks={buckets.dueNow} />
-        <Section title="Upcoming" tasks={buckets.upcoming} />
-        <Section title="Completed" tasks={buckets.completed} />
+        <Section
+          title={t("employee.today.sectionOverdue")}
+          sectionKey={t("employee.today.sectionOverdue").toLowerCase()}
+          hintKey="employee.today.hintOverdue"
+          tasks={buckets.overdue}
+          t={t}
+        />
+        <Section
+          title={t("employee.today.sectionDueNow")}
+          sectionKey={t("employee.today.sectionDueNow").toLowerCase()}
+          hintKey="employee.today.hintDueNow"
+          tasks={buckets.dueNow}
+          t={t}
+        />
+        <Section
+          title={t("employee.today.sectionUpcoming")}
+          sectionKey={t("employee.today.sectionUpcoming").toLowerCase()}
+          hintKey="employee.today.hintUpcoming"
+          tasks={buckets.upcoming}
+          t={t}
+        />
+        <Section
+          title={t("employee.today.sectionCompleted")}
+          sectionKey={t("employee.today.sectionCompleted").toLowerCase()}
+          hintKey="employee.today.hintCompleted"
+          tasks={buckets.completed}
+          t={t}
+        />
       </div>
     </PageShell>
   );
