@@ -12,6 +12,7 @@ import {
   createTemplate,
   generateTasks,
   startTask,
+  verifyTask,
 } from "@/server/tasks/service";
 
 export type FormState = { error?: string; success?: string };
@@ -162,4 +163,22 @@ export async function completeTaskAction(formData: FormData) {
   }
   revalidatePath("/employee/today");
   redirect("/employee/today");
+}
+
+export async function verifyTaskAction(formData: FormData) {
+  try {
+    await requirePermission("task.verify");
+  } catch {
+    redirect("/login");
+  }
+  try {
+    await verifyTask(String(formData.get("taskId") ?? ""));
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "errors.tasks.cannotVerifyTaskStatus";
+    const key = message.startsWith("errors.") ? message : "errors.tasks.cannotVerifyTaskStatus";
+    redirect(`/supervisor?error=${encodeURIComponent(key)}`);
+  }
+  revalidatePath("/supervisor");
+  revalidatePath("/admin/tasks");
+  redirect("/supervisor");
 }

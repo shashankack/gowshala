@@ -6,12 +6,17 @@ import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { LocaleSwitcher } from "@/i18n/locale-switcher";
 import { getTranslator } from "@/i18n/server";
 import { getSessionUser } from "@/server/auth/session";
+import { getUserRoles } from "@/server/permissions/check";
 
 export const revalidate = 0;
 
 export default async function Home() {
   const user = await getSessionUser();
   const t = await getTranslator();
+  const roles = user ? await getUserRoles(user.id) : [];
+  const isAdmin = roles.includes("ADMIN");
+  const isSupervisor = roles.includes("SUPERVISOR");
+  const isEmployee = roles.includes("EMPLOYEE");
 
   return (
     <PageShell>
@@ -38,14 +43,23 @@ export default async function Home() {
           <nav className="flex flex-wrap gap-3 animate-rise-delay-1">
             {user ? (
               <>
-                <Button asChild size="lg">
-                  <Link href="/admin">{t("common.admin")}</Link>
-                </Button>
-                <span className="contents md:hidden">
-                  <Button asChild variant="secondary" size="lg">
-                    <Link href="/employee/today">{t("nav.employeeToday")}</Link>
+                {isAdmin ? (
+                  <Button asChild size="lg">
+                    <Link href="/admin">{t("common.admin")}</Link>
                   </Button>
-                </span>
+                ) : null}
+                {isAdmin || isSupervisor ? (
+                  <Button asChild size="lg" variant={isAdmin ? "secondary" : "default"}>
+                    <Link href="/supervisor">{t("common.supervisor")}</Link>
+                  </Button>
+                ) : null}
+                {isEmployee || isAdmin ? (
+                  <span className="contents md:hidden">
+                    <Button asChild variant="secondary" size="lg">
+                      <Link href="/employee/today">{t("nav.employeeToday")}</Link>
+                    </Button>
+                  </span>
+                ) : null}
               </>
             ) : (
               <Button asChild size="lg">

@@ -36,6 +36,13 @@
       "when": 1789783797651,
       "tag": "0004_task_proofs",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1789796798152,
+      "tag": "0005_milk_tracking",
+      "breakpoints": true
     }
   ]
 }

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ClipboardList, MapPin, Milk, Users } from "lucide-react";
+import { ClipboardList, Droplets, Eye, MapPin, Milk, Users } from "lucide-react";
 import type { ComponentType } from "react";
 
 import { EmptyState } from "@/components/layout/empty-state";
@@ -10,7 +10,9 @@ import { listCows } from "@/server/cows/service";
 import { listEmployees } from "@/server/employees/service";
 import { listLocations } from "@/server/locations/service";
 import { requirePermission } from "@/server/permissions/check";
+import { getFarmMilkDaySummary } from "@/server/milk/service";
 import { listTemplates } from "@/server/tasks/service";
+import { farmDateKey } from "@/lib/formatting/farm-time";
 import { cn } from "@/lib/utils";
 
 export default async function AdminPage() {
@@ -23,11 +25,12 @@ export default async function AdminPage() {
 
   const t = await getTranslator();
 
-  const [employees, locations, cows, templates] = await Promise.all([
+  const [employees, locations, cows, templates, milkToday] = await Promise.all([
     listEmployees(),
     listLocations(),
     listCows(),
     listTemplates(),
+    getFarmMilkDaySummary(farmDateKey()),
   ]);
 
   const activeStaff = employees.filter((e) => e.employmentStatus === "ACTIVE").length;
@@ -38,6 +41,22 @@ export default async function AdminPage() {
   const needsSetup = activeStaff === 0 || activeHerd === 0 || activeSheds === 0 || activeRoutines === 0;
 
   const actions = [
+    {
+      href: "/supervisor",
+      title: t("admin.dashboard.actionOpsTitle"),
+      hint: t("admin.dashboard.actionOpsHint"),
+      countLabel: t("admin.dashboard.actionOpsCount"),
+      icon: Eye,
+    },
+    {
+      href: "/admin/milk",
+      title: t("admin.dashboard.actionMilkTitle"),
+      hint: t("admin.dashboard.actionMilkHint"),
+      countLabel: t("admin.dashboard.actionMilkCount", {
+        litres: milkToday.dailyTotal.toFixed(1),
+      }),
+      icon: Droplets,
+    },
     {
       href: "/admin/employees",
       title: t("admin.dashboard.actionPeopleTitle"),

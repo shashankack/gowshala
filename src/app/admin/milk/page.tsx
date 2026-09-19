@@ -1,0 +1,153 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
+
+import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/layout/empty-state";
+import { PageHeader, PageShell, Panel } from "@/components/layout/page-shell";
+import { MilkStartSessionButton } from "@/features/milk/start-session-button";
+import { farmDateKey, toFarmParts } from "@/lib/formatting/farm-time";
+import { suggestMilkShift } from "@/lib/constants/milk";
+import { getTranslator } from "@/i18n/server";
+import { requirePermission } from "@/server/permissions/check";
+import {
+  getFarmMilkDaySummary,
+  getFarmMilkTrend,
+} from "@/server/milk/service";
+
+function shiftLabel(t: (key: string) => string, shift: string) {
+  const key = `milk.shift.${shift}`;
+  const label = t(key);
+  return label === key ? shift : label;
+}
+
+function statusLabel(t: (key: string) => string, status: string) {
+  const key = `milk.status.${status}`;
+  const label = t(key);
+  return label === key ? status : label;
+}
+
+export default async function AdminMilkPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ error?: string }>;
+}) {
+  try {
+    await requirePermission("milk.read");
+  } catch {
+    redirect("/login");
+  }
+
+  const t = await getTranslator();
+  const params = searchParams ? await searchParams : {};
+  const farmDate = farmDateKey();
+  const [summary, trend] = await Promise.all([
+    getFarmMilkDaySummary(farmDate),
+    getFarmMilkTrend(7),
+  ]);
+  const defaultShift = suggestMilkShift(toFarmParts().hour);
+  const errorKey = params.error?.startsWith("errors.") ? params.error : null;
+  const maxTrend = Math.max(...trend.map((d) => d.totalLitres), 1);
+
+  return (
+    <PageShell width="wide">
+      <PageHeader
+        eyebrow={t("admin.milk.eyebrow")}
+        title={t("admin.milk.title")}
+        description={t("admin.milk.description", { farmDate })}
+        actions={<MilkStartSessionButton defaultShift={defaultShift} returnTo="/admin/milk" />}
+      />
+
+      {errorKey ? (
+        <Panel className="animate-rise">
+          <p className="text-sm text-destructive">{t(errorKey)}</p>
+        </Panel>
+      ) : null}
+
+      <div className="grid gap-4 sm:grid-cols-3 animate-rise-delay-1">
+        <Panel>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+            {t("admin.milk.statMorning")}
+          </p>
+          <p className="mt-2 font-display text-3xl font-semibold tabular-nums">
+            {(summary.morning?.totalLitres ?? 0).toFixed(1)} L
+          </p>
+        </Panel>
+        <Panel>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+            {t("admin.milk.statEvening")}
+          </p>
+          <p className="mt-2 font-display text-3xl font-semibold tabular-nums">
+            {(summary.evening?.totalLitres ?? 0).toFixed(1)} L
+          </p>
+        </Panel>
+        <Panel>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+            {t("admin.milk.statDaily")}
+          </p>
+          <p className="mt-2 font-display text-3xl font-semibold tabular-nums text-primary">
+            {summary.dailyTotal.toFixed(1)} L
+          </p>
+        </Panel>
+      </div>
+
+      <Panel className="animate-rise-delay-1">
+        <h2 className="font-display text-lg font-semibold">{t("admin.milk.trendHeading")}</h2>
+        <div className="mt-4 flex items-end gap-2 h-28">
+          {trend.map((day) => (
+            <div key={day.dateKey} className="flex min-w-0 flex-1 flex-col items-center gap-1">
+              <div
+                className="w-full rounded-t-md bg-primary/80"
+                style={{ height: `${Math.max(4, (day.totalLitres / maxTrend) * 100)}%` }}
+                title={`${day.totalLitres.toFixed(1)} L`}
+              />
+              <span className="truncate text-[10px] text-muted-foreground">
+                {day.dateKey.slice(5)}
+              </span>
+            </div>
+          ))}
+        </div>
+      </Panel>
+
+      <Panel className="!p-0 overflow-hidden animate-rise-delay-2">
+        <div className="border-b border-border/60 px-4 py-3 sm:px-6">
+          <h2 className="font-display text-lg font-semibold">
+            {t("admin.milk.sessionsHeading", { count: summary.sessions.length })}
+          </h2>
+        </div>
+        {summary.sessions.length === 0 ? (
+          <div className="px-4 py-6 sm:px-6">
+            <EmptyState
+              title={t("admin.milk.emptySessionsTitle")}
+              hint={t("admin.milk.emptySessionsHint")}
+            />
+          </div>
+        ) : (
+          <ul className="divide-y divide-border/50">
+            {summary.sessions.map((session) => (
+              <li
+                key={session.id}
+                className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6"
+              >
+                <div>
+                  <p className="font-medium">
+                    {shiftLabel(t, session.shift)} · {statusLabel(t, session.status)}
+                  </p>
+                  <p className="text-sm text-muted-foreground">
+                    {t("admin.milk.sessionMeta", {
+                      entries: session.entryCount,
+                      litres: session.totalLitres.toFixed(1),
+                      by: session.createdByName,
+                    })}
+                  </p>
+                </div>
+                <Button asChild size="sm" variant="outline">
+                  <Link href={`/admin/milk/${session.id}`}>{t("admin.milk.openSession")}</Link>
+                </Button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Panel>
+    </PageShell>
+  );
+}

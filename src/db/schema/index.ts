@@ -13,3 +13,4 @@ export {
   taskTemplates,
   taskTemplateVersions,
 } from "./tasks";
+export { milkEntries, milkSessions } from "./milk";

@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 import { PageHeader, PageShell, Panel } from "@/components/layout/page-shell";
@@ -12,7 +13,8 @@ import { farmDateKey } from "@/lib/formatting/farm-time";
 import { LocaleSwitcher } from "@/i18n/locale-switcher";
 import { getTranslator } from "@/i18n/server";
 import { getConfirmedProofForTask } from "@/server/proof/service";
-import { requirePermission } from "@/server/permissions/check";
+import { listOpenMilkSessions } from "@/server/milk/service";
+import { requirePermission, userHasPermission } from "@/server/permissions/check";
 import { bucketTasks, listTasksForUser } from "@/server/tasks/service";
 
 function formatWindow(startIso: string, endIso: string) {
@@ -74,6 +76,8 @@ export default async function EmployeeTodayPage({
     completed: await withProofIds(raw.completed, user.id),
   };
   const errorKey = params.error?.startsWith("errors.") ? params.error : null;
+  const canEnterMilk = await userHasPermission(user.id, "milk.create");
+  const openMilk = canEnterMilk ? await listOpenMilkSessions() : [];
 
   return (
     <PageShell width="narrow">
@@ -96,6 +100,22 @@ export default async function EmployeeTodayPage({
           </div>
         }
       />
+
+      {canEnterMilk ? (
+        <Panel className="flex flex-wrap items-center justify-between gap-3 animate-rise">
+          <div>
+            <p className="font-display text-lg font-semibold">{t("employee.milk.todayLinkTitle")}</p>
+            <p className="text-sm text-muted-foreground">
+              {openMilk.length > 0
+                ? t("employee.milk.todayLinkOpen", { count: openMilk.length })
+                : t("employee.milk.todayLinkHint")}
+            </p>
+          </div>
+          <Button asChild size="sm">
+            <Link href="/employee/milk">{t("employee.milk.todayLinkButton")}</Link>
+          </Button>
+        </Panel>
+      ) : null}
 
       {errorKey ? (
         <Panel className="animate-rise">

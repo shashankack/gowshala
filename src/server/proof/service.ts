@@ -1,7 +1,7 @@
 import { and, asc, eq, inArray } from "drizzle-orm";
 
 import { getDb } from "@/db/client";
-import { taskAssignments, taskInstances, taskProofs } from "@/db/schema";
+import { taskAssignments, taskInstances, taskProofs, users } from "@/db/schema";
 import { DEFAULT_FARM_ID } from "@/lib/constants/farm";
 import { farmDateKey, farmLocalToUtc, listFarmDateKeys } from "@/lib/formatting/farm-time";
 import { buildFarmObjectKey, getR2 } from "@/server/storage/r2";
@@ -451,15 +451,18 @@ export async function listConfirmedProofsForFarmDate(
       proofId: taskProofs.id,
       taskInstanceId: taskProofs.taskInstanceId,
       userId: taskProofs.userId,
+      displayName: users.displayName,
       durationSeconds: taskProofs.durationSeconds,
       mimeType: taskProofs.mimeType,
       status: taskProofs.status,
       serverReceivedAt: taskProofs.serverReceivedAt,
       taskName: taskInstances.name,
+      taskStatus: taskInstances.status,
       dueStartAt: taskInstances.dueStartAt,
     })
     .from(taskProofs)
     .innerJoin(taskInstances, eq(taskProofs.taskInstanceId, taskInstances.id))
+    .innerJoin(users, eq(taskProofs.userId, users.id))
     .where(
       and(
         eq(taskProofs.farmId, farmId),

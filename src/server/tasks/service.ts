@@ -21,7 +21,7 @@ import {
   listFarmDateKeys,
   weekdayOfFarmDate,
 } from "@/lib/formatting/farm-time";
-import { getConfirmedProofForTask } from "@/server/proof/service";
+import { getConfirmedProofForTask, listConfirmedProofIdsByTaskIds } from "@/server/proof/service";
 
 export async function listCategories(farmId = DEFAULT_FARM_ID) {
   const db = getDb();
@@ -475,6 +475,89 @@ export async function completeTask(taskId: string, userId: string) {
   await db
     .update(taskInstances)
     .set({ status: "COMPLETED", completedAt: now, updatedAt: now })
+    .where(eq(taskInstances.id, taskId));
+}
+
+export type FarmOpsTask = {
+  id: string;
+  name: string;
+  instructions: string | null;
+  categoryName: string;
+  status: string;
+  dueStartAt: string;
+  dueEndAt: string;
+  graceUntilAt: string;
+  proofType: string;
+  assignees: { userId: string; displayName: string; employeeCode: string | null }[];
+  proofId: string | null;
+};
+
+/** Today's farm board for supervisors/admins — tasks + assignees + proof ids. */
+export async function listFarmOpsBoard(dateKey = farmDateKey(), farmId = DEFAULT_FARM_ID): Promise<FarmOpsTask[]> {
+  const instances = await listInstancesForFarmDate(dateKey, farmId);
+  if (instances.length === 0) return [];
+
+  const ids = instances.map((t) => t.id);
+  const db = getDb();
+  const [assignmentRows, proofByTask] = await Promise.all([
+    db
+      .select({
+        taskInstanceId: taskAssignments.taskInstanceId,
+        userId: users.id,
+        displayName: users.displayName,
+        employeeCode: employeeProfiles.employeeCode,
+      })
+      .from(taskAssignments)
+      .innerJoin(users, eq(taskAssignments.userId, users.id))
+      .leftJoin(employeeProfiles, eq(employeeProfiles.userId, users.id))
+      .where(inArray(taskAssignments.taskInstanceId, ids))
+      .all(),
+    listConfirmedProofIdsByTaskIds(ids),
+  ]);
+
+  const assigneesByTask = new Map<string, FarmOpsTask["assignees"]>();
+  for (const row of assignmentRows) {
+    const list = assigneesByTask.get(row.taskInstanceId) ?? [];
+    list.push({
+      userId: row.userId,
+      displayName: row.displayName,
+      employeeCode: row.employeeCode,
+    });
+    assigneesByTask.set(row.taskInstanceId, list);
+  }
+
+  return instances.map((task) => ({
+    id: task.id,
+    name: task.name,
+    instructions: task.instructions,
+    categoryName: task.categoryName,
+    status: task.status,
+    dueStartAt: task.dueStartAt,
+    dueEndAt: task.dueEndAt,
+    graceUntilAt: task.graceUntilAt,
+    proofType: task.proofType,
+    assignees: assigneesByTask.get(task.id) ?? [],
+    proofId: proofByTask.get(task.id) ?? null,
+  }));
+}
+
+export async function verifyTask(taskId: string) {
+  const db = getDb();
+  const task = await db.select().from(taskInstances).where(eq(taskInstances.id, taskId)).get();
+  if (!task) throw new Error("errors.tasks.taskNotFound");
+  if (task.status !== "COMPLETED") {
+    throw new Error("errors.tasks.cannotVerifyTaskStatus");
+  }
+
+  if (task.proofType === "VIDEO") {
+    const proof = await getConfirmedProofForTask(taskId);
+    if (!proof?.r2ObjectKey) throw new Error("errors.proof.requiredBeforeComplete");
+  }
+
+  const now = new Date().toISOString();
+  await db
+    .update(taskInstances)
+    .set({ status: "VERIFIED", updatedAt: now })
     .where(eq(taskInstances.id, taskId));
 }
 

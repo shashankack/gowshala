@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ClipboardList,
+  Droplets,
+  Eye,
   LayoutDashboard,
   LogOut,
   MapPin,
@@ -29,11 +31,25 @@ const links = [
     essential: true,
   },
   {
+    href: "/supervisor",
+    labelKey: "nav.operations",
+    icon: Eye,
+    match: (path: string) => path.startsWith("/supervisor"),
+    essential: true,
+  },
+  {
     href: "/admin/tasks",
     labelKey: "nav.tasks",
     icon: ClipboardList,
     match: (path: string) => path.startsWith("/admin/tasks"),
     essential: true,
+  },
+  {
+    href: "/admin/milk",
+    labelKey: "nav.milk",
+    icon: Droplets,
+    match: (path: string) => path.startsWith("/admin/milk"),
+    essential: false,
   },
   {
     href: "/admin/cows",
