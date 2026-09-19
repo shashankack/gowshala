@@ -17,4 +17,8 @@ export default defineConfig({
       },
     }),
   ],
+  server: {
+    // Cloudflare quick tunnels (cloudflared --url) use *.trycloudflare.com
+    allowedHosts: [".trycloudflare.com"],
+  },
 });

@@ -1,14 +1,17 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { ClipboardList, MapPin, Milk, Users } from "lucide-react";
+import type { ComponentType } from "react";
 
-import { Button } from "@/components/ui/button";
-import { PageHeader, PageShell, Panel } from "@/components/layout/page-shell";
+import { EmptyState } from "@/components/layout/empty-state";
+import { PageHeader, PageShell } from "@/components/layout/page-shell";
 import { getTranslator } from "@/i18n/server";
-import { listCows, listCowGroups } from "@/server/cows/service";
+import { listCows } from "@/server/cows/service";
 import { listEmployees } from "@/server/employees/service";
 import { listLocations } from "@/server/locations/service";
 import { requirePermission } from "@/server/permissions/check";
 import { listTemplates } from "@/server/tasks/service";
+import { cn } from "@/lib/utils";
 
 export default async function AdminPage() {
   let user;
@@ -20,44 +23,111 @@ export default async function AdminPage() {
 
   const t = await getTranslator();
 
-  const [employees, locations, cows, groups, templates] = await Promise.all([
+  const [employees, locations, cows, templates] = await Promise.all([
     listEmployees(),
     listLocations(),
     listCows(),
-    listCowGroups(),
     listTemplates(),
   ]);
+
+  const activeStaff = employees.filter((e) => e.employmentStatus === "ACTIVE").length;
+  const activeSheds = locations.filter((l) => l.isActive).length;
+  const activeHerd = cows.filter((c) => c.status === "ACTIVE").length;
+  const activeRoutines = templates.filter((tpl) => tpl.isActive).length;
+
+  const needsSetup = activeStaff === 0 || activeHerd === 0 || activeSheds === 0 || activeRoutines === 0;
+
+  const actions = [
+    {
+      href: "/admin/employees",
+      title: t("admin.dashboard.actionPeopleTitle"),
+      hint: t("admin.dashboard.actionPeopleHint"),
+      countLabel: t("admin.dashboard.actionPeopleCount", { count: activeStaff }),
+      icon: Users,
+    },
+    {
+      href: "/admin/cows",
+      title: t("admin.dashboard.actionHerdTitle"),
+      hint: t("admin.dashboard.actionHerdHint"),
+      countLabel: t("admin.dashboard.actionHerdCount", { count: activeHerd }),
+      icon: Milk,
+    },
+    {
+      href: "/admin/locations",
+      title: t("admin.dashboard.actionShedsTitle"),
+      hint: t("admin.dashboard.actionShedsHint"),
+      countLabel: t("admin.dashboard.actionShedsCount", { count: activeSheds }),
+      icon: MapPin,
+    },
+    {
+      href: "/admin/tasks",
+      title: t("admin.dashboard.actionWorkTitle"),
+      hint: t("admin.dashboard.actionWorkHint"),
+      countLabel: t("admin.dashboard.actionWorkCount", { count: activeRoutines }),
+      icon: ClipboardList,
+    },
+  ] as const;
 
   return (
     <PageShell>
       <PageHeader
         eyebrow={t("admin.dashboard.eyebrow")}
         title={t("admin.dashboard.title")}
-        description={t("admin.dashboard.signedInAs", { displayName: user.displayName })}
+        description={t("admin.dashboard.description", { displayName: user.displayName })}
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5 animate-rise-delay-1">
-        <Stat label={t("admin.dashboard.statEmployees")} value={employees.length} href="/admin/employees" />
-        <Stat label={t("admin.dashboard.statLocations")} value={locations.length} href="/admin/locations" />
-        <Stat label={t("admin.dashboard.statCows")} value={cows.length} href="/admin/cows" />
-        <Stat label={t("admin.dashboard.statGroups")} value={groups.length} href="/admin/cows" />
-        <Stat label={t("admin.dashboard.statTemplates")} value={templates.length} href="/admin/tasks" />
-      </div>
+      {needsSetup ? (
+        <EmptyState
+          className="animate-rise-delay-1"
+          title={t("admin.dashboard.setupTitle")}
+          hint={t("admin.dashboard.setupHint")}
+        />
+      ) : null}
 
-      <Panel className="animate-rise-delay-2">
-        <Button asChild variant="secondary">
-          <Link href="/api/health">{t("common.healthCheck")}</Link>
-        </Button>
-      </Panel>
+      <div className="grid gap-4 sm:grid-cols-2 animate-rise-delay-1">
+        {actions.map((action) => (
+          <ActionCard key={action.href} {...action} />
+        ))}
+      </div>
     </PageShell>
   );
 }
 
-function Stat({ label, value, href }: { label: string; value: number; href: string }) {
+function ActionCard({
+  href,
+  title,
+  hint,
+  countLabel,
+  icon: Icon,
+}: {
+  href: string;
+  title: string;
+  hint: string;
+  countLabel: string;
+  icon: ComponentType<{ className?: string }>;
+}) {
   return (
-    <Link href={href} className="stat-tile glass-panel block rounded-2xl p-4 sm:p-5">
-      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">{label}</p>
-      <p className="mt-3 font-display text-4xl font-semibold text-primary">{value}</p>
+    <Link
+      href={href}
+      className={cn(
+        "stat-tile glass-panel group flex flex-col gap-4 rounded-2xl p-5 sm:p-6",
+        "transition-colors hover:border-primary/35",
+      )}
+    >
+      <div className="flex items-start justify-between gap-3">
+        <span className="flex size-11 items-center justify-center rounded-xl bg-primary/15 text-primary">
+          <Icon className="size-5" />
+        </span>
+        <span className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+          {countLabel}
+        </span>
+      </div>
+      <div className="space-y-1.5">
+        <h2 className="font-display text-xl font-semibold tracking-tight group-hover:text-primary">
+          {title}
+        </h2>
+        <p className="text-sm leading-relaxed text-muted-foreground">{hint}</p>
+      </div>
     </Link>
   );
 }

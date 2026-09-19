@@ -29,6 +29,13 @@
       "when": 1789482883669,
       "tag": "0003_rainy_silvermane",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1789783797651,
+      "tag": "0004_task_proofs",
+      "breakpoints": true
     }
   ]
 }

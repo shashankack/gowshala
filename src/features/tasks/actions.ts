@@ -153,7 +153,13 @@ export async function completeTaskAction(formData: FormData) {
   } catch {
     redirect("/login");
   }
-  await completeTask(String(formData.get("taskId") ?? ""), user.id);
+  try {
+    await completeTask(String(formData.get("taskId") ?? ""), user.id);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "errors.proof.requiredBeforeComplete";
+    const key = message.startsWith("errors.") ? message : "errors.proof.requiredBeforeComplete";
+    redirect(`/employee/today?error=${encodeURIComponent(key)}`);
+  }
   revalidatePath("/employee/today");
   redirect("/employee/today");
 }

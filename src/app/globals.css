@@ -127,16 +127,31 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-body::-webkit-scrollbar {
+/* Thin branded scrollbars — body + every overflow container */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--primary)) hsl(var(--background));
+}
+
+*::-webkit-scrollbar {
   width: 1px;
   height: 3px;
   background: hsl(var(--background));
   border-radius: 4px;
 }
 
-body::-webkit-scrollbar-thumb {
+*::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+  border-radius: 4px;
+}
+
+*::-webkit-scrollbar-thumb {
   background: hsl(var(--primary));
   border-radius: 4px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.85);
 }
 
 h1,
@@ -202,7 +217,11 @@ a {
 }
 
 .glass-panel {
-  background: linear-gradient(160deg, hsl(var(--glass-from)), hsl(var(--glass-to)));
+  background: linear-gradient(
+    160deg,
+    hsl(var(--glass-from)),
+    hsl(var(--glass-to))
+  );
   border: 1px solid hsl(var(--glass-border));
   box-shadow:
     0 0 0 1px hsl(var(--field-inset)) inset,
@@ -213,7 +232,11 @@ a {
 }
 
 .glass-panel-strong {
-  background: linear-gradient(165deg, hsl(var(--glass-strong-from)), hsl(var(--glass-strong-to)));
+  background: linear-gradient(
+    165deg,
+    hsl(var(--glass-strong-from)),
+    hsl(var(--glass-strong-to))
+  );
   border: 1px solid hsl(var(--glass-strong-border));
   box-shadow:
     0 0 0 1px hsl(var(--glow) / 0.05) inset,

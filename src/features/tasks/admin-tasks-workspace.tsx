@@ -1,0 +1,330 @@
+"use client";
+
+import { CheckCircle2, ChevronRight, ClipboardList, Plus } from "lucide-react";
+import { useMemo, useState } from "react";
+
+import { EmptyState } from "@/components/layout/empty-state";
+import { Panel } from "@/components/layout/page-shell";
+import { Button } from "@/components/ui/button";
+import { Modal } from "@/components/ui/modal";
+import { CreateCategoryForm, CreateTemplateForm } from "@/features/tasks/forms";
+import { useT } from "@/i18n/locale-provider";
+import { cn } from "@/lib/utils";
+
+export type AdminTodayTask = {
+  id: string;
+  name: string;
+  instructions: string | null;
+  categoryName: string;
+  status: string;
+  dueStartAt: string;
+  dueEndAt: string;
+  proofType: string;
+  timeWindow: string;
+  proofId: string | null;
+};
+
+export type AdminTemplateRow = {
+  id: string;
+  name: string;
+  categoryName: string;
+  isActive: boolean;
+};
+
+type CreateModal = "category" | "template" | null;
+
+function statusLabel(t: (key: string) => string, status: string) {
+  const key = `status.${status}`;
+  const label = t(key);
+  return label === key ? status : label;
+}
+
+function isCompletedStatus(status: string) {
+  return ["COMPLETED", "VERIFIED", "SUBMITTED"].includes(status);
+}
+
+function TodayTaskRow({
+  task,
+  compact = false,
+}: {
+  task: AdminTodayTask;
+  compact?: boolean;
+}) {
+  const t = useT();
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <li
+        className={cn(
+          "flex items-center gap-3 px-4 py-3 sm:px-6",
+          compact && "bg-secondary/15",
+        )}
+      >
+        {compact ? (
+          <CheckCircle2 className="size-5 shrink-0 text-primary" aria-hidden />
+        ) : (
+          <ClipboardList className="size-5 shrink-0 text-muted-foreground" aria-hidden />
+        )}
+        <div className="min-w-0 flex-1">
+          <p className="truncate font-medium">{task.name}</p>
+          <p className="truncate text-sm text-muted-foreground">
+            {task.categoryName} · {statusLabel(t, task.status)} · {task.timeWindow}
+          </p>
+          {!compact && task.proofType === "VIDEO" && !task.proofId ? (
+            <p className="mt-0.5 text-xs text-amber-700 dark:text-amber-400">
+              {t("admin.tasks.proofPending")}
+            </p>
+          ) : null}
+          {!compact && task.proofId ? (
+            <p className="mt-0.5 text-xs font-medium text-primary">{t("admin.tasks.proofReady")}</p>
+          ) : null}
+        </div>
+        <Button type="button" size="sm" variant="outline" onClick={() => setOpen(true)}>
+          {t("admin.tasks.viewTask")}
+        </Button>
+      </li>
+
+      <Modal open={open} onClose={() => setOpen(false)} title={task.name} size="sheet">
+        <div className="space-y-4">
+          <p className="text-sm text-muted-foreground">
+            {task.categoryName} · {statusLabel(t, task.status)} · {task.timeWindow}
+          </p>
+          {task.instructions ? (
+            <p className="text-sm leading-relaxed text-foreground/85">{task.instructions}</p>
+          ) : (
+            <p className="text-sm text-muted-foreground">{t("admin.tasks.noInstructions")}</p>
+          )}
+
+          {task.proofId ? (
+            <div className="space-y-2">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary/80">
+                {t("proof.watch")}
+              </p>
+              <video
+                controls
+                playsInline
+                className="aspect-video w-full rounded-lg bg-black object-contain"
+                src={`/api/proofs/${task.proofId}/media`}
+              />
+            </div>
+          ) : task.proofType === "VIDEO" ? (
+            <p className="text-sm text-muted-foreground">{t("admin.tasks.proofPending")}</p>
+          ) : (
+            <p className="text-sm text-muted-foreground">{t("admin.tasks.noProofRequired")}</p>
+          )}
+        </div>
+      </Modal>
+    </>
+  );
+}
+
+function CompletedTodaySection({ tasks }: { tasks: AdminTodayTask[] }) {
+  const t = useT();
+  const [expanded, setExpanded] = useState(false);
+
+  return (
+    <div className="border-t border-border/60">
+      <button
+        type="button"
+        onClick={() => setExpanded((v) => !v)}
+        aria-expanded={expanded}
+        className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left sm:px-6 hover:bg-secondary/30"
+      >
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary/80">
+            {t("admin.tasks.completedHeading", { count: tasks.length })}
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {tasks.length === 0
+              ? t("admin.tasks.completedEmpty")
+              : t("admin.tasks.completedSummary", { count: tasks.length })}
+          </p>
+        </div>
+        <ChevronRight
+          className={cn(
+            "size-5 shrink-0 text-muted-foreground transition-transform duration-200",
+            expanded && "rotate-90",
+          )}
+          aria-hidden
+        />
+      </button>
+      {expanded && tasks.length > 0 ? (
+        <ul className="divide-y divide-border/40 border-t border-border/40">
+          {tasks.map((task) => (
+            <TodayTaskRow key={task.id} task={task} compact />
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  );
+}
+
+export function AdminTasksWorkspace({
+  categories,
+  templates,
+  employees,
+  todayTasks,
+  farmDate,
+  templatePrereqHint,
+}: {
+  categories: { id: string; name: string; code: string }[];
+  templates: AdminTemplateRow[];
+  employees: { userId: string; displayName: string; employeeCode: string }[];
+  todayTasks: AdminTodayTask[];
+  farmDate: string;
+  templatePrereqHint: string;
+}) {
+  const t = useT();
+  const [createModal, setCreateModal] = useState<CreateModal>(null);
+
+  const { openTasks, completedTasks } = useMemo(() => {
+    const open: AdminTodayTask[] = [];
+    const completed: AdminTodayTask[] = [];
+    for (const task of todayTasks) {
+      if (isCompletedStatus(task.status)) completed.push(task);
+      else open.push(task);
+    }
+    return { openTasks: open, completedTasks: completed };
+  }, [todayTasks]);
+
+  const canCreateTemplate = categories.length > 0 && employees.length > 0;
+
+  return (
+    <div className="space-y-6">
+      <Panel className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 className="font-display text-lg font-semibold">{t("admin.tasks.setupHeading")}</h2>
+          <p className="mt-1 text-sm text-muted-foreground">{t("admin.tasks.setupHint")}</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Button type="button" size="sm" variant="outline" onClick={() => setCreateModal("category")}>
+            <Plus className="size-4" />
+            {t("admin.tasks.addCategoryButton")}
+          </Button>
+          <Button
+            type="button"
+            size="sm"
+            disabled={!canCreateTemplate}
+            onClick={() => setCreateModal("template")}
+          >
+            <Plus className="size-4" />
+            {t("admin.tasks.addTemplateButton")}
+          </Button>
+        </div>
+      </Panel>
+
+      {!canCreateTemplate ? (
+        <EmptyState title={t("admin.tasks.emptyTemplatePrereqTitle")} hint={templatePrereqHint} />
+      ) : null}
+
+      {categories.length > 0 ? (
+        <Panel>
+          <h2 className="mb-3 font-display text-lg font-semibold">
+            {t("admin.tasks.categoriesHeading", { count: categories.length })}
+          </h2>
+          <ul className="flex flex-wrap gap-2">
+            {categories.map((c) => (
+              <li
+                key={c.id}
+                className="rounded-lg border border-border/50 bg-secondary/30 px-3 py-1.5 text-sm"
+              >
+                {c.name} <span className="text-primary/80">({c.code})</span>
+              </li>
+            ))}
+          </ul>
+        </Panel>
+      ) : null}
+
+      <Panel className="!p-0 overflow-hidden">
+        <div className="border-b border-border/60 px-4 py-3 sm:px-6">
+          <h2 className="font-display text-lg font-semibold">
+            {t("admin.tasks.templatesHeading", { count: templates.length })}
+          </h2>
+        </div>
+        {templates.length === 0 ? (
+          <div className="px-4 py-6 sm:px-6">
+            <EmptyState
+              title={t("admin.tasks.emptyTemplatesTitle")}
+              hint={t("admin.tasks.emptyTemplatesHint")}
+            />
+          </div>
+        ) : (
+          <ul className="divide-y divide-border/50">
+            {templates.map((template) => (
+              <li key={template.id} className="px-4 py-3.5 sm:px-6">
+                <p className="font-medium">{template.name}</p>
+                <p className="text-sm text-muted-foreground">
+                  {t("admin.tasks.templateMeta", {
+                    categoryName: template.categoryName,
+                    status: template.isActive ? t("common.active") : t("common.archived"),
+                  })}
+                </p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Panel>
+
+      <Panel className="!p-0 overflow-hidden">
+        <div className="border-b border-border/60 px-4 py-3 sm:px-6">
+          <h2 className="font-display text-lg font-semibold">
+            {t("admin.tasks.todayHeading", {
+              farmDate,
+              count: todayTasks.length,
+            })}
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {t("admin.tasks.todayOpenSummary", {
+              open: openTasks.length,
+              completed: completedTasks.length,
+            })}
+          </p>
+        </div>
+
+        {todayTasks.length === 0 ? (
+          <div className="px-4 py-6 sm:px-6">
+            <EmptyState title={t("admin.tasks.emptyTodayTitle")} hint={t("admin.tasks.emptyTodayHint")} />
+          </div>
+        ) : (
+          <>
+            {openTasks.length === 0 ? (
+              <div className="px-4 py-5 sm:px-6">
+                <p className="text-sm text-muted-foreground">{t("admin.tasks.allCaughtUp")}</p>
+              </div>
+            ) : (
+              <ul className="divide-y divide-border/50">
+                {openTasks.map((task) => (
+                  <TodayTaskRow key={task.id} task={task} />
+                ))}
+              </ul>
+            )}
+            <CompletedTodaySection tasks={completedTasks} />
+          </>
+        )}
+      </Panel>
+
+      <Modal
+        open={createModal === "category"}
+        onClose={() => setCreateModal(null)}
+        title={t("admin.tasks.addCategoryHeading")}
+        size="sheet"
+      >
+        <CreateCategoryForm />
+      </Modal>
+
+      <Modal
+        open={createModal === "template"}
+        onClose={() => setCreateModal(null)}
+        title={t("admin.tasks.addTemplateHeading")}
+        size="sheet"
+      >
+        {canCreateTemplate ? (
+          <CreateTemplateForm categories={categories} employees={employees} />
+        ) : (
+          <EmptyState title={t("admin.tasks.emptyTemplatePrereqTitle")} hint={templatePrereqHint} />
+        )}
+      </Modal>
+    </div>
+  );
+}

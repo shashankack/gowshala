@@ -8,6 +8,7 @@ export {
   taskAssignments,
   taskCategories,
   taskInstances,
+  taskProofs,
   taskScheduleRules,
   taskTemplates,
   taskTemplateVersions,

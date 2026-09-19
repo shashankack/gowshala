@@ -26,6 +26,9 @@ export type TaskScope = (typeof TASK_SCOPES)[number];
 export const PROOF_TYPES = ["NONE", "VIDEO"] as const;
 export type ProofType = (typeof PROOF_TYPES)[number];
 
+export const PROOF_STATUSES = ["PENDING", "UPLOADED", "CONFIRMED", "REJECTED"] as const;
+export type ProofStatus = (typeof PROOF_STATUSES)[number];
+
 export const ASSIGNEE_TYPES = ["USER", "ROLE"] as const;
 export type AssigneeType = (typeof ASSIGNEE_TYPES)[number];
 

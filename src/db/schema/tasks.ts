@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import { integer, index, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
 import { farms } from "./farms";
 import { farmLocations } from "./locations";
@@ -159,5 +159,41 @@ export const taskAssignments = sqliteTable(
   },
   (table) => [
     uniqueIndex("task_assignments_instance_user_unique").on(table.taskInstanceId, table.userId),
+  ],
+);
+
+export const taskProofs = sqliteTable(
+  "task_proofs",
+  {
+    id: text("id").primaryKey(),
+    farmId: text("farm_id")
+      .notNull()
+      .references(() => farms.id),
+    taskInstanceId: text("task_instance_id")
+      .notNull()
+      .references(() => taskInstances.id),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id),
+    status: text("status").notNull().default("PENDING"),
+    serverStartedAt: text("server_started_at").notNull(),
+    serverReceivedAt: text("server_received_at"),
+    deviceCapturedAt: text("device_captured_at"),
+    durationSeconds: integer("duration_seconds"),
+    mimeType: text("mime_type"),
+    sizeBytes: integer("size_bytes"),
+    contentHash: text("content_hash"),
+    r2ObjectKey: text("r2_object_key"),
+    userAgent: text("user_agent"),
+    createdAt: text("created_at")
+      .notNull()
+      .default(sql`(datetime('now'))`),
+    updatedAt: text("updated_at")
+      .notNull()
+      .default(sql`(datetime('now'))`),
+  },
+  (table) => [
+    index("task_proofs_task_instance_idx").on(table.taskInstanceId),
+    index("task_proofs_user_idx").on(table.userId),
   ],
 );

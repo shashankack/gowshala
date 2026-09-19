@@ -1,13 +1,15 @@
 import { redirect } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
-import { EmptyState } from "@/components/layout/empty-state";
 import { PageHeader, PageShell, Panel } from "@/components/layout/page-shell";
+import {
+  AdminTasksWorkspace,
+  type AdminTodayTask,
+} from "@/features/tasks/admin-tasks-workspace";
 import { generateTasksAction } from "@/features/tasks/actions";
-import { CreateCategoryForm, CreateTemplateForm } from "@/features/tasks/forms";
 import { farmDateKey } from "@/lib/formatting/farm-time";
-import type { Translator } from "@/i18n/get-dictionary";
 import { getTranslator } from "@/i18n/server";
+import { listConfirmedProofIdsByTaskIds } from "@/server/proof/service";
 import { requirePermission } from "@/server/permissions/check";
 import {
   listAssignableEmployees,
@@ -16,10 +18,13 @@ import {
   listTemplates,
 } from "@/server/tasks/service";
 
-function statusLabel(t: Translator, status: string) {
-  const key = `status.${status}`;
-  const label = t(key);
-  return label === key ? status : label;
+function formatWindow(startIso: string, endIso: string) {
+  const opts: Intl.DateTimeFormatOptions = {
+    timeZone: "Asia/Kolkata",
+    hour: "2-digit",
+    minute: "2-digit",
+  };
+  return `${new Date(startIso).toLocaleTimeString("en-IN", opts)}–${new Date(endIso).toLocaleTimeString("en-IN", opts)} IST`;
 }
 
 export default async function TasksAdminPage({
@@ -36,12 +41,26 @@ export default async function TasksAdminPage({
   const t = await getTranslator();
   const params = searchParams ? await searchParams : {};
   const farmDate = farmDateKey();
-  const [categories, templates, employees, todayTasks] = await Promise.all([
+  const [categories, templates, employees, todayRaw] = await Promise.all([
     listCategories(),
     listTemplates(),
     listAssignableEmployees(),
     listInstancesForFarmDate(farmDate),
   ]);
+  const proofByTask = await listConfirmedProofIdsByTaskIds(todayRaw.map((task) => task.id));
+
+  const todayTasks: AdminTodayTask[] = todayRaw.map((task) => ({
+    id: task.id,
+    name: task.name,
+    instructions: task.instructions,
+    categoryName: task.categoryName,
+    status: task.status,
+    dueStartAt: task.dueStartAt,
+    dueEndAt: task.dueEndAt,
+    proofType: task.proofType,
+    timeWindow: formatWindow(task.dueStartAt, task.dueEndAt),
+    proofId: proofByTask.get(task.id) ?? null,
+  }));
 
   const templatePrereqHint =
     categories.length === 0 && employees.length === 0
@@ -71,102 +90,21 @@ export default async function TasksAdminPage({
         </Panel>
       ) : null}
 
-      <div className="grid gap-6 lg:grid-cols-2 animate-rise-delay-1">
-        <Panel>
-          <h2 className="mb-4 font-display text-lg font-semibold">{t("admin.tasks.addCategoryHeading")}</h2>
-          <CreateCategoryForm />
-          {categories.length === 0 ? (
-            <EmptyState
-              className="mt-4"
-              title={t("admin.tasks.emptyCategoriesTitle")}
-              hint={t("admin.tasks.emptyCategoriesHint")}
-            />
-          ) : (
-            <ul className="mt-4 space-y-1.5 text-sm text-muted-foreground">
-              {categories.map((c) => (
-                <li key={c.id} className="rounded-lg border border-border/50 bg-secondary/30 px-3 py-2">
-                  {c.name} <span className="text-primary/80">({c.code})</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Panel>
-
-        <Panel>
-          <h2 className="mb-4 font-display text-lg font-semibold">{t("admin.tasks.addTemplateHeading")}</h2>
-          {categories.length === 0 || employees.length === 0 ? (
-            <EmptyState title={t("admin.tasks.emptyTemplatePrereqTitle")} hint={templatePrereqHint} />
-          ) : (
-            <CreateTemplateForm categories={categories} employees={employees} />
-          )}
-        </Panel>
+      <div className="animate-rise-delay-1">
+        <AdminTasksWorkspace
+          categories={categories.map((c) => ({ id: c.id, name: c.name, code: c.code }))}
+          templates={templates.map((tpl) => ({
+            id: tpl.id,
+            name: tpl.name,
+            categoryName: tpl.categoryName,
+            isActive: tpl.isActive,
+          }))}
+          employees={employees}
+          todayTasks={todayTasks}
+          farmDate={farmDate}
+          templatePrereqHint={templatePrereqHint}
+        />
       </div>
-
-      <Panel className="animate-rise-delay-2 !p-0 overflow-hidden">
-        <div className="border-b border-border/60 px-4 py-3 sm:px-6">
-          <h2 className="font-display text-lg font-semibold">
-            {t("admin.tasks.templatesHeading", { count: templates.length })}
-          </h2>
-        </div>
-        {templates.length === 0 ? (
-          <div className="px-4 py-6 sm:px-6">
-            <EmptyState
-              title={t("admin.tasks.emptyTemplatesTitle")}
-              hint={t("admin.tasks.emptyTemplatesHint")}
-            />
-          </div>
-        ) : (
-          <ul className="divide-y divide-border/50">
-            {templates.map((template) => (
-              <li key={template.id} className="px-4 py-3.5 sm:px-6">
-                <p className="font-medium">{template.name}</p>
-                <p className="text-sm text-muted-foreground">
-                  {t("admin.tasks.templateMeta", {
-                    categoryName: template.categoryName,
-                    status: template.isActive ? t("common.active") : t("common.archived"),
-                  })}
-                </p>
-              </li>
-            ))}
-          </ul>
-        )}
-      </Panel>
-
-      <Panel className="!p-0 overflow-hidden">
-        <div className="border-b border-border/60 px-4 py-3 sm:px-6">
-          <h2 className="font-display text-lg font-semibold">
-            {t("admin.tasks.todayHeading", { farmDate, count: todayTasks.length })}
-          </h2>
-        </div>
-        {todayTasks.length === 0 ? (
-          <div className="px-4 py-6 sm:px-6">
-            <EmptyState title={t("admin.tasks.emptyTodayTitle")} hint={t("admin.tasks.emptyTodayHint")} />
-          </div>
-        ) : (
-          <ul className="divide-y divide-border/50">
-            {todayTasks.map((task) => (
-              <li key={task.id} className="px-4 py-3.5 sm:px-6">
-                <p className="font-medium">{task.name}</p>
-                <p className="text-sm text-muted-foreground">
-                  {task.categoryName} · {statusLabel(t, task.status)} ·{" "}
-                  {new Date(task.dueStartAt).toLocaleTimeString("en-IN", {
-                    timeZone: "Asia/Kolkata",
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  })}
-                  –
-                  {new Date(task.dueEndAt).toLocaleTimeString("en-IN", {
-                    timeZone: "Asia/Kolkata",
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  })}{" "}
-                  IST
-                </p>
-              </li>
-            ))}
-          </ul>
-        )}
-      </Panel>
     </PageShell>
   );
 }

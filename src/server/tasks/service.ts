@@ -21,6 +21,7 @@ import {
   listFarmDateKeys,
   weekdayOfFarmDate,
 } from "@/lib/formatting/farm-time";
+import { getConfirmedProofForTask } from "@/server/proof/service";
 
 export async function listCategories(farmId = DEFAULT_FARM_ID) {
   const db = getDb();
@@ -451,16 +452,26 @@ export async function completeTask(taskId: string, userId: string) {
     .from(taskAssignments)
     .where(and(eq(taskAssignments.taskInstanceId, taskId), eq(taskAssignments.userId, userId)))
     .get();
-  if (!assignment) throw new Error("Task not assigned to you");
+  if (!assignment) throw new Error("errors.tasks.taskNotAssignedToYou");
 
   const task = await db.select().from(taskInstances).where(eq(taskInstances.id, taskId)).get();
-  if (!task) throw new Error("Task not found");
+  if (!task) throw new Error("errors.tasks.taskNotFound");
   if (!["IN_PROGRESS", "ASSIGNED", "OVERDUE"].includes(task.status)) {
-    throw new Error(`Cannot complete task in status ${task.status}`);
+    throw new Error("errors.tasks.cannotCompleteTaskStatus");
+  }
+
+  if (task.proofType === "VIDEO") {
+    // Video tasks must be started (or overdue) so live proof can be recorded first.
+    if (!["IN_PROGRESS", "OVERDUE"].includes(task.status)) {
+      throw new Error("errors.proof.requiredBeforeComplete");
+    }
+    const proof = await getConfirmedProofForTask(taskId, userId);
+    if (!proof || proof.status !== "CONFIRMED" || !proof.r2ObjectKey) {
+      throw new Error("errors.proof.requiredBeforeComplete");
+    }
   }
 
   const now = new Date().toISOString();
-  // VIDEO proof gate arrives in Phase 6; for now complete is allowed.
   await db
     .update(taskInstances)
     .set({ status: "COMPLETED", completedAt: now, updatedAt: now })
