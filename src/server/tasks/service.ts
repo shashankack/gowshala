@@ -22,6 +22,7 @@ import {
   weekdayOfFarmDate,
 } from "@/lib/formatting/farm-time";
 import { getConfirmedProofForTask, listConfirmedProofIdsByTaskIds } from "@/server/proof/service";
+import { writeAuditLog } from "@/server/audit/service";
 
 export async function listCategories(farmId = DEFAULT_FARM_ID) {
   const db = getDb();
@@ -476,6 +477,17 @@ export async function completeTask(taskId: string, userId: string) {
     .update(taskInstances)
     .set({ status: "COMPLETED", completedAt: now, updatedAt: now })
     .where(eq(taskInstances.id, taskId));
+
+  await writeAuditLog({
+    farmId: task.farmId,
+    actorId: userId,
+    event: "task.completed",
+    entityType: "task",
+    entityId: taskId,
+    before: { status: task.status },
+    after: { status: "COMPLETED" },
+    metadata: { name: task.name },
+  });
 }
 
 export type FarmOpsTask = {
@@ -541,7 +553,7 @@ export async function listFarmOpsBoard(dateKey = farmDateKey(), farmId = DEFAULT
   }));
 }
 
-export async function verifyTask(taskId: string) {
+export async function verifyTask(taskId: string, actorId: string) {
   const db = getDb();
   const task = await db.select().from(taskInstances).where(eq(taskInstances.id, taskId)).get();
   if (!task) throw new Error("errors.tasks.taskNotFound");
@@ -559,6 +571,17 @@ export async function verifyTask(taskId: string) {
     .update(taskInstances)
     .set({ status: "VERIFIED", updatedAt: now })
     .where(eq(taskInstances.id, taskId));
+
+  await writeAuditLog({
+    farmId: task.farmId,
+    actorId,
+    event: "task.verified",
+    entityType: "task",
+    entityId: taskId,
+    before: { status: "COMPLETED" },
+    after: { status: "VERIFIED" },
+    metadata: { name: task.name },
+  });
 }
 
 export async function listAssignableEmployees(farmId = DEFAULT_FARM_ID) {

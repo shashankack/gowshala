@@ -5,6 +5,7 @@ import { cows, milkEntries, milkSessions, users } from "@/db/schema";
 import { DEFAULT_FARM_ID } from "@/lib/constants/farm";
 import { type MilkShift, suggestMilkShift } from "@/lib/constants/milk";
 import { addFarmDays, farmDateKey, toFarmParts } from "@/lib/formatting/farm-time";
+import { writeAuditLog } from "@/server/audit/service";
 
 const MAX_LITRES = 80;
 
@@ -127,7 +128,7 @@ export async function completeMilkSession(sessionId: string) {
   return db.select().from(milkSessions).where(eq(milkSessions.id, sessionId)).get();
 }
 
-export async function reopenMilkSession(sessionId: string) {
+export async function reopenMilkSession(sessionId: string, actorId?: string) {
   const db = getDb();
   const session = await getMilkSession(sessionId);
   if (!session) throw new Error("errors.milk.sessionNotFound");
@@ -137,6 +138,16 @@ export async function reopenMilkSession(sessionId: string) {
     .update(milkSessions)
     .set({ status: "OPEN", completedAt: null, updatedAt: now })
     .where(eq(milkSessions.id, sessionId));
+
+  await writeAuditLog({
+    farmId: session.farmId,
+    actorId: actorId ?? null,
+    event: "milk.session_reopened",
+    entityType: "milk_session",
+    entityId: sessionId,
+    before: { status: session.status },
+    after: { status: "OPEN" },
+  });
 
   return db.select().from(milkSessions).where(eq(milkSessions.id, sessionId)).get();
 }
@@ -231,7 +242,18 @@ export async function upsertMilkEntry(input: {
         updatedAt: now,
       })
       .where(eq(milkEntries.id, existing.id));
-    return db.select().from(milkEntries).where(eq(milkEntries.id, existing.id)).get();
+    const updated = await db.select().from(milkEntries).where(eq(milkEntries.id, existing.id)).get();
+    await writeAuditLog({
+      farmId: session.farmId,
+      actorId: input.userId,
+      event: "milk.entry_corrected",
+      entityType: "milk_entry",
+      entityId: existing.id,
+      before: { litres: existing.litres, cowId: existing.cowId },
+      after: { litres, cowId: input.cowId, notes: input.notes?.trim() || null },
+      metadata: { sessionId: input.sessionId },
+    });
+    return updated;
   }
 
   const id = crypto.randomUUID();
@@ -247,7 +269,17 @@ export async function upsertMilkEntry(input: {
     createdAt: now,
     updatedAt: now,
   });
-  return db.select().from(milkEntries).where(eq(milkEntries.id, id)).get();
+  const created = await db.select().from(milkEntries).where(eq(milkEntries.id, id)).get();
+  await writeAuditLog({
+    farmId: session.farmId,
+    actorId: input.userId,
+    event: "milk.entry_created",
+    entityType: "milk_entry",
+    entityId: id,
+    after: { litres, cowId: input.cowId, notes: input.notes?.trim() || null },
+    metadata: { sessionId: input.sessionId },
+  });
+  return created;
 }
 
 export async function getFarmMilkDaySummary(dateKey = farmDateKey(), farmId = DEFAULT_FARM_ID) {

@@ -4,9 +4,12 @@ import { useEffect, useId, useState, type ComponentType } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  BarChart3,
   ClipboardList,
   Droplets,
   Eye,
+  FileClock,
+  IndianRupee,
   LayoutDashboard,
   LogOut,
   MapPin,
@@ -49,6 +52,27 @@ const links = [
     labelKey: "nav.milk",
     icon: Droplets,
     match: (path: string) => path.startsWith("/admin/milk"),
+    essential: false,
+  },
+  {
+    href: "/admin/finance",
+    labelKey: "nav.finance",
+    icon: IndianRupee,
+    match: (path: string) => path.startsWith("/admin/finance"),
+    essential: false,
+  },
+  {
+    href: "/admin/reports",
+    labelKey: "nav.reports",
+    icon: BarChart3,
+    match: (path: string) => path.startsWith("/admin/reports"),
+    essential: false,
+  },
+  {
+    href: "/admin/audit",
+    labelKey: "nav.audit",
+    icon: FileClock,
+    match: (path: string) => path.startsWith("/admin/audit"),
     essential: false,
   },
   {

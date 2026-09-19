@@ -3,6 +3,7 @@ import { and, asc, eq, ne } from "drizzle-orm";
 import { getDb } from "@/db/client";
 import { cowGroupMembers, cowGroups, cows, cowTagHistory, farmLocations } from "@/db/schema";
 import { DEFAULT_FARM_ID } from "@/lib/constants/farm";
+import { writeAuditLog } from "@/server/audit/service";
 
 export async function listCows(farmId = DEFAULT_FARM_ID) {
   const db = getDb();
@@ -75,6 +76,7 @@ export async function createCow(input: {
   pregnancyStatus?: string;
   groupId?: string;
   farmId?: string;
+  actorId?: string;
 }) {
   const db = getDb();
   const farmId = input.farmId ?? DEFAULT_FARM_ID;
@@ -122,6 +124,19 @@ export async function createCow(input: {
     });
   }
 
+  await writeAuditLog({
+    farmId,
+    actorId: input.actorId ?? null,
+    event: "cow.created",
+    entityType: "cow",
+    entityId: id,
+    after: {
+      internalCode: input.internalCode.trim().toUpperCase(),
+      name: input.name.trim(),
+      tagNumber: tag,
+    },
+  });
+
   return id;
 }
 
@@ -165,7 +180,12 @@ export async function updateCow(
     .where(eq(cows.id, id));
 }
 
-export async function changeCowTag(cowId: string, newTagNumber: string, notes?: string) {
+export async function changeCowTag(
+  cowId: string,
+  newTagNumber: string,
+  notes?: string,
+  actorId?: string,
+) {
   const tag = newTagNumber.trim();
   if (!tag) throw new Error("Tag number is required");
 
@@ -176,6 +196,7 @@ export async function changeCowTag(cowId: string, newTagNumber: string, notes?: 
   if (!cow) throw new Error("Cow not found");
 
   const now = new Date().toISOString();
+  const previousTag = cow.currentTagNumber;
 
   await db
     .update(cowTagHistory)
@@ -195,6 +216,16 @@ export async function changeCowTag(cowId: string, newTagNumber: string, notes?: 
     .update(cows)
     .set({ currentTagNumber: tag, updatedAt: now })
     .where(eq(cows.id, cowId));
+
+  await writeAuditLog({
+    farmId: cow.farmId,
+    actorId: actorId ?? null,
+    event: "cow.tag_changed",
+    entityType: "cow",
+    entityId: cowId,
+    before: { tagNumber: previousTag },
+    after: { tagNumber: tag, notes: notes?.trim() || null },
+  });
 }
 
 export async function listCowGroups(farmId = DEFAULT_FARM_ID) {

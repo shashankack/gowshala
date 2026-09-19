@@ -166,13 +166,14 @@ export async function completeTaskAction(formData: FormData) {
 }
 
 export async function verifyTaskAction(formData: FormData) {
+  let user;
   try {
-    await requirePermission("task.verify");
+    user = await requirePermission("task.verify");
   } catch {
     redirect("/login");
   }
   try {
-    await verifyTask(String(formData.get("taskId") ?? ""));
+    await verifyTask(String(formData.get("taskId") ?? ""), user.id);
   } catch (error) {
     const message = error instanceof Error ? error.message : "errors.tasks.cannotVerifyTaskStatus";
     const key = message.startsWith("errors.") ? message : "errors.tasks.cannotVerifyTaskStatus";

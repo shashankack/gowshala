@@ -95,11 +95,12 @@ export async function completeMilkSessionAction(formData: FormData) {
 }
 
 export async function reopenMilkSessionAction(formData: FormData) {
+  let user;
   try {
-    await requirePermission("milk.correct");
+    user = await requirePermission("milk.correct");
   } catch {
     try {
-      await requirePermission("milk.create");
+      user = await requirePermission("milk.create");
     } catch {
       redirect("/login");
     }
@@ -107,7 +108,7 @@ export async function reopenMilkSessionAction(formData: FormData) {
   const sessionId = String(formData.get("sessionId") ?? "");
   const returnTo = String(formData.get("returnTo") ?? `/admin/milk/${sessionId}`);
   try {
-    await reopenMilkSession(sessionId);
+    await reopenMilkSession(sessionId, user.id);
   } catch (error) {
     const message = error instanceof Error ? error.message : "errors.milk.failedReopenSession";
     const key = message.startsWith("errors.") ? message : "errors.milk.failedReopenSession";

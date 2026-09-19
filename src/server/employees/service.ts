@@ -5,6 +5,7 @@ import { employeeProfiles, roles, userRoles, users } from "@/db/schema";
 import { DEFAULT_FARM_ID } from "@/lib/constants/farm";
 import type { RoleCode } from "@/lib/constants/permissions";
 import { hashSecret } from "@/server/auth/crypto";
+import { writeAuditLog } from "@/server/audit/service";
 
 const ROLE_ID: Record<RoleCode, string> = {
   ADMIN: "role_admin",
@@ -44,6 +45,7 @@ export async function createEmployee(input: {
   pin: string;
   role?: Extract<RoleCode, "EMPLOYEE" | "SUPERVISOR">;
   farmId?: string;
+  actorId?: string;
 }) {
   if (!/^\d{4,6}$/.test(input.pin)) {
     throw new Error("PIN must be 4–6 digits");
@@ -54,6 +56,7 @@ export async function createEmployee(input: {
   const profileId = crypto.randomUUID();
   const pinHash = await hashSecret(input.pin);
   const role = input.role ?? "EMPLOYEE";
+  const farmId = input.farmId ?? DEFAULT_FARM_ID;
 
   await db.insert(users).values({
     id: userId,
@@ -67,7 +70,7 @@ export async function createEmployee(input: {
   await db.insert(employeeProfiles).values({
     id: profileId,
     userId,
-    farmId: input.farmId ?? DEFAULT_FARM_ID,
+    farmId,
     employeeCode: input.employeeCode.trim().toUpperCase(),
     team: input.team?.trim() || null,
     employmentStatus: "ACTIVE",
@@ -76,6 +79,20 @@ export async function createEmployee(input: {
   await db.insert(userRoles).values({
     userId,
     roleId: ROLE_ID[role],
+  });
+
+  await writeAuditLog({
+    farmId,
+    actorId: input.actorId ?? null,
+    event: "employee.created",
+    entityType: "employee",
+    entityId: profileId,
+    after: {
+      userId,
+      employeeCode: input.employeeCode.trim().toUpperCase(),
+      displayName: input.displayName.trim(),
+      role,
+    },
   });
 
   return { userId, profileId };
@@ -123,8 +140,25 @@ export async function updateEmployee(
     .where(eq(employeeProfiles.id, profileId));
 }
 
-export async function deactivateEmployee(profileId: string) {
+export async function deactivateEmployee(profileId: string, actorId?: string) {
+  const db = getDb();
+  const profile = await db
+    .select()
+    .from(employeeProfiles)
+    .where(eq(employeeProfiles.id, profileId))
+    .get();
   await updateEmployee(profileId, { employmentStatus: "INACTIVE" });
+  if (profile) {
+    await writeAuditLog({
+      farmId: profile.farmId,
+      actorId: actorId ?? null,
+      event: "employee.deactivated",
+      entityType: "employee",
+      entityId: profileId,
+      before: { employmentStatus: profile.employmentStatus },
+      after: { employmentStatus: "INACTIVE" },
+    });
+  }
 }
 
 export async function listAssignableRoles() {

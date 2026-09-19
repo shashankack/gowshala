@@ -43,6 +43,9 @@
     "employeeToday": "Employee Today",
     "operations": "Operations",
     "milk": "Milk",
+    "finance": "Finance",
+    "reports": "Reports",
+    "audit": "Audit",
     "menu": "Menu",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
@@ -124,6 +127,12 @@
       "actionMilkTitle": "Milk",
       "actionMilkHint": "Open milking sessions and record litres per cow.",
       "actionMilkCount": "{{litres}} L today",
+      "actionFinanceTitle": "Finance",
+      "actionFinanceHint": "Approve expenses and staff requests.",
+      "actionFinanceCount": "{{pending}} pending",
+      "actionReportsTitle": "Reports",
+      "actionReportsHint": "Ops, milk, and finance summaries.",
+      "actionReportsCount": "Today",
       "actionPeopleTitle": "People",
       "actionPeopleHint": "Add staff and give them a phone login PIN.",
       "actionPeopleCount": "{{count}} staff",
@@ -225,6 +234,73 @@
       "backToMilk": "All milk",
       "completeSession": "Complete session",
       "reopenSession": "Reopen session"
+    },
+    "finance": {
+      "eyebrow": "Farm",
+      "title": "Finance",
+      "description": "Approve expenses and employee requests.",
+      "statPendingExpenses": "Pending expenses",
+      "statPendingRequests": "Pending requests",
+      "statTodayApproved": "Approved today",
+      "pendingExpensesHeading": "Expenses to review ({{count}})",
+      "pendingRequestsHeading": "Requests to review ({{count}})",
+      "emptyPendingExpensesTitle": "No pending expenses",
+      "emptyPendingExpensesHint": "Staff submissions will show up here.",
+      "emptyPendingRequestsTitle": "No pending requests",
+      "emptyPendingRequestsHint": "Staff requests will show up here.",
+      "recentHeading": "Recent decisions",
+      "emptyRecentTitle": "No decisions yet",
+      "emptyRecentHint": "Approved and rejected items appear here."
+    },
+    "audit": {
+      "eyebrow": "Farm",
+      "title": "Audit log",
+      "description": "Append-only history of important farm actions.",
+      "emptyTitle": "No audit entries yet",
+      "emptyHint": "Approvals, milk entries, and other key actions will appear here.",
+      "systemActor": "System"
+    },
+    "reports": {
+      "eyebrow": "Farm",
+      "title": "Reports",
+      "description": "Snapshot for {{dateKey}}",
+      "opsHeading": "Operations today",
+      "opsTotal": "Scheduled",
+      "opsDone": "Done",
+      "opsOverdue": "Overdue",
+      "opsPending": "Still open",
+      "opsTrendHeading": "7-day completion %",
+      "opsTrendHint": "Share of tasks completed or verified by due day.",
+      "milkHeading": "Milk",
+      "milkMorning": "Morning (L)",
+      "milkEvening": "Evening (L)",
+      "milkToday": "Today total (L)",
+      "milk7d": "7-day total (L)",
+      "milkTrendHeading": "7-day litres",
+      "financeHeading": "Finance",
+      "financePending": "Pending items",
+      "financeToday": "Approved today",
+      "finance7d": "Approved 7 days",
+      "finance30d": "Approved 30 days"
+    }
+  },
+  "audit": {
+    "events": {
+      "employee.created": "Employee created",
+      "employee.deactivated": "Employee deactivated",
+      "cow.created": "Cow added",
+      "cow.tag_changed": "Cow tag changed",
+      "task.completed": "Task completed",
+      "task.verified": "Task verified",
+      "milk.entry_created": "Milk entry recorded",
+      "milk.entry_corrected": "Milk entry corrected",
+      "milk.session_reopened": "Milk session reopened",
+      "expense.submitted": "Expense submitted",
+      "expense.approved": "Expense approved",
+      "expense.rejected": "Expense rejected",
+      "request.submitted": "Request submitted",
+      "request.approved": "Request approved",
+      "request.rejected": "Request rejected"
     }
   },
   "employee": {
@@ -265,7 +341,40 @@
       "todayLinkOpen": "{{count}} session(s) open",
       "todayLinkButton": "Milk"
     },
+    "finance": {
+      "eyebrow": "Employee",
+      "title": "Finance",
+      "description": "{{displayName}} — expenses and requests",
+      "backToTasks": "Tasks",
+      "myExpensesHeading": "My expenses ({{count}})",
+      "myRequestsHeading": "My requests ({{count}})",
+      "emptyExpensesTitle": "No expenses yet",
+      "emptyExpensesHint": "Submit feed, diesel, or other farm costs.",
+      "emptyRequestsTitle": "No requests yet",
+      "emptyRequestsHint": "Ask for leave, materials, or purchases here.",
+      "todayLinkTitle": "Expenses & requests",
+      "todayLinkHint": "Submit costs or ask for approvals.",
+      "todayLinkButton": "Finance"
+    },
     "desktopBlockedReason": "The employee app only works on a real mobile phone. Open this link on your phone."
+  },
+  "finance": {
+    "newExpense": "New expense",
+    "newRequest": "New request",
+    "approve": "Approve",
+    "reject": "Reject",
+    "kindExpense": "Expense",
+    "kindRequest": "Request",
+    "status": {
+      "SUBMITTED": "Pending",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected"
+    },
+    "priority": {
+      "LOW": "Low",
+      "NORMAL": "Normal",
+      "HIGH": "High"
+    }
   },
   "milk": {
     "shift": {
@@ -411,6 +520,25 @@
       "litresLabel": "Milk (litres)",
       "litresPlaceholder": "e.g. 6.5",
       "submitSaveEntry": "Save & next"
+    },
+    "finance": {
+      "categoryLabel": "Category",
+      "categoryPlaceholder": "Pick a category…",
+      "amountLabel": "Amount (₹)",
+      "amountOptionalLabel": "Amount (₹, optional)",
+      "amountPlaceholder": "e.g. 500",
+      "dateLabel": "Date",
+      "descriptionLabel": "Description",
+      "expenseDescPlaceholder": "e.g. Cattle feed — 2 bags",
+      "submitExpense": "Submit expense",
+      "requestTypeLabel": "Request type",
+      "requestTypePlaceholder": "Pick a type…",
+      "titleLabel": "Title",
+      "titlePlaceholder": "e.g. Need fencing wire",
+      "requestDescPlaceholder": "Short details for the approver",
+      "priorityLabel": "Priority",
+      "submitRequest": "Submit request",
+      "rejectNotePlaceholder": "Reason (optional)"
     }
   },
   "success": {
@@ -422,7 +550,9 @@
     "pinUpdated": "PIN updated.",
     "categoryCreated": "Work type added.",
     "taskTemplateCreated": "Routine saved.",
-    "milkEntrySaved": "Milk saved."
+    "milkEntrySaved": "Milk saved.",
+    "expenseSubmitted": "Expense submitted.",
+    "requestSubmitted": "Request submitted."
   },
   "errors": {
     "auth": {
@@ -495,6 +625,23 @@
       "sessionAlreadyCompleted": "That shift is already completed for today.",
       "cowNotFound": "Cow not found.",
       "cowInactive": "This cow is not active."
+    },
+    "finance": {
+      "invalidAmount": "Enter a valid amount greater than 0.",
+      "invalidDate": "Enter a valid date.",
+      "invalidExpense": "Fill category, amount, date, and description.",
+      "invalidRequest": "Fill type, title, and description.",
+      "invalidCategory": "Pick a valid expense category.",
+      "invalidRequestType": "Pick a valid request type.",
+      "invalidDecision": "Invalid decision.",
+      "descriptionRequired": "Add a short description.",
+      "titleRequired": "Add a title.",
+      "expenseNotFound": "Expense not found.",
+      "requestNotFound": "Request not found.",
+      "alreadyDecided": "This item was already decided.",
+      "failedCreateExpense": "Could not submit expense.",
+      "failedCreateRequest": "Could not submit request.",
+      "failedDecide": "Could not save the decision."
     }
   },
   "status": {

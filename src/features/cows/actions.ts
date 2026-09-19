@@ -23,8 +23,9 @@ function translateActionError(message: string, fallbackKey: string, t: (key: str
 
 export async function createCowAction(_prev: FormState, formData: FormData): Promise<FormState> {
   const t = await getTranslator();
+  let user;
   try {
-    await requirePermission("cow.create");
+    user = await requirePermission("cow.create");
   } catch {
     redirect("/login");
   }
@@ -61,7 +62,7 @@ export async function createCowAction(_prev: FormState, formData: FormData): Pro
   if (!parsed.success) return { error: t("errors.cow.internalCodeAndNameRequired") };
 
   try {
-    await createCow(parsed.data);
+    await createCow({ ...parsed.data, actorId: user.id });
     revalidatePath("/admin/cows");
     return { success: t("success.cowCreated") };
   } catch (error) {
@@ -72,8 +73,9 @@ export async function createCowAction(_prev: FormState, formData: FormData): Pro
 
 export async function changeTagAction(_prev: FormState, formData: FormData): Promise<FormState> {
   const t = await getTranslator();
+  let user;
   try {
-    await requirePermission("cow.update");
+    user = await requirePermission("cow.update");
   } catch {
     redirect("/login");
   }
@@ -93,7 +95,7 @@ export async function changeTagAction(_prev: FormState, formData: FormData): Pro
   if (!parsed.success) return { error: t("errors.cow.cowAndTagRequired") };
 
   try {
-    await changeCowTag(parsed.data.cowId, parsed.data.tagNumber, parsed.data.notes);
+    await changeCowTag(parsed.data.cowId, parsed.data.tagNumber, parsed.data.notes, user.id);
     revalidatePath("/admin/cows");
     return { success: t("success.tagUpdated") };
   } catch (error) {

@@ -24,8 +24,9 @@ export async function createEmployeeAction(
   formData: FormData,
 ): Promise<FormState> {
   const t = await getTranslator();
+  let user;
   try {
-    await requirePermission("employee.create");
+    user = await requirePermission("employee.create");
   } catch {
     redirect("/login");
   }
@@ -53,7 +54,7 @@ export async function createEmployeeAction(
   }
 
   try {
-    await createEmployee(parsed.data);
+    await createEmployee({ ...parsed.data, actorId: user.id });
     revalidatePath("/admin/employees");
     return { success: t("success.employeeCreated") };
   } catch (error) {
@@ -63,13 +64,14 @@ export async function createEmployeeAction(
 }
 
 export async function deactivateEmployeeAction(formData: FormData) {
+  let user;
   try {
-    await requirePermission("employee.deactivate");
+    user = await requirePermission("employee.deactivate");
   } catch {
     redirect("/login");
   }
   const profileId = String(formData.get("profileId") ?? "");
-  await deactivateEmployee(profileId);
+  await deactivateEmployee(profileId, user.id);
   redirect("/admin/employees");
 }
 

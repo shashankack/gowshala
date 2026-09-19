@@ -77,6 +77,9 @@ export default async function EmployeeTodayPage({
   };
   const errorKey = params.error?.startsWith("errors.") ? params.error : null;
   const canEnterMilk = await userHasPermission(user.id, "milk.create");
+  const canSubmitFinance =
+    (await userHasPermission(user.id, "expense.create")) ||
+    (await userHasPermission(user.id, "request.create"));
   const openMilk = canEnterMilk ? await listOpenMilkSessions() : [];
 
   return (
@@ -113,6 +116,20 @@ export default async function EmployeeTodayPage({
           </div>
           <Button asChild size="sm">
             <Link href="/employee/milk">{t("employee.milk.todayLinkButton")}</Link>
+          </Button>
+        </Panel>
+      ) : null}
+
+      {canSubmitFinance ? (
+        <Panel className="flex flex-wrap items-center justify-between gap-3 animate-rise">
+          <div>
+            <p className="font-display text-lg font-semibold">
+              {t("employee.finance.todayLinkTitle")}
+            </p>
+            <p className="text-sm text-muted-foreground">{t("employee.finance.todayLinkHint")}</p>
+          </div>
+          <Button asChild size="sm">
+            <Link href="/employee/finance">{t("employee.finance.todayLinkButton")}</Link>
           </Button>
         </Panel>
       ) : null}

@@ -13,8 +13,10 @@ import {
 } from "@/features/tasks/supervisor-ops-board";
 import { farmDateKey } from "@/lib/formatting/farm-time";
 import { userHasPermission, requireRole } from "@/server/permissions/check";
+import { getFinanceSummary } from "@/server/finance/service";
 import { getFarmMilkDaySummary } from "@/server/milk/service";
 import { listFarmOpsBoard } from "@/server/tasks/service";
+import { getOpsDayReport } from "@/server/reports/service";
 
 function formatWindow(startIso: string, endIso: string) {
   const opts: Intl.DateTimeFormatOptions = {
@@ -54,12 +56,19 @@ export default async function SupervisorPage({
   const t = await getTranslator();
   const params = searchParams ? await searchParams : {};
   const farmDate = farmDateKey();
-  const [board, canVerify, canMilk, milkToday] = await Promise.all([
-    listFarmOpsBoard(farmDate),
-    userHasPermission(user.id, "task.verify"),
-    userHasPermission(user.id, "milk.read"),
-    getFarmMilkDaySummary(farmDate),
-  ]);
+  const [board, canVerify, canMilk, canFinance, canReports, milkToday, finance, opsToday] =
+    await Promise.all([
+      listFarmOpsBoard(farmDate),
+      userHasPermission(user.id, "task.verify"),
+      userHasPermission(user.id, "milk.read"),
+      userHasPermission(user.id, "expense.read").then(
+        async (ok) => ok || (await userHasPermission(user.id, "request.read")),
+      ),
+      userHasPermission(user.id, "report.read"),
+      getFarmMilkDaySummary(farmDate),
+      getFinanceSummary(),
+      getOpsDayReport(farmDate),
+    ]);
   const errorKey = params.error?.startsWith("errors.") ? params.error : null;
 
   const tasks: SupervisorOpsTask[] = board.map((task) => ({
@@ -112,6 +121,36 @@ export default async function SupervisorPage({
           </div>
           <Button asChild size="sm">
             <Link href="/admin/milk">{t("admin.milk.openSession")}</Link>
+          </Button>
+        </Panel>
+      ) : null}
+
+      {canFinance ? (
+        <Panel className="flex flex-wrap items-center justify-between gap-3 animate-rise">
+          <div>
+            <p className="font-display text-lg font-semibold">{t("admin.finance.title")}</p>
+            <p className="text-sm text-muted-foreground">
+              {t("admin.dashboard.actionFinanceCount", {
+                pending: finance.pendingExpenseCount + finance.pendingRequestCount,
+              })}
+            </p>
+          </div>
+          <Button asChild size="sm">
+            <Link href="/admin/finance">{t("nav.finance")}</Link>
+          </Button>
+        </Panel>
+      ) : null}
+
+      {canReports ? (
+        <Panel className="flex flex-wrap items-center justify-between gap-3 animate-rise">
+          <div>
+            <p className="font-display text-lg font-semibold">{t("admin.reports.title")}</p>
+            <p className="text-sm text-muted-foreground">
+              {t("admin.reports.opsDone")}: {opsToday.done}/{opsToday.total}
+            </p>
+          </div>
+          <Button asChild size="sm">
+            <Link href="/admin/reports">{t("nav.reports")}</Link>
           </Button>
         </Panel>
       ) : null}

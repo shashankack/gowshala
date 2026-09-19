@@ -14,3 +14,10 @@ export {
   taskTemplateVersions,
 } from "./tasks";
 export { milkEntries, milkSessions } from "./milk";
+export {
+  employeeRequests,
+  expenseCategories,
+  expenses,
+  requestTypes,
+} from "./finance";
+export { auditLogs } from "./audit";
