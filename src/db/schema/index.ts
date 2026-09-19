@@ -17,6 +17,7 @@ export { milkEntries, milkSessions } from "./milk";
 export {
   employeeRequests,
   expenseCategories,
+  expensePresets,
   expenses,
   requestTypes,
 } from "./finance";

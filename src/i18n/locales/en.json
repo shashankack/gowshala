@@ -41,15 +41,18 @@
     "employees": "People",
     "cows": "Herd",
     "employeeToday": "Employee Today",
+    "today": "Today",
     "operations": "Operations",
     "milk": "Milk",
     "finance": "Finance",
     "reports": "Reports",
     "audit": "Audit",
+    "guest": "Guest",
     "menu": "Menu",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "more": "More"
+    "more": "More",
+    "ariaLabelEmployee": "Employee menu"
   },
   "home": {
     "tagline": "Farm operations, tracked with clarity.",
@@ -250,7 +253,17 @@
       "emptyPendingRequestsHint": "Staff requests will show up here.",
       "recentHeading": "Recent decisions",
       "emptyRecentTitle": "No decisions yet",
-      "emptyRecentHint": "Approved and rejected items appear here."
+      "emptyRecentHint": "Approved and rejected items appear here.",
+      "setupHeading": "Expense setup",
+      "modeCustomOn": "Staff can pick a preset or fill their own amount and description.",
+      "modePresetOnly": "Staff can only choose from your presets — no free-form expenses.",
+      "switchToPresetOnly": "Lock to presets only",
+      "switchToCustom": "Allow custom expenses",
+      "categoriesHeading": "Categories",
+      "presetsHeading": "Expense options",
+      "addCategory": "Add category",
+      "addPreset": "Add option",
+      "emptyPresets": "No options yet — add feed bags, diesel fills, etc."
     },
     "audit": {
       "eyebrow": "Farm",
@@ -354,9 +367,19 @@
       "emptyRequestsHint": "Ask for leave, materials, or purchases here.",
       "todayLinkTitle": "Expenses & requests",
       "todayLinkHint": "Submit costs or ask for approvals.",
-      "todayLinkButton": "Finance"
+      "todayLinkButton": "Finance",
+      "presetOnlyHint": "Your farm only allows picking from the admin’s expense list."
     },
     "desktopBlockedReason": "The employee app only works on a real mobile phone. Open this link on your phone."
+  },
+  "guest": {
+    "eyebrow": "Guest",
+    "title": "Farm snapshot",
+    "description": "Read-only view for {{farmDate}}",
+    "statHerd": "Active herd",
+    "statMilk": "Milk today",
+    "privacyNote": "Guest view shows only herd size and today’s milk total — no staff, tasks, proofs, or money.",
+    "backHome": "Home"
   },
   "finance": {
     "newExpense": "New expense",
@@ -524,6 +547,12 @@
     "finance": {
       "categoryLabel": "Category",
       "categoryPlaceholder": "Pick a category…",
+      "categoryNamePlaceholder": "e.g. Veterinary",
+      "presetLabel": "Expense option",
+      "presetPlaceholder": "Pick an option…",
+      "presetOptionalLabel": "Use a preset (optional)",
+      "presetCustomOption": "Custom — fill my own",
+      "presetNamePlaceholder": "e.g. Feed — 2 bags",
       "amountLabel": "Amount (₹)",
       "amountOptionalLabel": "Amount (₹, optional)",
       "amountPlaceholder": "e.g. 500",
@@ -552,7 +581,9 @@
     "taskTemplateCreated": "Routine saved.",
     "milkEntrySaved": "Milk saved.",
     "expenseSubmitted": "Expense submitted.",
-    "requestSubmitted": "Request submitted."
+    "requestSubmitted": "Request submitted.",
+    "expenseCategoryCreated": "Category added.",
+    "expensePresetCreated": "Expense option added."
   },
   "errors": {
     "auth": {
@@ -632,15 +663,21 @@
       "invalidExpense": "Fill category, amount, date, and description.",
       "invalidRequest": "Fill type, title, and description.",
       "invalidCategory": "Pick a valid expense category.",
+      "invalidPreset": "Fill option name, description, amount, and category.",
       "invalidRequestType": "Pick a valid request type.",
       "invalidDecision": "Invalid decision.",
       "descriptionRequired": "Add a short description.",
       "titleRequired": "Add a title.",
+      "presetNameRequired": "Add a name for this expense option.",
       "expenseNotFound": "Expense not found.",
       "requestNotFound": "Request not found.",
       "alreadyDecided": "This item was already decided.",
+      "customExpensesDisabled": "Custom expenses are turned off — pick a preset.",
+      "noPresets": "No expense options yet. Ask admin to add some.",
       "failedCreateExpense": "Could not submit expense.",
       "failedCreateRequest": "Could not submit request.",
+      "failedCreateCategory": "Could not add category.",
+      "failedCreatePreset": "Could not add expense option.",
       "failedDecide": "Could not save the decision."
     }
   },

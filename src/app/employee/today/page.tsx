@@ -1,20 +1,14 @@
 import { redirect } from "next/navigation";
-import Link from "next/link";
 
-import { Button } from "@/components/ui/button";
 import { PageHeader, PageShell, Panel } from "@/components/layout/page-shell";
-import { ThemeToggle } from "@/components/theme/theme-toggle";
 import {
   EmployeeTodayTasks,
   type EmployeeTodayTask,
 } from "@/features/proof/employee-today-tasks";
-import { logoutAction } from "@/features/auth/actions";
 import { farmDateKey } from "@/lib/formatting/farm-time";
-import { LocaleSwitcher } from "@/i18n/locale-switcher";
 import { getTranslator } from "@/i18n/server";
 import { getConfirmedProofForTask } from "@/server/proof/service";
-import { listOpenMilkSessions } from "@/server/milk/service";
-import { requirePermission, userHasPermission } from "@/server/permissions/check";
+import { requirePermission } from "@/server/permissions/check";
 import { bucketTasks, listTasksForUser } from "@/server/tasks/service";
 
 function formatWindow(startIso: string, endIso: string) {
@@ -76,11 +70,6 @@ export default async function EmployeeTodayPage({
     completed: await withProofIds(raw.completed, user.id),
   };
   const errorKey = params.error?.startsWith("errors.") ? params.error : null;
-  const canEnterMilk = await userHasPermission(user.id, "milk.create");
-  const canSubmitFinance =
-    (await userHasPermission(user.id, "expense.create")) ||
-    (await userHasPermission(user.id, "request.create"));
-  const openMilk = canEnterMilk ? await listOpenMilkSessions() : [];
 
   return (
     <PageShell width="narrow">
@@ -91,48 +80,7 @@ export default async function EmployeeTodayPage({
           displayName: user.displayName,
           farmDate,
         })}
-        actions={
-          <div className="flex items-center gap-2">
-            <LocaleSwitcher size="sm" />
-            <ThemeToggle size="sm" className="border border-border/70" />
-            <form action={logoutAction}>
-              <Button type="submit" variant="outline" size="sm">
-                {t("common.logOut")}
-              </Button>
-            </form>
-          </div>
-        }
       />
-
-      {canEnterMilk ? (
-        <Panel className="flex flex-wrap items-center justify-between gap-3 animate-rise">
-          <div>
-            <p className="font-display text-lg font-semibold">{t("employee.milk.todayLinkTitle")}</p>
-            <p className="text-sm text-muted-foreground">
-              {openMilk.length > 0
-                ? t("employee.milk.todayLinkOpen", { count: openMilk.length })
-                : t("employee.milk.todayLinkHint")}
-            </p>
-          </div>
-          <Button asChild size="sm">
-            <Link href="/employee/milk">{t("employee.milk.todayLinkButton")}</Link>
-          </Button>
-        </Panel>
-      ) : null}
-
-      {canSubmitFinance ? (
-        <Panel className="flex flex-wrap items-center justify-between gap-3 animate-rise">
-          <div>
-            <p className="font-display text-lg font-semibold">
-              {t("employee.finance.todayLinkTitle")}
-            </p>
-            <p className="text-sm text-muted-foreground">{t("employee.finance.todayLinkHint")}</p>
-          </div>
-          <Button asChild size="sm">
-            <Link href="/employee/finance">{t("employee.finance.todayLinkButton")}</Link>
-          </Button>
-        </Panel>
-      ) : null}
 
       {errorKey ? (
         <Panel className="animate-rise">

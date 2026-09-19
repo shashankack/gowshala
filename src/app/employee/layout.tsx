@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { headers } from "next/headers";
 
+import { EmployeeNav } from "@/components/layout/employee-nav";
 import { DesktopBlockedMessage, MobileOnlyGate } from "@/components/layout/mobile-only-gate";
 import { getTranslator } from "@/i18n/server";
 import { isEmployeeUiDevBypass } from "@/lib/env/runtime";
@@ -18,5 +19,12 @@ export default async function EmployeeLayout({ children }: { children: ReactNode
     }
   }
 
-  return <MobileOnlyGate devBypass={bypass}>{children}</MobileOnlyGate>;
+  return (
+    <MobileOnlyGate devBypass={bypass}>
+      <div className="employee-shell [&_main.app-scene]:pb-28">
+        <EmployeeNav />
+        {children}
+      </div>
+    </MobileOnlyGate>
+  );
 }

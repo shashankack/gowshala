@@ -60,6 +60,11 @@ export default async function Home() {
                     </Button>
                   </span>
                 ) : null}
+                {roles.includes("GUEST") || isAdmin ? (
+                  <Button asChild size="lg" variant="outline">
+                    <Link href="/guest">{t("nav.guest")}</Link>
+                  </Button>
+                ) : null}
               </>
             ) : (
               <Button asChild size="lg">

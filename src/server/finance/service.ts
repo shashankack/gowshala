@@ -4,7 +4,9 @@ import { getDb } from "@/db/client";
 import {
   employeeRequests,
   expenseCategories,
+  expensePresets,
   expenses,
+  farms,
   requestTypes,
   users,
 } from "@/db/schema";
@@ -18,6 +20,149 @@ function assertAmount(amount: number) {
     throw new Error("errors.finance.invalidAmount");
   }
   return Math.round(amount * 100) / 100;
+}
+
+function slugCode(name: string) {
+  const base = name
+    .trim()
+    .toUpperCase()
+    .replace(/[^A-Z0-9]+/g, "_")
+    .replace(/^_|_$/g, "")
+    .slice(0, 24);
+  return base || "CUSTOM";
+}
+
+export async function getExpenseSettings(farmId = DEFAULT_FARM_ID) {
+  const db = getDb();
+  const farm = await db.select().from(farms).where(eq(farms.id, farmId)).get();
+  return {
+    expenseCustomAllowed: farm?.expenseCustomAllowed ?? true,
+  };
+}
+
+export async function setExpenseCustomAllowed(allowed: boolean, farmId = DEFAULT_FARM_ID) {
+  const db = getDb();
+  await db
+    .update(farms)
+    .set({ expenseCustomAllowed: allowed, updatedAt: new Date().toISOString() })
+    .where(eq(farms.id, farmId));
+  return getExpenseSettings(farmId);
+}
+
+export async function listAllExpenseCategories(farmId = DEFAULT_FARM_ID) {
+  const db = getDb();
+  return db
+    .select()
+    .from(expenseCategories)
+    .where(eq(expenseCategories.farmId, farmId))
+    .orderBy(asc(expenseCategories.sortOrder), asc(expenseCategories.name))
+    .all();
+}
+
+export async function createExpenseCategory(input: {
+  name: string;
+  farmId?: string;
+}) {
+  const name = input.name.trim();
+  if (name.length < 2) throw new Error("errors.finance.invalidCategory");
+  const farmId = input.farmId ?? DEFAULT_FARM_ID;
+  const db = getDb();
+  let code = slugCode(name);
+  const clash = await db
+    .select()
+    .from(expenseCategories)
+    .where(and(eq(expenseCategories.farmId, farmId), eq(expenseCategories.code, code)))
+    .get();
+  if (clash) code = `${code}_${crypto.randomUUID().slice(0, 4).toUpperCase()}`;
+
+  const existing = await listAllExpenseCategories(farmId);
+  const id = crypto.randomUUID();
+  await db.insert(expenseCategories).values({
+    id,
+    farmId,
+    code,
+    name,
+    isActive: true,
+    sortOrder: existing.length + 1,
+  });
+  return db.select().from(expenseCategories).where(eq(expenseCategories.id, id)).get();
+}
+
+export async function setExpenseCategoryActive(categoryId: string, isActive: boolean) {
+  const db = getDb();
+  await db
+    .update(expenseCategories)
+    .set({ isActive })
+    .where(eq(expenseCategories.id, categoryId));
+}
+
+export async function listExpensePresets(farmId = DEFAULT_FARM_ID, activeOnly = true) {
+  const db = getDb();
+  const rows = await db
+    .select({
+      id: expensePresets.id,
+      name: expensePresets.name,
+      description: expensePresets.description,
+      amount: expensePresets.amount,
+      isActive: expensePresets.isActive,
+      sortOrder: expensePresets.sortOrder,
+      categoryId: expensePresets.categoryId,
+      categoryName: expenseCategories.name,
+    })
+    .from(expensePresets)
+    .innerJoin(expenseCategories, eq(expensePresets.categoryId, expenseCategories.id))
+    .where(eq(expensePresets.farmId, farmId))
+    .orderBy(asc(expensePresets.sortOrder), asc(expensePresets.name))
+    .all();
+  return activeOnly ? rows.filter((r) => r.isActive) : rows;
+}
+
+export async function createExpensePreset(input: {
+  categoryId: string;
+  name: string;
+  description: string;
+  amount: number;
+  farmId?: string;
+}) {
+  const name = input.name.trim();
+  const description = input.description.trim();
+  if (name.length < 2) throw new Error("errors.finance.presetNameRequired");
+  if (description.length < 3) throw new Error("errors.finance.descriptionRequired");
+  const amount = assertAmount(input.amount);
+  const farmId = input.farmId ?? DEFAULT_FARM_ID;
+  const db = getDb();
+  await ensureFinanceLookups(farmId);
+  const category = await db
+    .select()
+    .from(expenseCategories)
+    .where(and(eq(expenseCategories.id, input.categoryId), eq(expenseCategories.farmId, farmId)))
+    .get();
+  if (!category?.isActive) throw new Error("errors.finance.invalidCategory");
+
+  const existing = await listExpensePresets(farmId, false);
+  const id = crypto.randomUUID();
+  const now = new Date().toISOString();
+  await db.insert(expensePresets).values({
+    id,
+    farmId,
+    categoryId: input.categoryId,
+    name,
+    description,
+    amount,
+    isActive: true,
+    sortOrder: existing.length + 1,
+    createdAt: now,
+    updatedAt: now,
+  });
+  return db.select().from(expensePresets).where(eq(expensePresets.id, id)).get();
+}
+
+export async function setExpensePresetActive(presetId: string, isActive: boolean) {
+  const db = getDb();
+  await db
+    .update(expensePresets)
+    .set({ isActive, updatedAt: new Date().toISOString() })
+    .where(eq(expensePresets.id, presetId));
 }
 
 export async function listExpenseCategories(farmId = DEFAULT_FARM_ID) {
@@ -98,6 +243,9 @@ export async function createExpense(input: {
   expenseDate: string;
   description: string;
   farmId?: string;
+  presetId?: string | null;
+  /** When true, skips the custom-expense farm lock (used for preset submissions). */
+  fromPreset?: boolean;
 }) {
   const amount = assertAmount(input.amount);
   const description = input.description.trim();
@@ -109,6 +257,14 @@ export async function createExpense(input: {
   const db = getDb();
   const farmId = input.farmId ?? DEFAULT_FARM_ID;
   await ensureFinanceLookups(farmId);
+
+  if (!input.fromPreset) {
+    const settings = await getExpenseSettings(farmId);
+    if (!settings.expenseCustomAllowed) {
+      throw new Error("errors.finance.customExpensesDisabled");
+    }
+  }
+
   const category = await db
     .select()
     .from(expenseCategories)
@@ -122,6 +278,7 @@ export async function createExpense(input: {
     id,
     farmId,
     categoryId: input.categoryId,
+    presetId: input.presetId ?? null,
     submittedBy: input.userId,
     amount,
     expenseDate: input.expenseDate,
@@ -137,9 +294,45 @@ export async function createExpense(input: {
     event: "expense.submitted",
     entityType: "expense",
     entityId: id,
-    after: { amount, expenseDate: input.expenseDate, description, categoryId: input.categoryId },
+    after: {
+      amount,
+      expenseDate: input.expenseDate,
+      description,
+      categoryId: input.categoryId,
+      presetId: input.presetId ?? null,
+    },
   });
   return row;
+}
+
+export async function createExpenseFromPreset(input: {
+  userId: string;
+  presetId: string;
+  expenseDate: string;
+  farmId?: string;
+}) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(input.expenseDate)) {
+    throw new Error("errors.finance.invalidDate");
+  }
+  const farmId = input.farmId ?? DEFAULT_FARM_ID;
+  const db = getDb();
+  const preset = await db
+    .select()
+    .from(expensePresets)
+    .where(and(eq(expensePresets.id, input.presetId), eq(expensePresets.farmId, farmId)))
+    .get();
+  if (!preset?.isActive) throw new Error("errors.finance.invalidPreset");
+
+  return createExpense({
+    userId: input.userId,
+    categoryId: preset.categoryId,
+    amount: preset.amount,
+    expenseDate: input.expenseDate,
+    description: preset.description,
+    farmId,
+    presetId: preset.id,
+    fromPreset: true,
+  });
 }
 
 export async function createEmployeeRequest(input: {

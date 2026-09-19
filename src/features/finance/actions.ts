@@ -12,8 +12,14 @@ import {
   approveRequest,
   createEmployeeRequest,
   createExpense,
+  createExpenseCategory,
+  createExpenseFromPreset,
+  createExpensePreset,
   rejectExpense,
   rejectRequest,
+  setExpenseCategoryActive,
+  setExpenseCustomAllowed,
+  setExpensePresetActive,
 } from "@/server/finance/service";
 
 export type FormState = { error?: string; success?: string };
@@ -41,6 +47,32 @@ export async function createExpenseAction(
     user = await requirePermission("expense.create");
   } catch {
     redirect("/login");
+  }
+
+  const presetId = String(formData.get("presetId") ?? "").trim();
+  if (presetId) {
+    const parsed = z
+      .object({
+        presetId: z.string().min(1),
+        expenseDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+      })
+      .safeParse({
+        presetId,
+        expenseDate: formData.get("expenseDate") || farmDateKey(),
+      });
+    if (!parsed.success) return { error: t("errors.finance.invalidExpense") };
+    try {
+      await createExpenseFromPreset({
+        userId: user.id,
+        presetId: parsed.data.presetId,
+        expenseDate: parsed.data.expenseDate,
+      });
+      revalidateFinance();
+      return { success: t("success.expenseSubmitted") };
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "";
+      return { error: translateActionError(message, "errors.finance.failedCreateExpense", t) };
+    }
   }
 
   const parsed = z
@@ -167,4 +199,121 @@ export async function decideRequestAction(formData: FormData) {
   }
   revalidateFinance();
   redirect(returnTo.startsWith("/") ? returnTo : "/admin/finance");
+}
+
+export async function setExpenseCustomAllowedAction(formData: FormData) {
+  try {
+    await requirePermission("settings.manage");
+  } catch {
+    try {
+      await requirePermission("expense.approve");
+    } catch {
+      redirect("/login");
+    }
+  }
+  const allowed = String(formData.get("allowed") ?? "") === "1";
+  await setExpenseCustomAllowed(allowed);
+  revalidateFinance();
+  redirect("/admin/finance");
+}
+
+export async function createExpenseCategoryAction(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const t = await getTranslator();
+  try {
+    await requirePermission("settings.manage");
+  } catch {
+    try {
+      await requirePermission("expense.approve");
+    } catch {
+      redirect("/login");
+    }
+  }
+  const name = String(formData.get("name") ?? "").trim();
+  if (name.length < 2) return { error: t("errors.finance.invalidCategory") };
+  try {
+    await createExpenseCategory({ name });
+    revalidateFinance();
+    return { success: t("success.expenseCategoryCreated") };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "";
+    return { error: translateActionError(message, "errors.finance.failedCreateCategory", t) };
+  }
+}
+
+export async function toggleExpenseCategoryAction(formData: FormData) {
+  try {
+    await requirePermission("settings.manage");
+  } catch {
+    try {
+      await requirePermission("expense.approve");
+    } catch {
+      redirect("/login");
+    }
+  }
+  const categoryId = String(formData.get("categoryId") ?? "");
+  const isActive = String(formData.get("isActive") ?? "") === "1";
+  await setExpenseCategoryActive(categoryId, isActive);
+  revalidateFinance();
+  redirect("/admin/finance");
+}
+
+export async function createExpensePresetAction(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const t = await getTranslator();
+  try {
+    await requirePermission("settings.manage");
+  } catch {
+    try {
+      await requirePermission("expense.approve");
+    } catch {
+      redirect("/login");
+    }
+  }
+
+  const parsed = z
+    .object({
+      categoryId: z.string().min(1),
+      name: z.string().min(2),
+      description: z.string().min(3),
+      amount: z.coerce.number().positive(),
+    })
+    .safeParse({
+      categoryId: formData.get("categoryId"),
+      name: formData.get("name"),
+      description: formData.get("description"),
+      amount: formData.get("amount"),
+    });
+
+  if (!parsed.success) return { error: t("errors.finance.invalidPreset") };
+
+  try {
+    await createExpensePreset(parsed.data);
+    revalidateFinance();
+    return { success: t("success.expensePresetCreated") };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "";
+    return { error: translateActionError(message, "errors.finance.failedCreatePreset", t) };
+  }
+}
+
+export async function toggleExpensePresetAction(formData: FormData) {
+  try {
+    await requirePermission("settings.manage");
+  } catch {
+    try {
+      await requirePermission("expense.approve");
+    } catch {
+      redirect("/login");
+    }
+  }
+  const presetId = String(formData.get("presetId") ?? "");
+  const isActive = String(formData.get("isActive") ?? "") === "1";
+  await setExpensePresetActive(presetId, isActive);
+  revalidateFinance();
+  redirect("/admin/finance");
 }

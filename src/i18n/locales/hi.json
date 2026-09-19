@@ -46,7 +46,10 @@
     "finance": "वित्त",
     "reports": "रिपोर्ट",
     "audit": "ऑडिट",
+    "today": "आज",
+    "guest": "अतिथि",
     "menu": "मेनू",
+    "ariaLabelEmployee": "कर्मचारी मेनू",
     "openMenu": "मेनू खोलें",
     "closeMenu": "मेनू बंद करें",
     "more": "और"

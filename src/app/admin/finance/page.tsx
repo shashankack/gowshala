@@ -2,11 +2,15 @@ import { redirect } from "next/navigation";
 
 import { EmptyState } from "@/components/layout/empty-state";
 import { PageHeader, PageShell, Panel } from "@/components/layout/page-shell";
-import { DecisionButtons } from "@/features/finance/forms";
+import { DecisionButtons, AdminExpenseSetup } from "@/features/finance/forms";
 import { getTranslator } from "@/i18n/server";
 import { requirePermission, userHasPermission } from "@/server/permissions/check";
 import {
+  ensureFinanceLookups,
+  getExpenseSettings,
   getFinanceSummary,
+  listAllExpenseCategories,
+  listExpensePresets,
   listPendingExpenses,
   listPendingRequests,
   listRecentFinanceDecisions,
@@ -42,13 +46,20 @@ export default async function AdminFinancePage({
   const canRejectExpense = await userHasPermission(user.id, "expense.reject");
   const canApproveRequest = await userHasPermission(user.id, "request.approve");
   const canRejectRequest = await userHasPermission(user.id, "request.reject");
+  const canManageSetup =
+    (await userHasPermission(user.id, "settings.manage")) || canApproveExpense;
 
-  const [summary, pendingExpenses, pendingRequests, recent] = await Promise.all([
-    getFinanceSummary(),
-    listPendingExpenses(),
-    listPendingRequests(),
-    listRecentFinanceDecisions(),
-  ]);
+  await ensureFinanceLookups();
+  const [summary, pendingExpenses, pendingRequests, recent, categories, presets, settings] =
+    await Promise.all([
+      getFinanceSummary(),
+      listPendingExpenses(),
+      listPendingRequests(),
+      listRecentFinanceDecisions(),
+      listAllExpenseCategories(),
+      listExpensePresets(undefined, false),
+      getExpenseSettings(),
+    ]);
 
   return (
     <PageShell width="wide">
@@ -197,6 +208,16 @@ export default async function AdminFinancePage({
           </ul>
         )}
       </Panel>
+
+      {canManageSetup ? (
+        <Panel className="animate-rise-delay-1">
+          <AdminExpenseSetup
+            categories={categories}
+            presets={presets}
+            customAllowed={settings.expenseCustomAllowed}
+          />
+        </Panel>
+      ) : null}
     </PageShell>
   );
 }

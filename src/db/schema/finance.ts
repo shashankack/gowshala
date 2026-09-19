@@ -22,6 +22,35 @@ export const expenseCategories = sqliteTable(
   (table) => [uniqueIndex("expense_categories_farm_code_unique").on(table.farmId, table.code)],
 );
 
+/** Admin-defined expense options employees can pick (especially in select-only mode). */
+export const expensePresets = sqliteTable(
+  "expense_presets",
+  {
+    id: text("id").primaryKey(),
+    farmId: text("farm_id")
+      .notNull()
+      .references(() => farms.id),
+    categoryId: text("category_id")
+      .notNull()
+      .references(() => expenseCategories.id),
+    name: text("name").notNull(),
+    description: text("description").notNull(),
+    amount: real("amount").notNull(),
+    isActive: integer("is_active", { mode: "boolean" }).notNull().default(true),
+    sortOrder: integer("sort_order").notNull().default(0),
+    createdAt: text("created_at")
+      .notNull()
+      .default(sql`(datetime('now'))`),
+    updatedAt: text("updated_at")
+      .notNull()
+      .default(sql`(datetime('now'))`),
+  },
+  (table) => [
+    index("expense_presets_farm_active_idx").on(table.farmId, table.isActive),
+    index("expense_presets_category_idx").on(table.categoryId),
+  ],
+);
+
 export const expenses = sqliteTable(
   "expenses",
   {
@@ -32,6 +61,7 @@ export const expenses = sqliteTable(
     categoryId: text("category_id")
       .notNull()
       .references(() => expenseCategories.id),
+    presetId: text("preset_id").references(() => expensePresets.id),
     submittedBy: text("submitted_by")
       .notNull()
       .references(() => users.id),

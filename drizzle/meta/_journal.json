@@ -57,6 +57,13 @@
       "when": 1789798126703,
       "tag": "0007_brave_doctor_doom",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1789801024429,
+      "tag": "0008_past_human_fly",
+      "breakpoints": true
     }
   ]
 }

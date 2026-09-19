@@ -1,19 +1,16 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 
-import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/layout/empty-state";
 import { PageHeader, PageShell, Panel } from "@/components/layout/page-shell";
-import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { FinanceSubmitButtons } from "@/features/finance/forms";
-import { logoutAction } from "@/features/auth/actions";
 import { farmDateKey } from "@/lib/formatting/farm-time";
-import { LocaleSwitcher } from "@/i18n/locale-switcher";
 import { getTranslator } from "@/i18n/server";
 import { requirePermission } from "@/server/permissions/check";
 import {
   ensureFinanceLookups,
+  getExpenseSettings,
   listExpenseCategories,
+  listExpensePresets,
   listExpensesForUser,
   listRequestTypes,
   listRequestsForUser,
@@ -39,9 +36,11 @@ export default async function EmployeeFinancePage() {
 
   const t = await getTranslator();
   await ensureFinanceLookups();
-  const [categories, types, myExpenses, myRequests] = await Promise.all([
+  const [categories, types, presets, settings, myExpenses, myRequests] = await Promise.all([
     listExpenseCategories(),
     listRequestTypes(),
+    listExpensePresets(),
+    getExpenseSettings(),
     listExpensesForUser(user.id),
     listRequestsForUser(user.id),
   ]);
@@ -52,28 +51,19 @@ export default async function EmployeeFinancePage() {
         eyebrow={t("employee.finance.eyebrow")}
         title={t("employee.finance.title")}
         description={t("employee.finance.description", { displayName: user.displayName })}
-        actions={
-          <div className="flex items-center gap-2">
-            <LocaleSwitcher size="sm" />
-            <ThemeToggle size="sm" className="border border-border/70" />
-            <form action={logoutAction}>
-              <Button type="submit" variant="outline" size="sm">
-                {t("common.logOut")}
-              </Button>
-            </form>
-          </div>
-        }
       />
 
-      <Panel className="flex flex-wrap items-center justify-between gap-3 animate-rise-delay-1">
+      <Panel className="animate-rise-delay-1">
         <FinanceSubmitButtons
           categories={categories}
           types={types}
+          presets={presets}
           defaultDate={farmDateKey()}
+          customAllowed={settings.expenseCustomAllowed}
         />
-        <Button asChild size="sm" variant="outline">
-          <Link href="/employee/today">{t("employee.finance.backToTasks")}</Link>
-        </Button>
+        {!settings.expenseCustomAllowed ? (
+          <p className="mt-3 text-xs text-muted-foreground">{t("employee.finance.presetOnlyHint")}</p>
+        ) : null}
       </Panel>
 
       <Panel className="!p-0 overflow-hidden animate-rise-delay-1">
