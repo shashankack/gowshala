@@ -7,6 +7,6 @@ export async function POST() {
     return Response.json({ error: "Forbidden" }, { status: 403 });
   }
 
-  const result = await generateTasks({ daysAhead: 7 });
+  const result = await generateTasks();
   return Response.json({ ok: true, ...result });
 }

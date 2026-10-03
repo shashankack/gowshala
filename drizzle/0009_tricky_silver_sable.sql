@@ -1,0 +1,1 @@
+ALTER TABLE `task_templates` ADD `horizon_weeks` integer DEFAULT 1 NOT NULL;

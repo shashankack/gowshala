@@ -11,6 +11,7 @@ import {
   deleteCategoryAction,
   deleteTaskInstanceAction,
   deleteTemplateAction,
+  setTemplateActiveAction,
 } from "@/features/tasks/actions";
 import {
   CategoryForm,
@@ -38,6 +39,7 @@ export type AdminTodayTask = {
 export type AdminTemplateRow = TemplateFormValues & {
   categoryName: string;
   isActive: boolean;
+  horizonWeeks: number;
 };
 
 type WorkspaceModal =
@@ -353,18 +355,34 @@ export function AdminTasksWorkspace({
             {templates.map((template) => (
               <li
                 key={template.id}
-                className="flex items-center gap-3 px-4 py-3.5 sm:px-6"
+                className="flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:px-6"
               >
                 <div className="min-w-0 flex-1">
                   <p className="font-medium">{template.name}</p>
                   <p className="text-sm text-muted-foreground">
-                    {t("admin.tasks.templateMeta", {
+                    {t("admin.tasks.templateMetaActive", {
                       categoryName: template.categoryName,
-                      status: template.isActive ? t("common.active") : t("common.archived"),
+                      status: template.isActive ? t("common.active") : t("common.inactive"),
+                      weeks: template.horizonWeeks,
                     })}
                   </p>
                 </div>
-                <div className="flex shrink-0 items-center gap-2">
+                <div className="flex shrink-0 flex-wrap items-center gap-2">
+                  <form action={setTemplateActiveAction}>
+                    <input type="hidden" name="templateId" value={template.id} />
+                    <input
+                      type="hidden"
+                      name="isActive"
+                      value={template.isActive ? "0" : "1"}
+                    />
+                    <Button
+                      type="submit"
+                      size="sm"
+                      variant={template.isActive ? "secondary" : "default"}
+                    >
+                      {template.isActive ? t("common.deactivate") : t("common.activate")}
+                    </Button>
+                  </form>
                   <Button
                     type="button"
                     size="sm"

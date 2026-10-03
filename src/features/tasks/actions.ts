@@ -13,7 +13,7 @@ import {
   deleteCategory,
   deleteTaskInstance,
   deleteTemplate,
-  generateTasks,
+  setTemplateActive,
   startTask,
   updateCategory,
   updateTemplate,
@@ -32,6 +32,7 @@ const templateFormSchema = z.object({
   intervalDays: z.number().int().positive().optional(),
   weekdays: z.array(z.number().int().min(0).max(6)).optional(),
   graceMinutes: z.number().int().nonnegative().default(15),
+  horizonWeeks: z.number().int().min(1).max(8).default(1),
 });
 
 function parseTemplateForm(formData: FormData) {
@@ -58,6 +59,9 @@ function parseTemplateForm(formData: FormData) {
     graceMinutes: formData.get("graceMinutes")
       ? Number(formData.get("graceMinutes"))
       : 15,
+    horizonWeeks: formData.get("horizonWeeks")
+      ? Number(formData.get("horizonWeeks"))
+      : 1,
   });
 }
 
@@ -124,6 +128,8 @@ export async function createTemplateAction(
       scopeType: "GENERAL",
     });
     revalidatePath("/admin/tasks");
+    revalidatePath("/employee/today");
+    revalidatePath("/supervisor");
     return { success: t("success.taskTemplateCreated") };
   } catch (error) {
     const message = error instanceof Error ? error.message : "";
@@ -205,16 +211,26 @@ export async function updateTemplateAction(
   }
 }
 
-export async function generateTasksAction() {
+export async function setTemplateActiveAction(formData: FormData) {
   try {
-    await requirePermission("task_template.create");
+    await requirePermission("task_template.update");
   } catch {
     redirect("/login");
   }
-  const result = await generateTasks({ daysAhead: 7 });
+  const id = String(formData.get("templateId") ?? "");
+  const isActive = String(formData.get("isActive") ?? "") === "1";
+  if (!id) redirect("/admin/tasks?error=errors.tasks.templateNotFound");
+  try {
+    await setTemplateActive(id, isActive);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "errors.tasks.failedUpdateTemplate";
+    const key = message.startsWith("errors.") ? message : "errors.tasks.failedUpdateTemplate";
+    redirect(`/admin/tasks?error=${encodeURIComponent(key)}`);
+  }
   revalidatePath("/admin/tasks");
   revalidatePath("/employee/today");
-  redirect(`/admin/tasks?generated=${result.created}`);
+  revalidatePath("/supervisor");
+  redirect(`/admin/tasks?activated=${isActive ? "1" : "0"}`);
 }
 
 export async function deleteCategoryAction(formData: FormData) {

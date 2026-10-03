@@ -1,12 +1,10 @@
 import { redirect } from "next/navigation";
 
-import { Button } from "@/components/ui/button";
 import { PageHeader, PageShell, Panel } from "@/components/layout/page-shell";
 import {
   AdminTasksWorkspace,
   type AdminTodayTask,
 } from "@/features/tasks/admin-tasks-workspace";
-import { generateTasksAction } from "@/features/tasks/actions";
 import { farmDateKey } from "@/lib/formatting/farm-time";
 import { getTranslator } from "@/i18n/server";
 import { listConfirmedProofIdsByTaskIds } from "@/server/proof/service";
@@ -30,7 +28,11 @@ function formatWindow(startIso: string, endIso: string) {
 export default async function TasksAdminPage({
   searchParams,
 }: {
-  searchParams?: Promise<{ generated?: string; deleted?: string; error?: string }>;
+  searchParams?: Promise<{
+    deleted?: string;
+    error?: string;
+    activated?: string;
+  }>;
 }) {
   try {
     await requirePermission("task_template.read");
@@ -49,6 +51,12 @@ export default async function TasksAdminPage({
         : params.deleted === "task"
           ? "admin.tasks.deletedTaskBanner"
           : null;
+  const activatedKey =
+    params.activated === "1"
+      ? "admin.tasks.activatedBanner"
+      : params.activated === "0"
+        ? "admin.tasks.deactivatedBanner"
+        : null;
   const errorMessage =
     params.error && (params.error.startsWith("errors.") || params.error.startsWith("admin."))
       ? t(params.error)
@@ -89,24 +97,17 @@ export default async function TasksAdminPage({
         eyebrow={t("admin.tasks.eyebrow")}
         title={t("admin.tasks.title")}
         description={t("admin.tasks.description")}
-        actions={
-          <form action={generateTasksAction}>
-            <Button type="submit">{t("admin.tasks.generateButton")}</Button>
-          </form>
-        }
       />
-
-      {params.generated != null ? (
-        <Panel className="animate-rise">
-          <p className="text-sm text-primary">
-            {t("admin.tasks.generatedBanner", { count: params.generated })}
-          </p>
-        </Panel>
-      ) : null}
 
       {deletedKey ? (
         <Panel className="animate-rise">
           <p className="text-sm text-primary">{t(deletedKey)}</p>
+        </Panel>
+      ) : null}
+
+      {activatedKey ? (
+        <Panel className="animate-rise">
+          <p className="text-sm text-primary">{t(activatedKey)}</p>
         </Panel>
       ) : null}
 

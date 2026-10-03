@@ -203,11 +203,11 @@
     "tasks": {
       "eyebrow": "फार्म",
       "title": "रोज़ का काम",
-      "description": "दोहराने वाले फार्म काम सेट करें और आज की सूची देखें।",
+      "description": "दिनचर्या तय करें, चालू करें — कर्मचारी आज की सूची खुद देखेंगे।",
       "generateButton": "इस हफ़्ते का काम शेड्यूल करें",
       "generatedBanner": "हफ़्ते के लिए {{count}} कार्य जोड़े गए। पहले से तय काम वैसे ही रखे गए।",
       "setupHeading": "सेटअप",
-      "setupHint": "काम के प्रकार और दिनचर्या अलग डायलॉग में जोड़ें पेज समीक्षा के लिए रखें।",
+      "setupHint": "काम के प्रकार और दिनचर्या जोड़ें, फिर सक्रिय करें। सक्रिय दिनचर्या आज की सूची खुद भरती है।",
       "addCategoryButton": "काम का प्रकार जोड़ें",
       "addTemplateButton": "नई दिनचर्या",
       "addCategoryHeading": "काम के प्रकार",
@@ -232,9 +232,9 @@
       "emptyTemplatePrereqCategory": "पहले एक काम का प्रकार जोड़ें।",
       "emptyTemplatePrereqEmployee": "पहले लोग में किसी को जोड़ें।",
       "emptyTemplatesTitle": "अभी कोई दिनचर्या नहीं",
-      "emptyTemplatesHint": "दिनचर्या बनाएँ, फिर इस हफ़्ते का काम शेड्यूल करें।",
+      "emptyTemplatesHint": "दिनचर्या बनाएँ और सक्रिय करें ताकि कर्मचारी आज का काम देखें।",
       "emptyTodayTitle": "आज कुछ तय नहीं",
-      "emptyTodayHint": "दिनचर्या बनाएँ, फिर \"इस हफ़्ते का काम शेड्यूल करें\" दबाएँ।",
+      "emptyTodayHint": "कोई दिनचर्या सक्रिय करें (या बनाएँ) — कार्य यहाँ अपने आप दिखेंगे।",
       "templateMeta": "{{categoryName}} · {{status}}",
       "confirmDeleteCategory": "काम का प्रकार “{{name}}” और इसके सभी दिनचर्या/कार्य स्थायी रूप से हटाएँ? यह वापस नहीं होगा।",
       "confirmDeleteTemplate": "दिनचर्या “{{name}}” और इससे बने सभी शेड्यूल किए गए कार्य स्थायी रूप से हटाएँ? यह वापस नहीं होगा।",
@@ -245,7 +245,10 @@
       "deletedTaskBanner": "कार्य हटा दिया गया।",
       "editCategoryHeading": "काम का प्रकार संपादित करें",
       "editTemplateHeading": "दिनचर्या संपादित करें",
-      "editTemplateHint": "सेव करने पर नया वर्शन बनता है। पहले से शेड्यूल कार्य वैसे ही रहते हैं आगे लागू करने के लिए Schedule this week’s work दबाएँ।"
+      "editTemplateHint": "सेव करने पर नया वर्शन बनता है। शुरू हो चुके कार्य वैसे ही रहते हैं; सक्रिय दिनचर्या आने वाले दिन अपने आप भरती है।",
+      "activatedBanner": "दिनचर्या सक्रिय — असाइन किए गए कर्मचारी आज का काम देखेंगे।",
+      "deactivatedBanner": "दिनचर्या बंद — इससे जुड़े भविष्य के खुले कार्य हटा दिए गए।",
+      "templateMetaActive": "{{categoryName}} · {{status}} · {{weeks}} सप्ताह आगे"
     }
   },
   "employee": {
@@ -398,7 +401,10 @@
       "graceMinutesPlaceholder": "e.g. 15",
       "submitCreateTemplate": "दिनचर्या सेव करें",
       "submitUpdateCategory": "काम का प्रकार सेव करें",
-      "submitUpdateTemplate": "बदलाव सेव करें"
+      "submitUpdateTemplate": "बदलाव सेव करें",
+      "horizonWeeksLabel": "आगे के सप्ताह",
+      "horizonWeeksPlaceholder": "उदा. 1",
+      "horizonWeeksHint": "सक्रिय रहने पर इतने सप्ताह के कार्य पहले से बनते रहेंगे (1–8)।"
     }
   },
   "success": {

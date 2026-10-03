@@ -35,6 +35,8 @@ export const taskTemplates = sqliteTable("task_templates", {
   description: text("description"),
   instructions: text("instructions"),
   isActive: integer("is_active", { mode: "boolean" }).notNull().default(true),
+  /** Rolling generate window while active: today + (weeks * 7) days. */
+  horizonWeeks: integer("horizon_weeks").notNull().default(1),
   currentVersionId: text("current_version_id"),
   createdAt: text("created_at")
     .notNull()

@@ -1,4 +1,4 @@
-import { and, asc, eq, inArray } from "drizzle-orm";
+import { and, asc, eq, gte, inArray } from "drizzle-orm";
 
 import { getDb } from "@/db/client";
 import {
@@ -25,6 +25,15 @@ import {
 import { getConfirmedProofForTask, listConfirmedProofIdsByTaskIds } from "@/server/proof/service";
 import { writeAuditLog } from "@/server/audit/service";
 import { getR2 } from "@/server/storage/r2";
+
+function clampHorizonWeeks(value: number | undefined | null) {
+  const n = Number.isFinite(value) ? Math.trunc(value as number) : 1;
+  return Math.min(8, Math.max(1, n || 1));
+}
+
+function horizonDaysAhead(weeks: number | undefined | null) {
+  return clampHorizonWeeks(weeks) * 7;
+}
 
 export async function listCategories(farmId = DEFAULT_FARM_ID) {
   const db = getDb();
@@ -78,6 +87,7 @@ export async function listTemplates(farmId = DEFAULT_FARM_ID) {
       name: taskTemplates.name,
       description: taskTemplates.description,
       isActive: taskTemplates.isActive,
+      horizonWeeks: taskTemplates.horizonWeeks,
       categoryId: taskTemplates.categoryId,
       categoryName: taskCategories.name,
       currentVersionId: taskTemplates.currentVersionId,
@@ -148,6 +158,7 @@ export async function createTemplate(input: {
   startDate?: string;
   endDate?: string;
   graceMinutes?: number;
+  horizonWeeks?: number;
   farmId?: string;
 }) {
   const db = getDb();
@@ -171,6 +182,7 @@ export async function createTemplate(input: {
     description: input.description?.trim() || null,
     instructions: input.instructions?.trim() || null,
     isActive: true,
+    horizonWeeks: clampHorizonWeeks(input.horizonWeeks),
     currentVersionId: versionId,
   });
 
@@ -220,6 +232,7 @@ export type TemplateEditorRow = {
   categoryId: string;
   categoryName: string;
   isActive: boolean;
+  horizonWeeks: number;
   instructions: string | null;
   assigneeId: string | null;
   proofType: string;
@@ -256,6 +269,7 @@ export async function listTemplatesForEditor(farmId = DEFAULT_FARM_ID): Promise<
       categoryId: template.categoryId,
       categoryName: template.categoryName,
       isActive: template.isActive,
+      horizonWeeks: clampHorizonWeeks(template.horizonWeeks),
       instructions: version?.instructions ?? detail.template.instructions,
       assigneeId: version?.assigneeId ?? null,
       proofType: version?.proofType ?? "NONE",
@@ -299,6 +313,7 @@ export async function updateTemplate(
     startDate?: string;
     endDate?: string;
     graceMinutes?: number;
+    horizonWeeks?: number;
   },
 ) {
   const db = getDb();
@@ -333,6 +348,7 @@ export async function updateTemplate(
       name: input.name.trim(),
       description: input.description?.trim() || null,
       instructions: input.instructions?.trim() || null,
+      horizonWeeks: clampHorizonWeeks(input.horizonWeeks ?? template.horizonWeeks),
       currentVersionId: versionId,
       updatedAt: now,
     })
@@ -420,9 +436,9 @@ function shouldGenerateOnDate(
 export async function generateTasks(options?: { daysAhead?: number; farmId?: string }) {
   const db = getDb();
   const farmId = options?.farmId ?? DEFAULT_FARM_ID;
-  const daysAhead = options?.daysAhead ?? 7;
   const today = farmDateKey();
-  const dateKeys = listFarmDateKeys(today, daysAhead);
+  const fallbackDaysAhead =
+    options?.daysAhead != null ? Math.max(0, Math.trunc(options.daysAhead)) : null;
 
   const templates = await db
     .select()
@@ -431,6 +447,7 @@ export async function generateTasks(options?: { daysAhead?: number; farmId?: str
     .all();
 
   let created = 0;
+  let maxDaysAhead = 0;
 
   for (const template of templates) {
     if (!template.currentVersionId) continue;
@@ -440,6 +457,10 @@ export async function generateTasks(options?: { daysAhead?: number; farmId?: str
       .where(eq(taskTemplateVersions.id, template.currentVersionId))
       .get();
     if (!version) continue;
+
+    const daysAhead = fallbackDaysAhead ?? horizonDaysAhead(template.horizonWeeks);
+    maxDaysAhead = Math.max(maxDaysAhead, daysAhead);
+    const dateKeys = listFarmDateKeys(today, daysAhead);
 
     const rules = await db
       .select()
@@ -511,7 +532,12 @@ export async function generateTasks(options?: { daysAhead?: number; farmId?: str
     }
   }
 
-  return { created, daysAhead };
+  return { created, daysAhead: maxDaysAhead };
+}
+
+/** Idempotent: fill the rolling horizon for every active routine. */
+export async function ensureUpcomingTasks(farmId = DEFAULT_FARM_ID) {
+  return generateTasks({ farmId });
 }
 
 export async function reconcileOverdue(farmId = DEFAULT_FARM_ID) {
@@ -542,6 +568,7 @@ export async function reconcileOverdue(farmId = DEFAULT_FARM_ID) {
 }
 
 export async function listInstancesForFarmDate(dateKey = farmDateKey(), farmId = DEFAULT_FARM_ID) {
+  await ensureUpcomingTasks(farmId);
   await reconcileOverdue(farmId);
   const db = getDb();
   const start = farmLocalToUtc(dateKey, "00:00").toISOString();
@@ -561,6 +588,7 @@ export async function listInstancesForFarmDate(dateKey = farmDateKey(), farmId =
 }
 
 export async function listTasksForUser(userId: string, dateKey = farmDateKey()) {
+  await ensureUpcomingTasks();
   await reconcileOverdue();
   const db = getDb();
   const start = farmLocalToUtc(dateKey, "00:00").toISOString();
@@ -876,4 +904,36 @@ export async function deleteCategory(categoryId: string) {
   }
 
   await db.delete(taskCategories).where(eq(taskCategories.id, categoryId));
+}
+
+/** Activate/deactivate a routine. Off removes future not-started instances; on fills the horizon. */
+export async function setTemplateActive(templateId: string, isActive: boolean) {
+  const db = getDb();
+  const template = await db.select().from(taskTemplates).where(eq(taskTemplates.id, templateId)).get();
+  if (!template) throw new Error("errors.tasks.templateNotFound");
+
+  const now = new Date().toISOString();
+  await db
+    .update(taskTemplates)
+    .set({ isActive, updatedAt: now })
+    .where(eq(taskTemplates.id, templateId));
+
+  if (!isActive) {
+    const todayStart = farmLocalToUtc(farmDateKey(), "00:00").toISOString();
+    const openFuture = await db
+      .select({ id: taskInstances.id })
+      .from(taskInstances)
+      .where(
+        and(
+          eq(taskInstances.templateId, templateId),
+          inArray(taskInstances.status, ["SCHEDULED", "ASSIGNED"]),
+          gte(taskInstances.dueStartAt, todayStart),
+        ),
+      )
+      .all();
+    await hardDeleteTaskInstances(openFuture.map((row) => row.id));
+    return;
+  }
+
+  await ensureUpcomingTasks(template.farmId);
 }

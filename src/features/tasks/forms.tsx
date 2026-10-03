@@ -90,6 +90,7 @@ export type TemplateFormValues = {
   intervalDays: number | null;
   weekdays: number[];
   graceMinutes: number;
+  horizonWeeks: number;
 };
 
 export function TemplateForm({
@@ -237,7 +238,7 @@ export function TemplateForm({
           placeholder={t("forms.tasks.weekdaysPlaceholder")}
         />
       </div>
-      <div className="space-y-2 sm:col-span-2">
+      <div className="space-y-2">
         <Label htmlFor="graceMinutes">{t("forms.tasks.graceMinutesLabel")}</Label>
         <Input
           id="graceMinutes"
@@ -247,6 +248,20 @@ export function TemplateForm({
           defaultValue={template?.graceMinutes ?? 15}
           placeholder={t("forms.tasks.graceMinutesPlaceholder")}
         />
+      </div>
+      <div className="space-y-2">
+        <Label htmlFor="horizonWeeks">{t("forms.tasks.horizonWeeksLabel")}</Label>
+        <Input
+          id="horizonWeeks"
+          name="horizonWeeks"
+          type="number"
+          min={1}
+          max={8}
+          required
+          defaultValue={template?.horizonWeeks ?? 1}
+          placeholder={t("forms.tasks.horizonWeeksPlaceholder")}
+        />
+        <p className="text-xs text-muted-foreground">{t("forms.tasks.horizonWeeksHint")}</p>
       </div>
       {isEdit ? (
         <p className="text-xs text-muted-foreground sm:col-span-2">
