@@ -19,6 +19,7 @@ import {
   X,
 } from "lucide-react";
 
+import { BrandMark } from "@/components/layout/brand-header";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { logoutAction } from "@/features/auth/actions";
 import { LocaleSwitcher } from "@/i18n/locale-switcher";
@@ -98,7 +99,7 @@ const links = [
   },
 ] as const;
 
-function DesktopNavLink({
+function SidebarNavLink({
   href,
   label,
   icon: Icon,
@@ -113,14 +114,19 @@ function DesktopNavLink({
     <Link
       href={href}
       className={cn(
-        "inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold tracking-tight transition-all",
+        "group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold tracking-tight transition-colors",
         active
-          ? "bg-primary text-primary-foreground"
-          : "text-muted-foreground hover:bg-secondary/80 hover:text-foreground",
+          ? "bg-primary text-primary-foreground shadow-sm"
+          : "text-muted-foreground hover:bg-secondary hover:text-foreground",
       )}
     >
-      <Icon className="size-4" />
-      {label}
+      <Icon
+        className={cn(
+          "size-[1.15rem] shrink-0 transition-opacity",
+          active ? "opacity-100" : "opacity-80 group-hover:opacity-100",
+        )}
+      />
+      <span className="truncate">{label}</span>
     </Link>
   );
 }
@@ -147,7 +153,7 @@ function MobileTab({
       <span
         className={cn(
           "flex size-9 items-center justify-center rounded-xl transition-colors",
-          active ? "bg-primary/15 text-primary" : "bg-transparent",
+          active ? "bg-primary-soft text-primary" : "bg-transparent",
         )}
       >
         <Icon className="size-[1.15rem]" />
@@ -184,48 +190,54 @@ export function AdminNav() {
 
   return (
     <>
-      {/* Desktop — center floating */}
-      <div className="pointer-events-none fixed inset-x-0 top-5 z-50 hidden justify-center px-4 md:flex">
+      {/* Desktop — fixed left sidebar */}
+      <aside className="fixed inset-y-0 left-0 z-50 hidden w-64 flex-col border-r border-border/70 bg-card/95 backdrop-blur-md md:flex">
+        <div className="border-b border-border/60 px-4 py-5">
+          <Link href="/admin" className="block rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <BrandMark />
+          </Link>
+        </div>
+
         <nav
           aria-label={t("nav.ariaLabelAdmin")}
-          className="pointer-events-auto glass-panel-strong flex items-center gap-1 rounded-full p-1.5 pl-2 shadow-[0_18px_50px_hsl(0_0%_0%/0.55)]"
+          className="flex min-h-0 flex-1 flex-col px-3 py-4"
         >
-          <Link
-            href="/admin"
-            className="mr-1 rounded-full px-3 py-1.5 font-display text-sm font-semibold tracking-tight text-primary"
-          >
-            {t("common.brand")}
-          </Link>
-          <div className="mx-1 h-6 w-px bg-border/80" />
-          {links.map((link) => (
-            <DesktopNavLink
-              key={link.href}
-              href={link.href}
-              label={t(link.labelKey)}
-              icon={link.icon}
-              active={link.match(pathname)}
-            />
-          ))}
-          <div className="mx-1 h-6 w-px bg-border/80" />
-          <LocaleSwitcher size="sm" />
-          <ThemeToggle />
+          <ul className="min-h-0 flex-1 space-y-1 overflow-y-auto pr-0.5">
+            {links.map((link) => (
+              <li key={link.href}>
+                <SidebarNavLink
+                  href={link.href}
+                  label={t(link.labelKey)}
+                  icon={link.icon}
+                  active={link.match(pathname)}
+                />
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="space-y-3 border-t border-border/60 px-3 py-4">
+          <div className="flex flex-wrap items-center gap-2 px-1">
+            <LocaleSwitcher size="sm" />
+            <ThemeToggle size="sm" />
+          </div>
           <form action={logoutAction}>
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:bg-secondary/80 hover:text-foreground"
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-border/80 bg-secondary/40 px-3 py-2.5 text-sm font-bold text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
             >
               <LogOut className="size-4" />
               {t("common.logOut")}
             </button>
           </form>
-        </nav>
-      </div>
+        </div>
+      </aside>
 
       {/* Mobile — essentials only */}
       <div className="fixed inset-x-0 bottom-0 z-50 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
         <nav
           aria-label={t("nav.ariaLabelAdmin")}
-          className="glass-panel-strong mx-auto flex max-w-lg items-stretch gap-0.5 rounded-2xl p-1.5 shadow-[0_-12px_40px_hsl(0_0%_0%/0.45)]"
+          className="dock-nav mx-auto flex max-w-lg items-stretch gap-0.5 rounded-2xl p-1.5"
         >
           {essentials.map((link) => (
             <MobileTab
@@ -250,7 +262,7 @@ export function AdminNav() {
             <span
               className={cn(
                 "flex size-9 items-center justify-center rounded-xl transition-colors",
-                menuOpen ? "bg-primary/15 text-primary" : "bg-transparent",
+                menuOpen ? "bg-primary-soft text-primary" : "bg-transparent",
               )}
             >
               {menuOpen ? <X className="size-[1.15rem]" /> : <Menu className="size-[1.15rem]" />}
@@ -320,7 +332,7 @@ export function AdminNav() {
                       className={cn(
                         "flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold transition-colors",
                         active
-                          ? "bg-primary/15 text-primary"
+                          ? "bg-primary-soft text-primary"
                           : "text-foreground hover:bg-secondary",
                       )}
                     >

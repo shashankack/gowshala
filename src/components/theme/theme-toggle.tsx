@@ -51,15 +51,17 @@ export function ThemeToggle({
       aria-label={isDark ? t("theme.ariaSwitchToLight") : t("theme.ariaSwitchToDark")}
       title={isDark ? t("theme.titleLightMode") : t("theme.titleDarkMode")}
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-full font-semibold text-muted-foreground transition-colors hover:bg-secondary/80 hover:text-foreground",
+        "inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card font-semibold text-foreground transition-colors hover:bg-secondary hover:text-secondary-foreground",
         size === "default" && "px-3.5 py-2 text-sm",
         size === "sm" && "px-2.5 py-1.5 text-xs",
         size === "icon" && "size-9",
         className,
       )}
     >
-      {ready ? <Icon className="size-4" /> : <span className="size-4" />}
-      {size !== "icon" ? <span>{ready ? label : t("common.theme")}</span> : null}
+      {ready ? <Icon className="size-4 shrink-0 opacity-90" /> : <span className="size-4 shrink-0" />}
+      {size !== "icon" ? (
+        <span className="text-foreground">{ready ? label : t("common.theme")}</span>
+      ) : null}
     </button>
   );
 }

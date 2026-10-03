@@ -2,79 +2,90 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Light — default tokens */
+/*
+  Figma gowshala tokens (file 5Je8E721ydzEgGB4WFaORP)
+  - Forest primary #214B3A → 153 39% 21%
+  - Cream surface #F5F0E6 / #FFFDF7
+  - Sage muted #7C8775
+  - Soft accent yellow for progress / highlights
+*/
+
+/* Light — Figma default (forest CTA + cream label) */
 :root {
-  --background: 40 8% 97%;
-  --foreground: 0 0% 10%;
+  --background: 40 38% 93%;
+  --foreground: 153 39% 18%;
   --card: 0 0% 100%;
-  --card-foreground: 0 0% 10%;
+  --card-foreground: 153 39% 18%;
   --popover: 0 0% 100%;
-  --popover-foreground: 0 0% 10%;
-  --primary: 45 95% 42%;
-  --primary-foreground: 0 0% 8%;
-  --secondary: 40 12% 93%;
-  --secondary-foreground: 0 0% 18%;
-  --muted: 40 10% 92%;
-  --muted-foreground: 30 8% 40%;
-  --accent: 45 90% 48%;
-  --accent-foreground: 0 0% 8%;
-  --destructive: 0 72% 48%;
-  --destructive-foreground: 0 0% 98%;
-  --border: 35 12% 84%;
-  --input: 35 12% 88%;
-  --ring: 45 95% 42%;
-  --radius: 0.875rem;
-  --glow: 45 95% 42%;
-  --panel: 0 0% 100% / 0.78;
-  --field-inset: 0 0% 100% / 0.55;
-  --scene-top: 40 10% 98%;
-  --scene-mid: 40 8% 95%;
-  --scene-bottom: 40 10% 97%;
-  --glass-from: 0 0% 100% / 0.82;
-  --glass-to: 40 20% 96% / 0.72;
-  --glass-border: 45 40% 40% / 0.2;
-  --glass-shadow: 30 20% 40% / 0.12;
-  --glass-strong-from: 0 0% 100% / 0.92;
-  --glass-strong-to: 40 16% 97% / 0.88;
-  --glass-strong-border: 45 55% 42% / 0.28;
+  --popover-foreground: 153 39% 18%;
+  /* Primary CTA always forest + cream text (both themes) */
+  --primary: 153 39% 21%;
+  --primary-foreground: 42 100% 97%;
+  --secondary: 40 24% 90%;
+  --secondary-foreground: 153 30% 20%;
+  --muted: 40 18% 90%;
+  --muted-foreground: 100 6% 38%;
+  --accent: 46 78% 52%;
+  --accent-foreground: 153 39% 12%;
+  --destructive: 0 72% 46%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 40 16% 78%;
+  --input: 0 0% 100%;
+  --ring: 153 39% 28%;
+  --radius: 0.75rem;
+  --glow: 153 39% 28%;
+  --panel: 0 0% 100% / 0.96;
+  --field-inset: 0 0% 100% / 0.8;
+  --scene-top: 40 42% 95%;
+  --scene-mid: 40 38% 93%;
+  --scene-bottom: 40 34% 91%;
+  --glass-from: 0 0% 100% / 0.98;
+  --glass-to: 40 40% 97% / 0.94;
+  --glass-border: 153 20% 30% / 0.12;
+  --glass-shadow: 153 20% 20% / 0.08;
+  --glass-strong-from: 0 0% 100% / 1;
+  --glass-strong-to: 40 50% 98% / 0.98;
+  --glass-strong-border: 153 25% 28% / 0.16;
+  --hero-band: 153 39% 21%;
   --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
   --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Dark */
+/* Dark — same forest CTAs; cream text on primary (never green-on-green) */
 .dark {
-  --background: 0 0% 4%;
-  --foreground: 48 100% 96%;
-  --card: 0 0% 7%;
-  --card-foreground: 48 100% 96%;
-  --popover: 0 0% 7%;
-  --popover-foreground: 48 100% 96%;
-  --primary: 48 100% 50%;
-  --primary-foreground: 0 0% 6%;
-  --secondary: 0 0% 12%;
-  --secondary-foreground: 48 40% 90%;
-  --muted: 0 0% 12%;
-  --muted-foreground: 45 12% 62%;
-  --accent: 48 90% 45%;
-  --accent-foreground: 0 0% 6%;
-  --destructive: 0 72% 52%;
-  --destructive-foreground: 0 0% 98%;
-  --border: 45 20% 18%;
-  --input: 0 0% 14%;
-  --ring: 48 100% 50%;
-  --glow: 48 100% 50%;
-  --panel: 0 0% 8% / 0.72;
+  --background: 153 28% 7%;
+  --foreground: 42 40% 96%;
+  --card: 153 22% 11%;
+  --card-foreground: 42 40% 96%;
+  --popover: 153 22% 11%;
+  --popover-foreground: 42 40% 96%;
+  --primary: 153 36% 34%;
+  --primary-foreground: 42 100% 97%;
+  --secondary: 153 16% 16%;
+  --secondary-foreground: 42 30% 94%;
+  --muted: 153 14% 14%;
+  --muted-foreground: 90 8% 68%;
+  --accent: 46 78% 52%;
+  --accent-foreground: 153 39% 10%;
+  --destructive: 0 72% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 153 14% 22%;
+  --input: 153 18% 14%;
+  --ring: 46 78% 52%;
+  --glow: 46 70% 45%;
+  --panel: 153 22% 11% / 0.96;
   --field-inset: 0 0% 100% / 0.04;
-  --scene-top: 0 0% 5%;
-  --scene-mid: 0 0% 3.5%;
-  --scene-bottom: 0 0% 4.5%;
-  --glass-from: 0 0% 12% / 0.78;
-  --glass-to: 0 0% 6% / 0.62;
-  --glass-border: 48 40% 40% / 0.18;
+  --scene-top: 153 30% 8%;
+  --scene-mid: 153 28% 6%;
+  --scene-bottom: 153 26% 7%;
+  --glass-from: 153 22% 13% / 0.96;
+  --glass-to: 153 24% 9% / 0.92;
+  --glass-border: 42 30% 50% / 0.12;
   --glass-shadow: 0 0% 0% / 0.45;
-  --glass-strong-from: 0 0% 14% / 0.88;
-  --glass-strong-to: 0 0% 7% / 0.78;
-  --glass-strong-border: 48 60% 45% / 0.22;
+  --glass-strong-from: 153 22% 14% / 0.98;
+  --glass-strong-to: 153 24% 10% / 0.94;
+  --glass-strong-border: 42 40% 50% / 0.16;
+  --hero-band: 153 32% 16%;
 }
 
 @theme inline {
@@ -97,10 +108,10 @@
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
-  --radius-sm: calc(var(--radius) - 6px);
+  --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 6px);
+  --radius-xl: calc(var(--radius) + 4px);
   --font-sans: var(--font-body);
 }
 
@@ -127,14 +138,13 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Thin branded scrollbars — body + every overflow container */
 * {
   scrollbar-width: thin;
   scrollbar-color: hsl(var(--primary)) hsl(var(--background));
 }
 
 *::-webkit-scrollbar {
-  width: 1px;
+  width: 3px;
   height: 3px;
   background: hsl(var(--background));
   border-radius: 4px;
@@ -159,15 +169,13 @@ h2,
 h3,
 .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
 }
 
-a {
-  color: inherit;
-}
+/* Do not force a { color: inherit } — it fights Button-as-Link primary labels */
 
 ::selection {
-  background: hsl(var(--primary) / 0.35);
+  background: hsl(var(--primary) / 0.22);
   color: hsl(var(--foreground));
 }
 
@@ -187,7 +195,7 @@ a {
 @keyframes rise-in {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -195,40 +203,22 @@ a {
   }
 }
 
-@keyframes shimmer {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
-}
-
 .animate-rise {
-  animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-rise-delay-1 {
-  animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
 }
 
 .animate-rise-delay-2 {
-  animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+  animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
 }
 
 .glass-panel {
-  background: linear-gradient(
-    160deg,
-    hsl(var(--glass-from)),
-    hsl(var(--glass-to))
-  );
+  background: linear-gradient(160deg, hsl(var(--glass-from)), hsl(var(--glass-to)));
   border: 1px solid hsl(var(--glass-border));
-  box-shadow:
-    0 0 0 1px hsl(var(--field-inset)) inset,
-    0 24px 60px hsl(var(--glass-shadow)),
-    0 0 40px hsl(var(--glow) / 0.04);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 10px 28px hsl(var(--glass-shadow));
 }
 
 .glass-panel-strong {
@@ -238,56 +228,75 @@ a {
     hsl(var(--glass-strong-to))
   );
   border: 1px solid hsl(var(--glass-strong-border));
-  box-shadow:
-    0 0 0 1px hsl(var(--glow) / 0.05) inset,
-    0 28px 70px hsl(var(--glass-shadow)),
-    0 0 60px hsl(var(--glow) / 0.06);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 14px 36px hsl(var(--glass-shadow));
 }
 
 .brand-mark {
-  background: linear-gradient(
-    105deg,
-    hsl(48 100% 52%),
-    hsl(42 100% 42%),
-    hsl(48 100% 58%)
-  );
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shimmer 7s linear infinite;
-}
-
-.dark .brand-mark {
-  background: linear-gradient(
-    105deg,
-    hsl(48 100% 62%),
-    hsl(42 100% 48%),
-    hsl(48 100% 70%)
-  );
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
+  color: hsl(var(--foreground));
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .stat-tile {
   transition:
-    transform 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .stat-tile:hover {
-  transform: translateY(-3px);
-  border-color: hsl(var(--glow) / 0.35);
-  box-shadow:
-    0 16px 40px hsl(var(--glass-shadow)),
-    0 0 30px hsl(var(--glow) / 0.08);
+  transform: translateY(-2px);
+  border-color: hsl(var(--primary) / 0.28);
+  box-shadow: 0 12px 28px hsl(var(--glass-shadow));
 }
 
-/* Native select dropdown list colors (OS chrome still varies) */
+.progress-track {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: hsl(var(--muted));
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: hsl(var(--accent));
+}
+
+.hero-band {
+  background: hsl(var(--hero-band));
+  color: #fffdf7;
+}
+
+/* Soft primary wash — never solid primary (avoids green-on-green with text-primary) */
+.bg-primary-soft {
+  background-color: hsl(var(--primary) / 0.12);
+}
+
+.dark .bg-primary-soft {
+  background-color: hsl(var(--primary) / 0.22);
+}
+
+/*
+  Primary CTAs (button or Link-as-button) must stay cream-on-forest.
+  !important beats Tailwind preflight `a { color: inherit }`.
+*/
+:is(button, a).bg-primary,
+:is(button, a).bg-primary:hover,
+:is(button, a).bg-primary:focus-visible,
+:is(button, a).bg-primary:active,
+:is(button, a).bg-primary:visited {
+  background-color: hsl(var(--primary)) !important;
+  color: #fffdf7 !important;
+}
+
+.dock-nav {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  box-shadow: 0 -8px 28px hsl(var(--glass-shadow));
+}
+
 select.field-control {
   color: hsl(var(--foreground));
   background-color: hsl(var(--card));
@@ -301,8 +310,8 @@ select.field-control optgroup {
 
 .dark select.field-control option,
 .dark select.field-control optgroup {
-  color: hsl(48 100% 96%);
-  background-color: hsl(0 0% 10%);
+  color: hsl(45 40% 96%);
+  background-color: hsl(153 24% 12%);
 }
 
 select.field-control option:checked,
@@ -315,7 +324,6 @@ select.field-control option:disabled {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .brand-mark,
   .animate-rise,
   .animate-rise-delay-1,
   .animate-rise-delay-2,

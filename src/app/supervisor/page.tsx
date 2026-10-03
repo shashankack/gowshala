@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
-import { PageHeader, PageShell, Panel } from "@/components/layout/page-shell";
+import { PageShell, Panel } from "@/components/layout/page-shell";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { LocaleSwitcher } from "@/i18n/locale-switcher";
 import { getTranslator } from "@/i18n/server";
@@ -86,24 +86,37 @@ export default async function SupervisorPage({
     assigneeLabel: assigneeLabel(task.assignees, t("supervisor.unassigned")),
   }));
 
+  const dateLabel = new Date(`${farmDate}T12:00:00+05:30`).toLocaleDateString("en-IN", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    timeZone: "Asia/Kolkata",
+  });
+
   return (
     <PageShell width="wide">
-      <PageHeader
-        eyebrow={t("supervisor.eyebrow")}
-        title={t("supervisor.title")}
-        description={t("supervisor.signedInAs", { displayName: user.displayName })}
-        actions={
-          <div className="flex items-center gap-2">
-            <LocaleSwitcher size="sm" />
-            <ThemeToggle size="sm" className="border border-border/70" />
-            <form action={logoutAction}>
-              <Button type="submit" variant="outline" size="sm">
-                {t("common.logOut")}
-              </Button>
-            </form>
-          </div>
-        }
-      />
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between animate-rise">
+        <div className="space-y-2">
+          <p className="text-[0.7rem] font-bold uppercase tracking-[0.16em] text-muted-foreground">
+            {dateLabel}
+          </p>
+          <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+            {t("supervisor.title")}
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            {t("supervisor.signedInAs", { displayName: user.displayName })}
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <LocaleSwitcher size="sm" />
+          <ThemeToggle size="sm" className="border border-border/70" />
+          <form action={logoutAction}>
+            <Button type="submit" variant="outline" size="sm">
+              {t("common.logOut")}
+            </Button>
+          </form>
+        </div>
+      </div>
 
       {errorKey ? (
         <Panel className="animate-rise">
@@ -111,51 +124,53 @@ export default async function SupervisorPage({
         </Panel>
       ) : null}
 
-      {canMilk ? (
-        <Panel className="flex flex-wrap items-center justify-between gap-3 animate-rise">
-          <div>
-            <p className="font-display text-lg font-semibold">{t("admin.milk.title")}</p>
-            <p className="text-sm text-muted-foreground">
-              {t("admin.dashboard.actionMilkCount", { litres: milkToday.dailyTotal.toFixed(1) })}
-            </p>
-          </div>
-          <Button asChild size="sm">
-            <Link href="/admin/milk">{t("admin.milk.openSession")}</Link>
-          </Button>
-        </Panel>
-      ) : null}
+      <div className="grid gap-3 sm:grid-cols-3 animate-rise-delay-1">
+        {canMilk ? (
+          <Panel className="flex flex-col justify-between gap-3">
+            <div>
+              <p className="font-display text-lg font-semibold">{t("admin.milk.title")}</p>
+              <p className="text-sm text-muted-foreground">
+                {t("admin.dashboard.actionMilkCount", { litres: milkToday.dailyTotal.toFixed(1) })}
+              </p>
+            </div>
+            <Button asChild size="sm" className="w-fit">
+              <Link href="/admin/milk">{t("admin.milk.openSession")}</Link>
+            </Button>
+          </Panel>
+        ) : null}
 
-      {canFinance ? (
-        <Panel className="flex flex-wrap items-center justify-between gap-3 animate-rise">
-          <div>
-            <p className="font-display text-lg font-semibold">{t("admin.finance.title")}</p>
-            <p className="text-sm text-muted-foreground">
-              {t("admin.dashboard.actionFinanceCount", {
-                pending: finance.pendingExpenseCount + finance.pendingRequestCount,
-              })}
-            </p>
-          </div>
-          <Button asChild size="sm">
-            <Link href="/admin/finance">{t("nav.finance")}</Link>
-          </Button>
-        </Panel>
-      ) : null}
+        {canFinance ? (
+          <Panel className="flex flex-col justify-between gap-3">
+            <div>
+              <p className="font-display text-lg font-semibold">{t("admin.finance.title")}</p>
+              <p className="text-sm text-muted-foreground">
+                {t("admin.dashboard.actionFinanceCount", {
+                  pending: finance.pendingExpenseCount + finance.pendingRequestCount,
+                })}
+              </p>
+            </div>
+            <Button asChild size="sm" className="w-fit">
+              <Link href="/admin/finance">{t("nav.finance")}</Link>
+            </Button>
+          </Panel>
+        ) : null}
 
-      {canReports ? (
-        <Panel className="flex flex-wrap items-center justify-between gap-3 animate-rise">
-          <div>
-            <p className="font-display text-lg font-semibold">{t("admin.reports.title")}</p>
-            <p className="text-sm text-muted-foreground">
-              {t("admin.reports.opsDone")}: {opsToday.done}/{opsToday.total}
-            </p>
-          </div>
-          <Button asChild size="sm">
-            <Link href="/admin/reports">{t("nav.reports")}</Link>
-          </Button>
-        </Panel>
-      ) : null}
+        {canReports ? (
+          <Panel className="flex flex-col justify-between gap-3">
+            <div>
+              <p className="font-display text-lg font-semibold">{t("admin.reports.title")}</p>
+              <p className="text-sm text-muted-foreground">
+                {t("admin.reports.opsDone")}: {opsToday.done}/{opsToday.total}
+              </p>
+            </div>
+            <Button asChild size="sm" className="w-fit">
+              <Link href="/admin/reports">{t("nav.reports")}</Link>
+            </Button>
+          </Panel>
+        ) : null}
+      </div>
 
-      <div className="animate-rise-delay-1">
+      <div className="animate-rise-delay-2">
         <SupervisorOpsBoard tasks={tasks} farmDate={farmDate} canVerify={canVerify} />
       </div>
     </PageShell>

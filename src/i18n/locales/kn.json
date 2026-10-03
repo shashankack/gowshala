@@ -26,7 +26,10 @@
     "skipForNow": "ಈಗ ಬಿಟ್ಟುಬಿಡಿ",
     "notAvailable": "—",
     "theme": "ಥೀಮ್",
-    "language": "ಭಾಷೆ"
+    "language": "ಭಾಷೆ",
+    "tagline": "ಪ್ರತಿದಿನ ಕಾಳಜಿ.",
+    "completed": "ಪೂರ್ಣ",
+    "problems": "ಇನ್ನಷ್ಟು"
   },
   "locale": {
     "en": "English",
@@ -55,18 +58,21 @@
     "more": "ಇನ್ನಷ್ಟು"
   },
   "home": {
-    "tagline": "ಫಾರ್ಮ್ ಕೆಲಸ, ಸ್ಪಷ್ಟವಾಗಿ ದಾಖಲು.",
-    "guestSubtitle": "ಕಾರ್ಯ, ಹಾಲು, ಪುರಾವೆ ಮತ್ತು ಅನುಮೋದನೆ — ದೈನಂದಿನ ಫಾರ್ಮ್ ಕೆಲಸಕ್ಕಾಗಿ.",
-    "welcomeBack": "ಮತ್ತೆ ಸ್ವಾಗತ, {{displayName}}."
+    "tagline": "ನಿಮ್ಮ ಗೋಶಾಲೆ. ಪ್ರತಿದಿನ ಕಾಣುತ್ತದೆ.",
+    "guestSubtitle": "ಒಳ್ಳೆಯ ದಿನ ಕಾಳಜಿಯಿಂದ ಪ್ರಾರಂಭ — ಕಾರ್ಯ, ಹಾಲು ಮತ್ತು ಅನುಮೋದನೆ.",
+    "welcomeBack": "ಮತ್ತೆ ಸ್ವಾಗತ, {{displayName}}.",
+    "heroLine1": "ನಿಮ್ಮ ಗೋಶಾಲೆ.",
+    "heroLine2": "ಪ್ರತಿದಿನ ಕಾಣುತ್ತದೆ.",
+    "ctaSignIn": "ಇಂದಿನ ಕೆಲಸ ನೋಡಲು ಸೈನ್ ಇನ್"
   },
   "login": {
-    "title": "ಫಾರ್ಮ್ ವ್ಯವಸ್ಥೆಗೆ ಸೈನ್ ಇನ್",
-    "intro": "ಅಡ್ಮಿನ್‌ಗಳು ಡೆಸ್ಕ್‌ಟಾಪ್‌ನಲ್ಲಿ ಸೈನ್ ಇನ್ ಮಾಡಬಹುದು. ಉದ್ಯೋಗಿಗಳಿಗೆ ನಿಜವಾದ ಮೊಬೈಲ್ ಫೋನ್ ಬೇಕು.",
-    "introDevBypass": "ಅಡ್ಮಿನ್‌ಗಳು ಡೆಸ್ಕ್‌ಟಾಪ್‌ನಲ್ಲಿ ಸೈನ್ ಇನ್ ಮಾಡಬಹುದು. ಉದ್ಯೋಗಿಗಳಿಗೆ ನಿಜವಾದ ಮೊಬೈಲ್ ಫೋನ್ ಬೇಕು (dev bypass ಆನ್ ಆಗಿದೆ).",
-    "sectionAdminEyebrow": "ಅಡ್ಮಿನ್",
-    "sectionAdminTitle": "ಇಮೇಲ್ ಪ್ರವೇಶ",
+    "title": "ಒಳ್ಳೆಯ ದಿನ ಕಾಳಜಿಯಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.",
+    "intro": "ಇಂದಿನ ಕೆಲಸ ನೋಡಲು ಲಾಗಿನ್ ಮಾಡಿ.",
+    "introDevBypass": "ಇಂದಿನ ಕೆಲಸ ನೋಡಲು ಲಾಗಿನ್ ಮಾಡಿ (dev bypass ಆನ್).",
+    "sectionAdminEyebrow": "ನಿರ್ವಹಣೆ",
+    "sectionAdminTitle": "ನಿರ್ವಹಣೆ ಲಾಗಿನ್",
     "sectionEmployeeEyebrow": "ಉದ್ಯೋಗಿ",
-    "sectionEmployeeTitlePin": "PIN ಪ್ರವೇಶ",
+    "sectionEmployeeTitlePin": "ಕಾರ್ಮಿಕ ಲಾಗಿನ್",
     "sectionEmployeeTitlePhoneRequired": "ಫೋನ್ ಅಗತ್ಯ",
     "sectionEmployeeBlockedBody": "ಉದ್ಯೋಗಿ ಸೈನ್-ಇನ್ ನಿಜವಾದ ಮೊಬೈಲ್‌ನಲ್ಲಿ ಮಾತ್ರ — ಡೆಸ್ಕ್‌ಟಾಪ್ ಅಥವಾ ಬ್ರೌಸರ್ ಡಿವೈಸ್ ಮೋಡ್‌ನಲ್ಲಿ ಅಲ್ಲ.",
     "devBypassBanner": "DEV bypass ಆನ್ — ಡೆಸ್ಕ್‌ಟಾಪ್‌ನಲ್ಲಿ ಉದ್ಯೋಗಿ ಲಾಗಿನ್",
@@ -74,12 +80,16 @@
     "emailPlaceholder": "e.g. admin@gowshala.local",
     "passwordLabel": "ಪಾಸ್‌ವರ್ಡ್",
     "passwordPlaceholder": "ಕನಿಷ್ಠ 8 ಅಕ್ಷರಗಳು",
-    "submitAdmin": "ಅಡ್ಮಿನ್ ಆಗಿ ಸೈನ್ ಇನ್",
+    "submitAdmin": "ಅಡ್ಮಿನ್ ಆಗಿ ಲಾಗಿನ್",
     "identifierLabel": "ನಿಮ್ಮ ಕೋಡ್ ಅಥವಾ ಫೋನ್",
     "identifierPlaceholder": "e.g. EMP001 or 9876543210",
     "pinLabel": "PIN",
     "pinPlaceholder": "4–6 ಅಂಕಿಯ PIN",
-    "submitEmployee": "ಉದ್ಯೋಗಿ ಆಗಿ ಸೈನ್ ಇನ್"
+    "submitEmployee": "ಕಾರ್ಮಿಕರಾಗಿ ಲಾಗಿನ್",
+    "welcomeEyebrow": "Gowshala ಗೆ ಸ್ವಾಗತ",
+    "heroLine1": "ನಿಮ್ಮ ಗೋಶಾಲೆ.",
+    "heroLine2": "ಪ್ರತಿದಿನ ಕಾಣುತ್ತದೆ.",
+    "sectionAdminHint": "ನಿಮ್ಮ ಗೋಶಾಲೆಯನ್ನು ಹತ್ತಿರದಿಂದ ನೋಡಿ."
   },
   "supervisor": {
     "eyebrow": "ಮೇಲ್ವಿಚಾರಕ",
@@ -147,7 +157,12 @@
       "actionShedsCount": "{{count}} ಶೆಡ್‌ಗಳು",
       "actionWorkTitle": "ದೈನಂದಿನ ಕೆಲಸ",
       "actionWorkHint": "ಪುನರಾವರ್ತಿತ ಕೆಲಸ ಹೊಂದಿಸಿ ಮತ್ತು ಈ ವಾರದ ಪಟ್ಟಿಗೆ ಕೆಲಸ ಹಾಕಿ.",
-      "actionWorkCount": "{{count}} ದಿನಚರಿಗಳು"
+      "actionWorkCount": "{{count}} ದಿನಚರಿಗಳು",
+      "greeting": "Good morning, {{displayName}}",
+      "statMilk": "Milk today",
+      "statFinance": "Pending finance",
+      "statHerd": "Active herd",
+      "statPeople": "Active staff"
     },
     "cows": {
       "eyebrow": "ಫಾರ್ಮ್",
@@ -240,7 +255,11 @@
       "proofReady": "ಪುರಾವೆ ಅಪ್‌ಲೋಡ್ — ನೋಡಿ ಅಥವಾ ಪೂರ್ಣಗೊಳಿಸಿ",
       "viewCompleted": "ನೋಡಿ",
       "completedSummary": "ಇಂದು {{count}} ಪೂರ್ಣ — ನೋಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ",
-      "noProofOnCompleted": "ಈ ಕಾರ್ಯಕ್ಕೆ ವೀಡಿಯೊ ಪುರಾವೆ ಇಲ್ಲ."
+      "noProofOnCompleted": "ಈ ಕಾರ್ಯಕ್ಕೆ ವೀಡಿಯೊ ಪುರಾವೆ ಇಲ್ಲ.",
+      "greeting": "ಶುಭೋದಯ, {{displayName}}",
+      "subtitle": "ಇಂದಿನ ನಿಮ್ಮ ಕೆಲಸ.",
+      "progressLabel": "{{done}} / {{total}} ಕೆಲಸ ಪೂರ್ಣ",
+      "currentWork": "ಪ್ರಸ್ತುತ ಕೆಲಸ"
     },
     "desktopBlockedReason": "ಉದ್ಯೋಗಿ ಆ್ಯಪ್ ನಿಜವಾದ ಮೊಬೈಲ್‌ನಲ್ಲಿ ಮಾತ್ರ. ಈ ಲಿಂಕ್ ಫೋನ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ."
   },

@@ -8,7 +8,7 @@ function Label({ className, ...props }: LabelProps) {
   return (
     <label
       className={cn(
-        "text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
+        "text-sm font-bold text-foreground peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
         className,
       )}
       {...props}

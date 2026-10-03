@@ -167,7 +167,7 @@ export function MilkCowBoard({
                 disabled={!sessionOpen}
                 onClick={() => setActiveCowId(cow.id)}
                 className={`flex w-full items-center justify-between gap-3 px-3 py-3 text-left transition-colors ${
-                  selected ? "bg-primary/10" : "hover:bg-secondary/40"
+                  selected ? "bg-primary-soft" : "hover:bg-secondary/40"
                 } ${!sessionOpen ? "opacity-70" : ""}`}
               >
                 <span className="min-w-0">
@@ -184,7 +184,7 @@ export function MilkCowBoard({
       </ul>
 
       {sessionOpen && active ? (
-        <div className="rounded-xl border border-primary/25 bg-primary/5 p-4">
+        <div className="rounded-xl border border-primary/25 bg-primary-soft p-4">
           <MilkEntryForm
             key={active.id}
             sessionId={sessionId}

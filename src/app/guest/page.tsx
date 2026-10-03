@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
+import { AppTopBar } from "@/components/layout/brand-header";
 import { Button } from "@/components/ui/button";
-import { PageHeader, PageShell, Panel } from "@/components/layout/page-shell";
+import { PageShell, Panel } from "@/components/layout/page-shell";
 import { farmDateKey } from "@/lib/formatting/farm-time";
 import { getTranslator } from "@/i18n/server";
 import { getSessionUser } from "@/server/auth/session";
@@ -35,29 +36,36 @@ export default async function GuestPage() {
 
   return (
     <PageShell width="narrow">
-      <PageHeader
-        eyebrow={t("guest.eyebrow")}
-        title={t("guest.title")}
-        description={t("guest.description", { farmDate })}
-        actions={
+      <AppTopBar
+        trailing={
           <Button asChild size="sm" variant="outline">
             <Link href="/">{t("guest.backHome")}</Link>
           </Button>
         }
       />
 
+      <div className="space-y-2 animate-rise">
+        <p className="text-[0.7rem] font-bold uppercase tracking-[0.16em] text-muted-foreground">
+          {t("guest.eyebrow")}
+        </p>
+        <h1 className="font-display text-3xl font-semibold tracking-tight">{t("guest.title")}</h1>
+        <p className="text-sm text-muted-foreground">
+          {t("guest.description", { farmDate })}
+        </p>
+      </div>
+
       <div className="grid gap-4 sm:grid-cols-2 animate-rise-delay-1">
         <Panel>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+          <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-muted-foreground">
             {t("guest.statHerd")}
           </p>
           <p className="mt-2 font-display text-3xl font-semibold tabular-nums">{activeHerd}</p>
         </Panel>
         <Panel>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+          <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-muted-foreground">
             {t("guest.statMilk")}
           </p>
-          <p className="mt-2 font-display text-3xl font-semibold tabular-nums text-primary">
+          <p className="mt-2 font-display text-3xl font-semibold tabular-nums">
             {milk.dailyTotal.toFixed(1)} L
           </p>
         </Panel>

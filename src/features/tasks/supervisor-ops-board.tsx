@@ -50,7 +50,7 @@ function SummaryChip({
       className={cn(
         "rounded-xl border px-3 py-2.5",
         tone === "warn" && "border-amber-500/40 bg-amber-500/10",
-        tone === "ok" && "border-primary/30 bg-primary/10",
+        tone === "ok" && "border-primary/30 bg-primary-soft",
         tone === "default" && "border-border/60 bg-secondary/30",
       )}
     >

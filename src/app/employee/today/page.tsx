@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 
-import { PageHeader, PageShell, Panel } from "@/components/layout/page-shell";
+import { BrandMark } from "@/components/layout/brand-header";
+import { PageShell, Panel } from "@/components/layout/page-shell";
 import {
   EmployeeTodayTasks,
   type EmployeeTodayTask,
@@ -71,16 +72,47 @@ export default async function EmployeeTodayPage({
   };
   const errorKey = params.error?.startsWith("errors.") ? params.error : null;
 
+  const total =
+    buckets.overdue.length +
+    buckets.dueNow.length +
+    buckets.upcoming.length +
+    buckets.completed.length;
+  const done = buckets.completed.length;
+  const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+
+  const dateLabel = new Date(`${farmDate}T12:00:00+05:30`).toLocaleDateString("en-IN", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    timeZone: "Asia/Kolkata",
+  });
+
   return (
     <PageShell width="narrow">
-      <PageHeader
-        eyebrow={t("employee.today.eyebrow")}
-        title={t("employee.today.title")}
-        description={t("employee.today.description", {
-          displayName: user.displayName,
-          farmDate,
-        })}
-      />
+      <div className="space-y-5 animate-rise">
+        <BrandMark />
+        <div className="space-y-1">
+          <p className="text-[0.7rem] font-bold uppercase tracking-[0.16em] text-muted-foreground">
+            {dateLabel}
+          </p>
+          <h1 className="font-display text-3xl font-semibold tracking-tight">
+            {t("employee.today.greeting", { displayName: user.displayName })}
+          </h1>
+          <p className="text-sm text-muted-foreground">{t("employee.today.subtitle")}</p>
+        </div>
+
+        <div className="space-y-2">
+          <div className="flex items-center justify-between gap-3 text-sm font-semibold">
+            <span>
+              {t("employee.today.progressLabel", { done, total })}
+            </span>
+            <span className="tabular-nums text-muted-foreground">{pct}%</span>
+          </div>
+          <div className="progress-track">
+            <div className="progress-fill" style={{ width: `${pct}%` }} />
+          </div>
+        </div>
+      </div>
 
       {errorKey ? (
         <Panel className="animate-rise">

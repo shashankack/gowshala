@@ -12,11 +12,11 @@ export function PageShell({
   width?: "narrow" | "default" | "wide";
 }) {
   const max =
-    width === "narrow" ? "max-w-lg" : width === "wide" ? "max-w-5xl" : "max-w-4xl";
+    width === "narrow" ? "max-w-lg" : width === "wide" ? "max-w-6xl" : "max-w-5xl";
 
   return (
-    <main className={cn("app-scene relative px-4 py-8 text-foreground sm:px-6 sm:py-10", className)}>
-      <div className={cn("relative z-10 mx-auto flex w-full flex-col gap-6 sm:gap-8", max)}>
+    <main className={cn("app-scene relative px-4 py-6 text-foreground sm:px-6 sm:py-8", className)}>
+      <div className={cn("relative z-10 mx-auto flex w-full flex-col gap-5 sm:gap-7", max)}>
         {children}
       </div>
     </main>
@@ -60,11 +60,11 @@ export function PageHeader({
     <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between animate-rise">
       <div className="space-y-2">
         {eyebrow ? (
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary/80">
+          <p className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-muted-foreground">
             {eyebrow}
           </p>
         ) : null}
-        <h1 className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+        <h1 className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-[2.1rem]">
           {title}
         </h1>
         {description ? (

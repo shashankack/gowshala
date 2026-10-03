@@ -1,25 +1,69 @@
 "use client";
 
-import { useActionState } from "react";
+import { useState, type FormEvent } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  adminLoginAction,
-  employeeLoginAction,
-  type AuthActionState,
-} from "@/features/auth/actions";
 import { useT } from "@/i18n/locale-provider";
 
-const initialState: AuthActionState = {};
+function redirectForRoles(roles: string[]) {
+  if (roles.includes("ADMIN")) {
+    window.location.assign("/admin");
+    return;
+  }
+  if (roles.includes("SUPERVISOR")) {
+    window.location.assign("/supervisor");
+    return;
+  }
+  window.location.assign("/employee/today");
+}
 
 export function AdminLoginForm() {
   const t = useT();
-  const [state, action, pending] = useActionState(adminLoginAction, initialState);
+  const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setPending(true);
+    setError(null);
+    const form = event.currentTarget;
+    const body = {
+      mode: "admin" as const,
+      email: String(new FormData(form).get("email") ?? ""),
+      password: String(new FormData(form).get("password") ?? ""),
+    };
+
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        roles?: string[];
+        redirectTo?: string;
+      };
+      if (!res.ok) {
+        setError(data.error || t("errors.auth.loginFailed"));
+        return;
+      }
+      if (data.redirectTo) {
+        window.location.assign(data.redirectTo);
+        return;
+      }
+      redirectForRoles(data.roles ?? []);
+    } catch {
+      setError(t("errors.auth.loginFailed"));
+    } finally {
+      setPending(false);
+    }
+  }
 
   return (
-    <form action={action} className="flex flex-col gap-4">
+    <form onSubmit={onSubmit} className="flex flex-col gap-4">
       <div className="space-y-2">
         <Label htmlFor="admin-email">{t("login.emailLabel")}</Label>
         <Input
@@ -43,7 +87,7 @@ export function AdminLoginForm() {
           placeholder={t("login.passwordPlaceholder")}
         />
       </div>
-      {state.error ? <p className="text-sm text-destructive">{state.error}</p> : null}
+      {error ? <p className="text-sm text-destructive">{error}</p> : null}
       <Button type="submit" disabled={pending}>
         {pending ? t("common.signingIn") : t("login.submitAdmin")}
       </Button>
@@ -53,10 +97,49 @@ export function AdminLoginForm() {
 
 export function EmployeeLoginForm() {
   const t = useT();
-  const [state, action, pending] = useActionState(employeeLoginAction, initialState);
+  const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setPending(true);
+    setError(null);
+    const formData = new FormData(event.currentTarget);
+    const body = {
+      mode: "employee" as const,
+      identifier: String(formData.get("identifier") ?? ""),
+      pin: String(formData.get("pin") ?? ""),
+    };
+
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        roles?: string[];
+        redirectTo?: string;
+      };
+      if (!res.ok) {
+        setError(data.error || t("errors.auth.loginFailed"));
+        return;
+      }
+      if (data.redirectTo) {
+        window.location.assign(data.redirectTo);
+        return;
+      }
+      redirectForRoles(data.roles ?? []);
+    } catch {
+      setError(t("errors.auth.loginFailed"));
+    } finally {
+      setPending(false);
+    }
+  }
 
   return (
-    <form action={action} className="flex flex-col gap-4">
+    <form onSubmit={onSubmit} className="flex flex-col gap-4">
       <div className="space-y-2">
         <Label htmlFor="employee-id">{t("login.identifierLabel")}</Label>
         <Input
@@ -82,7 +165,7 @@ export function EmployeeLoginForm() {
           placeholder={t("login.pinPlaceholder")}
         />
       </div>
-      {state.error ? <p className="text-sm text-destructive">{state.error}</p> : null}
+      {error ? <p className="text-sm text-destructive">{error}</p> : null}
       <Button type="submit" disabled={pending}>
         {pending ? t("common.signingIn") : t("login.submitEmployee")}
       </Button>

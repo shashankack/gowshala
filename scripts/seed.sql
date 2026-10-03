@@ -1,8 +1,9 @@
--- Seed foundation data for Gowshala MVP.
--- Idempotent via INSERT OR IGNORE.
+-- Foundation seed for Gowshala (idempotent).
+-- Safe for local and remote. Does not create login users.
+-- Create an admin with: pnpm db:create-admin -- you@farm.com --remote
 
-INSERT OR IGNORE INTO farms (id, name, timezone) VALUES
-  ('farm_gowshala_01', 'Gowshala', 'Asia/Kolkata');
+INSERT OR IGNORE INTO farms (id, name, timezone, expense_custom_allowed) VALUES
+  ('farm_gowshala_01', 'Gowshala', 'Asia/Kolkata', 1);
 
 INSERT OR IGNORE INTO roles (id, code, name, description) VALUES
   ('role_admin', 'ADMIN', 'Admin', 'Full system access'),
@@ -52,7 +53,7 @@ INSERT OR IGNORE INTO permissions (id, code, name) VALUES
 INSERT OR IGNORE INTO role_permissions (role_id, permission_id)
 SELECT 'role_admin', id FROM permissions;
 
--- SUPERVISOR
+-- SUPERVISOR (matches DEFAULT_ROLE_PERMISSIONS)
 INSERT OR IGNORE INTO role_permissions (role_id, permission_id) VALUES
   ('role_supervisor', 'perm_cow_read'),
   ('role_supervisor', 'perm_employee_read'),

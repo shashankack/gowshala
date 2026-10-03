@@ -60,18 +60,18 @@ export function LocaleSwitcher({
         disabled={pending}
         onClick={() => setOpen((value) => !value)}
         className={cn(
-          "inline-flex items-center gap-2 rounded-full border border-border/80 bg-card font-semibold text-foreground shadow-sm transition-colors",
-          "hover:border-primary/40 hover:bg-secondary/60",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30",
+          "inline-flex items-center gap-2 rounded-full border border-border bg-card font-semibold text-card-foreground shadow-sm transition-colors",
+          "hover:border-primary/40 hover:bg-secondary hover:text-secondary-foreground",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
           "disabled:cursor-not-allowed disabled:opacity-60",
           compact ? "h-9 gap-1.5 px-2.5 text-xs" : "h-10 gap-2 px-3.5 text-sm",
         )}
       >
-        <Languages className={cn("shrink-0 text-primary", compact ? "size-3.5" : "size-4")} />
+        <Languages className={cn("shrink-0 opacity-80", compact ? "size-3.5" : "size-4")} />
         <span className="max-w-[7rem] truncate">{t(`locale.${locale}`)}</span>
         <ChevronDown
           className={cn(
-            "shrink-0 text-muted-foreground transition-transform",
+            "shrink-0 opacity-60 transition-transform",
             compact ? "size-3.5" : "size-4",
             open && "rotate-180",
           )}
@@ -98,7 +98,7 @@ export function LocaleSwitcher({
                   className={cn(
                     "flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors",
                     selected
-                      ? "bg-primary/15 text-foreground"
+                      ? "bg-primary-soft text-foreground"
                       : "text-foreground hover:bg-secondary",
                   )}
                 >

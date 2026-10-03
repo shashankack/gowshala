@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 
+import { BrandMark } from "@/components/layout/brand-header";
 import { EmptyState } from "@/components/layout/empty-state";
 import { PageHeader, PageShell, Panel } from "@/components/layout/page-shell";
 import { FinanceSubmitButtons } from "@/features/finance/forms";
@@ -47,6 +48,7 @@ export default async function EmployeeFinancePage() {
 
   return (
     <PageShell width="narrow">
+      <BrandMark />
       <PageHeader
         eyebrow={t("employee.finance.eyebrow")}
         title={t("employee.finance.title")}

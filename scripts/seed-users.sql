@@ -1,6 +1,9 @@
--- Dev seed users (local/pilot only). Password/PIN hashes are PBKDF2-SHA256.
--- Admin: admin@gowshala.local / Admin123!
--- Employee: EMP001 / PIN 123456
+-- LOCAL / DEV demo users only. Do not use on production.
+-- Prefer: pnpm db:create-admin -- you@farm.com --remote
+--
+-- Demo logins:
+--   Admin:    admin@gowshala.local / Admin123!
+--   Employee: EMP001 / PIN 123456
 
 INSERT OR IGNORE INTO users (id, email, phone, display_name, password_hash, pin_hash, is_active)
 VALUES (

@@ -24,7 +24,7 @@ export function DesktopBlockedMessage({ reason }: { reason?: string }) {
 function DevBypassBanner() {
   const t = useT();
   return (
-    <div className="sticky top-0 z-50 border-b border-primary/30 bg-primary/15 px-3 py-2 text-center text-xs font-semibold tracking-wide text-primary">
+    <div className="sticky top-0 z-50 border-b border-primary/30 bg-primary-soft px-3 py-2 text-center text-xs font-semibold tracking-wide text-primary">
       {t("device.devBypassBanner")}
     </div>
   );

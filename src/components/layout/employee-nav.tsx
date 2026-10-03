@@ -54,12 +54,12 @@ function Tab({
       <span
         className={cn(
           "flex size-9 items-center justify-center rounded-xl transition-colors",
-          active ? "bg-primary/15 text-primary" : "bg-transparent",
+          active ? "bg-primary-soft text-primary" : "bg-transparent",
         )}
       >
         <Icon className="size-[1.15rem]" />
       </span>
-      <span className="truncate text-[10px] font-semibold tracking-wide">{label}</span>
+      <span className="truncate text-[10px] font-bold tracking-wide">{label}</span>
     </Link>
   );
 }
@@ -93,7 +93,7 @@ export function EmployeeNav() {
       <div className="fixed inset-x-0 bottom-0 z-50 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <nav
           aria-label={t("nav.ariaLabelEmployee")}
-          className="glass-panel-strong mx-auto flex max-w-lg items-stretch gap-0.5 rounded-2xl p-1.5 shadow-[0_-12px_40px_hsl(0_0%_0%/0.45)]"
+          className="dock-nav mx-auto flex max-w-lg items-stretch gap-0.5 rounded-2xl p-1.5"
         >
           {links.map((link) => (
             <Tab
@@ -118,12 +118,12 @@ export function EmployeeNav() {
             <span
               className={cn(
                 "flex size-9 items-center justify-center rounded-xl transition-colors",
-                menuOpen ? "bg-primary/15 text-primary" : "bg-transparent",
+                menuOpen ? "bg-primary-soft text-primary" : "bg-transparent",
               )}
             >
               {menuOpen ? <X className="size-[1.15rem]" /> : <Menu className="size-[1.15rem]" />}
             </span>
-            <span className="truncate text-[10px] font-semibold tracking-wide">{t("nav.menu")}</span>
+            <span className="truncate text-[10px] font-bold tracking-wide">{t("nav.more")}</span>
           </button>
         </nav>
       </div>
@@ -138,7 +138,7 @@ export function EmployeeNav() {
           type="button"
           aria-label={t("nav.closeMenu")}
           className={cn(
-            "absolute inset-0 bg-black/50 transition-opacity duration-300",
+            "absolute inset-0 bg-foreground/30 transition-opacity duration-300",
             menuOpen ? "opacity-100" : "opacity-0",
           )}
           onClick={() => setMenuOpen(false)}
@@ -155,10 +155,10 @@ export function EmployeeNav() {
         >
           <div className="flex items-center justify-between gap-3 border-b border-border/70 px-4 py-4">
             <div>
-              <p id={drawerTitleId} className="font-display text-lg font-semibold text-primary">
+              <p id={drawerTitleId} className="font-display text-lg font-semibold text-foreground">
                 {t("common.brand")}
               </p>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+              <p className="text-[0.7rem] font-bold uppercase tracking-[0.16em] text-muted-foreground">
                 {t("nav.more")}
               </p>
             </div>
@@ -183,9 +183,9 @@ export function EmployeeNav() {
                       href={link.href}
                       onClick={() => setMenuOpen(false)}
                       className={cn(
-                        "flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold transition-colors",
+                        "flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold transition-colors",
                         active
-                          ? "bg-primary/15 text-primary"
+                          ? "bg-primary-soft text-primary"
                           : "text-foreground hover:bg-secondary",
                       )}
                     >
@@ -206,7 +206,7 @@ export function EmployeeNav() {
             <form action={logoutAction}>
               <button
                 type="submit"
-                className="flex w-full items-center justify-center gap-2 rounded-xl border border-border/80 bg-secondary/50 px-4 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-bold text-primary-foreground transition-[filter] hover:brightness-110"
               >
                 <LogOut className="size-4" />
                 {t("common.logOut")}

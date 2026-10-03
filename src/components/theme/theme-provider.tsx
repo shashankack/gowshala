@@ -38,7 +38,8 @@ function readStoredTheme(): Theme | null {
 }
 
 function systemTheme(): Theme {
-  if (typeof window === "undefined") return "dark";
+  // Figma system is light-first; only follow OS dark when preferred.
+  if (typeof window === "undefined") return "light";
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 

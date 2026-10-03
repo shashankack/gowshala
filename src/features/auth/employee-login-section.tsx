@@ -19,20 +19,18 @@ export function EmployeeLoginSection({ devBypass = false }: { devBypass?: boolea
   }, [devBypass]);
 
   if (allowed === null) {
-    return (
-      <div className="border-t border-border/70 pt-8">
-        <p className="text-sm text-muted-foreground">{t("common.checkingDevice")}</p>
-      </div>
-    );
+    return <p className="text-sm text-muted-foreground">{t("common.checkingDevice")}</p>;
   }
 
   if (!allowed) {
     return (
-      <div className="border-t border-border/70 pt-8 space-y-2">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary/80">
+      <div className="space-y-2">
+        <p className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-muted-foreground">
           {t("login.sectionEmployeeEyebrow")}
         </p>
-        <h2 className="font-display text-xl font-semibold">{t("login.sectionEmployeeTitlePhoneRequired")}</h2>
+        <h2 className="font-display text-xl font-semibold">
+          {t("login.sectionEmployeeTitlePhoneRequired")}
+        </h2>
         <p className="text-sm leading-relaxed text-muted-foreground">
           {t("login.sectionEmployeeBlockedBody")}
         </p>
@@ -41,14 +39,14 @@ export function EmployeeLoginSection({ devBypass = false }: { devBypass?: boolea
   }
 
   return (
-    <div className="border-t border-border/70 pt-8 space-y-4">
+    <div className="space-y-4">
       {devBypass ? (
-        <p className="rounded-lg border border-primary/30 bg-primary/10 px-3 py-2 text-xs font-semibold text-primary">
+        <p className="rounded-xl border border-accent/40 bg-accent/15 px-3 py-2 text-xs font-semibold text-foreground">
           {t("login.devBypassBanner")}
         </p>
       ) : null}
       <div className="space-y-1">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary/80">
+        <p className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-muted-foreground">
           {t("login.sectionEmployeeEyebrow")}
         </p>
         <h2 className="font-display text-xl font-semibold">{t("login.sectionEmployeeTitlePin")}</h2>

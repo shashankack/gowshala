@@ -5,6 +5,7 @@
   },
   "common": {
     "brand": "Gowshala",
+    "tagline": "Care, every day.",
     "admin": "Farm",
     "employee": "Employee",
     "supervisor": "Supervisor",
@@ -26,7 +27,9 @@
     "skipForNow": "Skip for now",
     "notAvailable": "—",
     "theme": "Theme",
-    "language": "Language"
+    "language": "Language",
+    "completed": "Done",
+    "problems": "More"
   },
   "locale": {
     "en": "English",
@@ -55,18 +58,25 @@
     "ariaLabelEmployee": "Employee menu"
   },
   "home": {
-    "tagline": "Farm operations, tracked with clarity.",
-    "guestSubtitle": "Tasks, milk, proof, and approvals — built for daily farm work.",
-    "welcomeBack": "Welcome back, {{displayName}}."
+    "tagline": "Your gaushala. Visible every day.",
+    "heroLine1": "Your gaushala.",
+    "heroLine2": "Visible every day.",
+    "guestSubtitle": "A good day starts with care — tasks, milk, and approvals for the farm.",
+    "welcomeBack": "Welcome back, {{displayName}}.",
+    "ctaSignIn": "Sign in to see today’s work"
   },
   "login": {
-    "title": "Sign in to the farm system",
-    "intro": "Admins can sign in on desktop. Employees must use a real mobile phone.",
-    "introDevBypass": "Admins can sign in on desktop. Employees must use a real mobile phone (dev bypass is on).",
-    "sectionAdminEyebrow": "Admin",
-    "sectionAdminTitle": "Email access",
-    "sectionEmployeeEyebrow": "Employee",
-    "sectionEmployeeTitlePin": "PIN access",
+    "title": "A good day starts with care.",
+    "welcomeEyebrow": "Welcome to Gowshala",
+    "intro": "Login to see today’s work.",
+    "introDevBypass": "Login to see today’s work (dev bypass is on for employee PIN on desktop).",
+    "heroLine1": "Your gaushala.",
+    "heroLine2": "Visible every day.",
+    "sectionAdminEyebrow": "Management",
+    "sectionAdminTitle": "Management login",
+    "sectionAdminHint": "A closer look at your gaushala.",
+    "sectionEmployeeEyebrow": "Worker",
+    "sectionEmployeeTitlePin": "Worker login",
     "sectionEmployeeTitlePhoneRequired": "Phone required",
     "sectionEmployeeBlockedBody": "Employee sign-in only works on a real mobile phone — not desktop, and not browser device mode.",
     "devBypassBanner": "DEV bypass on — employee login allowed on desktop",
@@ -74,12 +84,12 @@
     "emailPlaceholder": "e.g. admin@gowshala.local",
     "passwordLabel": "Password",
     "passwordPlaceholder": "At least 8 characters",
-    "submitAdmin": "Sign in as Admin",
+    "submitAdmin": "Login as Admin",
     "identifierLabel": "Your code or phone",
     "identifierPlaceholder": "e.g. EMP001 or 9876543210",
     "pinLabel": "PIN",
     "pinPlaceholder": "4–6 digit PIN",
-    "submitEmployee": "Sign in as Employee"
+    "submitEmployee": "Login as Worker"
   },
   "supervisor": {
     "eyebrow": "Supervisor",
@@ -147,7 +157,12 @@
       "actionShedsCount": "{{count}} sheds",
       "actionWorkTitle": "Daily work",
       "actionWorkHint": "Set repeating jobs and put this week’s work on the list.",
-      "actionWorkCount": "{{count}} routines"
+      "actionWorkCount": "{{count}} routines",
+      "greeting": "Good morning, {{displayName}}",
+      "statMilk": "Milk today",
+      "statFinance": "Pending finance",
+      "statHerd": "Active herd",
+      "statPeople": "Active staff"
     },
     "cows": {
       "eyebrow": "Farm",
@@ -336,7 +351,11 @@
       "proofReady": "Proof uploaded — preview or complete",
       "viewCompleted": "View",
       "completedSummary": "{{count}} finished today — tap to review",
-      "noProofOnCompleted": "No video proof on file for this task."
+      "noProofOnCompleted": "No video proof on file for this task.",
+      "greeting": "Good morning, {{displayName}}",
+      "subtitle": "Your work for today.",
+      "progressLabel": "{{done}} / {{total}} tasks completed",
+      "currentWork": "Current work"
     },
     "milk": {
       "eyebrow": "Employee",

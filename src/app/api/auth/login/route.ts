@@ -49,10 +49,15 @@ export async function POST(request: Request) {
         : await loginWithEmployeePin(parsed.data.identifier, parsed.data.pin);
 
     const roles = await getUserRoles(result.userId);
+    let redirectTo = "/employee/today";
+    if (roles.includes("ADMIN")) redirectTo = "/admin";
+    else if (roles.includes("SUPERVISOR")) redirectTo = "/supervisor";
+
     return Response.json({
       ok: true,
       displayName: result.displayName,
       roles,
+      redirectTo,
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : "errors.auth.loginFailed";

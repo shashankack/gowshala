@@ -323,7 +323,7 @@ export function LiveProofRecorder({
     <div
       className={
         variant === "card"
-          ? "space-y-3 rounded-xl border border-primary/25 bg-primary/5 p-3"
+          ? "space-y-3 rounded-xl border border-primary/25 bg-primary-soft p-3"
           : "space-y-3"
       }
     >

@@ -75,14 +75,26 @@ function ActiveTaskItem({
   const [proofId, setProofId] = useState<string | null>(task.confirmedProofId);
 
   return (
-    <li className="overflow-hidden rounded-xl border border-border/60 bg-secondary/30">
+    <li
+      className={cn(
+        "overflow-hidden rounded-2xl border",
+        open
+          ? "border-accent/50 bg-accent/20"
+          : "border-border/70 bg-card",
+      )}
+    >
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={open}
-        className="flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-secondary/50"
+        className="flex w-full items-start gap-3 px-4 py-3.5 text-left transition-colors hover:bg-secondary/40"
       >
         <div className="min-w-0 flex-1 space-y-1">
+          {open ? (
+            <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-foreground/80">
+              {t("employee.today.currentWork")}
+            </p>
+          ) : null}
           <p className="font-display text-lg font-semibold leading-snug">{task.name}</p>
           <p className="text-sm text-muted-foreground">
             {t("employee.today.taskMeta", {
@@ -92,7 +104,7 @@ function ActiveTaskItem({
             })}
           </p>
           {needsProof ? (
-            <p className="text-xs font-medium text-primary/85">
+            <p className="text-xs font-semibold text-primary">
               {proofConfirmed
                 ? t("employee.today.proofReady")
                 : t("employee.today.videoProofNotice")}

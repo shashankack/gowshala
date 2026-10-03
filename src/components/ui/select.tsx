@@ -12,9 +12,9 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
         <select
           className={cn(
             "field-control appearance-none pr-10",
-            "flex h-11 w-full rounded-xl border border-border/80 bg-secondary/50 px-3.5 py-2 text-sm text-foreground",
-            "shadow-[inset_0_1px_0_var(--field-inset)] transition-colors",
-            "focus-visible:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30",
+            "flex h-12 w-full rounded-xl border border-border bg-input px-3.5 py-2 text-base text-foreground",
+            "transition-colors",
+            "focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
             "disabled:cursor-not-allowed disabled:opacity-50",
             className,
           )}

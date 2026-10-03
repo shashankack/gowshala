@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
 
+import { BrandMark } from "@/components/layout/brand-header";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/layout/empty-state";
 import { PageHeader, PageShell, Panel } from "@/components/layout/page-shell";
@@ -35,6 +36,7 @@ export default async function EmployeeMilkPage() {
 
   return (
     <PageShell width="narrow">
+      <BrandMark />
       <PageHeader
         eyebrow={t("employee.milk.eyebrow")}
         title={t("employee.milk.title")}
@@ -46,8 +48,10 @@ export default async function EmployeeMilkPage() {
       />
 
       <Panel className="animate-rise-delay-1">
-        <p className="text-sm text-muted-foreground">{t("employee.milk.todayTotal")}</p>
-        <p className="font-display text-2xl font-semibold tabular-nums text-primary">
+        <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-muted-foreground">
+          {t("employee.milk.todayTotal")}
+        </p>
+        <p className="mt-2 font-display text-3xl font-semibold tabular-nums">
           {summary.dailyTotal.toFixed(1)} L
         </p>
       </Panel>

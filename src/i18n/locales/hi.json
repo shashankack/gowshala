@@ -5,6 +5,7 @@
   },
   "common": {
     "brand": "Gowshala",
+    "tagline": "रोज़ की देखभाल।",
     "admin": "फार्म",
     "employee": "कर्मचारी",
     "supervisor": "सुपरवाइज़र",
@@ -26,7 +27,9 @@
     "skipForNow": "अभी छोड़ें",
     "notAvailable": "—",
     "theme": "थीम",
-    "language": "भाषा"
+    "language": "भाषा",
+    "completed": "पूरा",
+    "problems": "और"
   },
   "locale": {
     "en": "English",
@@ -55,18 +58,21 @@
     "more": "और"
   },
   "home": {
-    "tagline": "फार्म का काम, साफ़-साफ़ दर्ज।",
-    "guestSubtitle": "कार्य, दूध, सबूत और मंज़ूरी — रोज़ के खेत के काम के लिए।",
-    "welcomeBack": "वापस स्वागत है, {{displayName}}।"
+    "tagline": "आपकी गौशाला। हर दिन दिखे।",
+    "guestSubtitle": "अच्छा दिन देखभाल से शुरू होता है — कार्य, दूध और मंज़ूरी।",
+    "welcomeBack": "वापस स्वागत है, {{displayName}}।",
+    "heroLine1": "आपकी गौशाला।",
+    "heroLine2": "हर दिन दिखे।",
+    "ctaSignIn": "आज का काम देखने के लिए साइन इन"
   },
   "login": {
-    "title": "फार्म सिस्टम में साइन इन",
-    "intro": "एडमिन डेस्कटॉप पर साइन इन कर सकते हैं। कर्मचारी को असली मोबाइल फ़ोन चाहिए।",
-    "introDevBypass": "एडमिन डेस्कटॉप पर साइन इन कर सकते हैं। कर्मचारी को असली मोबाइल फ़ोन चाहिए (डेव बायपास चालू है)।",
-    "sectionAdminEyebrow": "एडमिन",
-    "sectionAdminTitle": "ईमेल से प्रवेश",
+    "title": "अच्छा दिन देखभाल से शुरू होता है।",
+    "intro": "आज का काम देखने के लिए लॉगिन करें।",
+    "introDevBypass": "आज का काम देखने के लिए लॉगिन करें (डेव बायपास चालू)।",
+    "sectionAdminEyebrow": "प्रबंधन",
+    "sectionAdminTitle": "प्रबंधन लॉगिन",
     "sectionEmployeeEyebrow": "कर्मचारी",
-    "sectionEmployeeTitlePin": "PIN से प्रवेश",
+    "sectionEmployeeTitlePin": "कर्मचारी लॉगिन",
     "sectionEmployeeTitlePhoneRequired": "फ़ोन ज़रूरी",
     "sectionEmployeeBlockedBody": "कर्मचारी साइन-इन सिर्फ़ असली मोबाइल पर — डेस्कटॉप या ब्राउज़र डिवाइस मोड पर नहीं।",
     "devBypassBanner": "DEV बायपास चालू — डेस्कटॉप पर कर्मचारी लॉगिन",
@@ -74,12 +80,16 @@
     "emailPlaceholder": "e.g. admin@gowshala.local",
     "passwordLabel": "पासवर्ड",
     "passwordPlaceholder": "कम से कम 8 अक्षर",
-    "submitAdmin": "एडमिन के रूप में साइन इन",
+    "submitAdmin": "एडमिन के रूप में लॉगिन",
     "identifierLabel": "आपका कोड या फ़ोन",
     "identifierPlaceholder": "e.g. EMP001 or 9876543210",
     "pinLabel": "PIN",
     "pinPlaceholder": "4–6 अंकों का PIN",
-    "submitEmployee": "कर्मचारी के रूप में साइन इन"
+    "submitEmployee": "कर्मचारी के रूप में लॉगिन",
+    "welcomeEyebrow": "Gowshala में स्वागत",
+    "heroLine1": "आपकी गौशाला।",
+    "heroLine2": "हर दिन दिखे।",
+    "sectionAdminHint": "अपनी गौशाला को नज़दीक से देखें।"
   },
   "supervisor": {
     "eyebrow": "सुपरवाइज़र",
@@ -147,7 +157,12 @@
       "actionShedsCount": "{{count}} शेड",
       "actionWorkTitle": "रोज़ का काम",
       "actionWorkHint": "दोहराने वाले काम सेट करें और इस हफ़्ते की सूची में काम डालें।",
-      "actionWorkCount": "{{count}} दिनचर्या"
+      "actionWorkCount": "{{count}} दिनचर्या",
+      "greeting": "Good morning, {{displayName}}",
+      "statMilk": "Milk today",
+      "statFinance": "Pending finance",
+      "statHerd": "Active herd",
+      "statPeople": "Active staff"
     },
     "cows": {
       "eyebrow": "फार्म",
@@ -240,7 +255,11 @@
       "proofReady": "सबूत अपलोड हो गया — देखें या पूरा करें",
       "viewCompleted": "देखें",
       "completedSummary": "आज {{count}} पूरे — देखने के लिए टैप करें",
-      "noProofOnCompleted": "इस कार्य के लिए कोई वीडियो सबूत नहीं।"
+      "noProofOnCompleted": "इस कार्य के लिए कोई वीडियो सबूत नहीं।",
+      "greeting": "सुप्रभात, {{displayName}}",
+      "subtitle": "आज का आपका काम।",
+      "progressLabel": "{{done}} / {{total}} काम पूरे",
+      "currentWork": "अभी का काम"
     },
     "desktopBlockedReason": "कर्मचारी ऐप सिर्फ़ असली मोबाइल पर चलता है। यह लिंक फ़ोन पर खोलें।"
   },
