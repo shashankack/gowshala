@@ -6,6 +6,7 @@ import {
   taskAssignments,
   taskCategories,
   taskInstances,
+  taskProofs,
   taskScheduleRules,
   taskTemplates,
   taskTemplateVersions,
@@ -23,6 +24,7 @@ import {
 } from "@/lib/formatting/farm-time";
 import { getConfirmedProofForTask, listConfirmedProofIdsByTaskIds } from "@/server/proof/service";
 import { writeAuditLog } from "@/server/audit/service";
+import { getR2 } from "@/server/storage/r2";
 
 export async function listCategories(farmId = DEFAULT_FARM_ID) {
   const db = getDb();
@@ -48,6 +50,24 @@ export async function createCategory(input: {
     code: input.code.trim().toUpperCase().replace(/\s+/g, "_"),
   });
   return id;
+}
+
+export async function updateCategory(input: { id: string; name: string; code: string }) {
+  const db = getDb();
+  const existing = await db
+    .select()
+    .from(taskCategories)
+    .where(eq(taskCategories.id, input.id))
+    .get();
+  if (!existing) throw new Error("errors.tasks.categoryNotFound");
+
+  await db
+    .update(taskCategories)
+    .set({
+      name: input.name.trim(),
+      code: input.code.trim().toUpperCase().replace(/\s+/g, "_"),
+    })
+    .where(eq(taskCategories.id, input.id));
 }
 
 export async function listTemplates(farmId = DEFAULT_FARM_ID) {
@@ -192,6 +212,185 @@ export async function createTemplate(input: {
   });
 
   return templateId;
+}
+
+export type TemplateEditorRow = {
+  id: string;
+  name: string;
+  categoryId: string;
+  categoryName: string;
+  isActive: boolean;
+  instructions: string | null;
+  assigneeId: string | null;
+  proofType: string;
+  scheduleType: string;
+  windowStart: string;
+  windowEnd: string;
+  intervalDays: number | null;
+  weekdays: number[];
+  graceMinutes: number;
+};
+
+/** Routines with current version + primary schedule for the admin editor. */
+export async function listTemplatesForEditor(farmId = DEFAULT_FARM_ID): Promise<TemplateEditorRow[]> {
+  const templates = await listTemplates(farmId);
+  const rows: TemplateEditorRow[] = [];
+
+  for (const template of templates) {
+    const detail = await getTemplateDetail(template.id);
+    if (!detail) continue;
+    const schedule =
+      detail.schedules.find((rule) => rule.isActive) ?? detail.schedules[0] ?? null;
+    const version = detail.version;
+    let weekdays: number[] = [];
+    if (schedule?.weekdaysJson) {
+      try {
+        weekdays = JSON.parse(schedule.weekdaysJson) as number[];
+      } catch {
+        weekdays = [];
+      }
+    }
+    rows.push({
+      id: template.id,
+      name: template.name,
+      categoryId: template.categoryId,
+      categoryName: template.categoryName,
+      isActive: template.isActive,
+      instructions: version?.instructions ?? detail.template.instructions,
+      assigneeId: version?.assigneeId ?? null,
+      proofType: version?.proofType ?? "NONE",
+      scheduleType: schedule?.scheduleType ?? "DAILY",
+      windowStart: schedule?.windowStart ?? "07:00",
+      windowEnd: schedule?.windowEnd ?? "08:00",
+      intervalDays: schedule?.intervalDays ?? null,
+      weekdays,
+      graceMinutes: schedule?.graceMinutes ?? 15,
+    });
+  }
+
+  return rows;
+}
+
+/** Update routine: new immutable version + refresh active schedule. Affects future generation only. */
+export async function updateTemplate(
+  templateId: string,
+  input: {
+    name: string;
+    categoryId: string;
+    description?: string;
+    instructions?: string;
+    scopeType?: TaskScope;
+    scopeId?: string;
+    assigneeType?: "USER" | "ROLE";
+    assigneeId?: string;
+    proofType?: ProofType;
+    proofMinSeconds?: number;
+    proofMaxSeconds?: number;
+    quantityRequired?: boolean;
+    quantityUnit?: string;
+    notesRequired?: boolean;
+    locationRequired?: boolean;
+    cowRequired?: boolean;
+    scheduleType: ScheduleType;
+    windowStart: string;
+    windowEnd: string;
+    intervalDays?: number;
+    weekdays?: number[];
+    startDate?: string;
+    endDate?: string;
+    graceMinutes?: number;
+  },
+) {
+  const db = getDb();
+  const template = await db.select().from(taskTemplates).where(eq(taskTemplates.id, templateId)).get();
+  if (!template) throw new Error("errors.tasks.templateNotFound");
+
+  const category = await db
+    .select()
+    .from(taskCategories)
+    .where(eq(taskCategories.id, input.categoryId))
+    .get();
+  if (!category) throw new Error("errors.tasks.categoryNotFound");
+
+  const latestVersion = await db
+    .select()
+    .from(taskTemplateVersions)
+    .where(eq(taskTemplateVersions.templateId, templateId))
+    .orderBy(asc(taskTemplateVersions.versionNumber))
+    .all();
+  const nextVersionNumber =
+    latestVersion.length > 0
+      ? Math.max(...latestVersion.map((row) => row.versionNumber)) + 1
+      : 1;
+
+  const versionId = crypto.randomUUID();
+  const now = new Date().toISOString();
+
+  await db
+    .update(taskTemplates)
+    .set({
+      categoryId: input.categoryId,
+      name: input.name.trim(),
+      description: input.description?.trim() || null,
+      instructions: input.instructions?.trim() || null,
+      currentVersionId: versionId,
+      updatedAt: now,
+    })
+    .where(eq(taskTemplates.id, templateId));
+
+  await db.insert(taskTemplateVersions).values({
+    id: versionId,
+    templateId,
+    versionNumber: nextVersionNumber,
+    name: input.name.trim(),
+    categoryId: category.id,
+    categoryName: category.name,
+    description: input.description?.trim() || null,
+    instructions: input.instructions?.trim() || null,
+    scopeType: input.scopeType ?? "GENERAL",
+    scopeId: input.scopeId || null,
+    assigneeType: input.assigneeType ?? "USER",
+    assigneeId: input.assigneeId || null,
+    proofType: input.proofType ?? "NONE",
+    proofMinSeconds: input.proofMinSeconds ?? 5,
+    proofMaxSeconds: input.proofMaxSeconds ?? 10,
+    quantityRequired: input.quantityRequired ?? false,
+    quantityUnit: input.quantityUnit || null,
+    notesRequired: input.notesRequired ?? false,
+    locationRequired: input.locationRequired ?? false,
+    cowRequired: input.cowRequired ?? false,
+  });
+
+  const activeSchedule = await db
+    .select()
+    .from(taskScheduleRules)
+    .where(and(eq(taskScheduleRules.templateId, templateId), eq(taskScheduleRules.isActive, true)))
+    .get();
+
+  const scheduleValues = {
+    scheduleType: input.scheduleType,
+    windowStart: input.windowStart,
+    windowEnd: input.windowEnd,
+    intervalDays: input.intervalDays ?? null,
+    weekdaysJson: input.weekdays ? JSON.stringify(input.weekdays) : null,
+    startDate: input.startDate || activeSchedule?.startDate || farmDateKey(),
+    endDate: input.endDate ?? activeSchedule?.endDate ?? null,
+    graceMinutes: input.graceMinutes ?? 15,
+    isActive: true,
+  };
+
+  if (activeSchedule) {
+    await db
+      .update(taskScheduleRules)
+      .set(scheduleValues)
+      .where(eq(taskScheduleRules.id, activeSchedule.id));
+  } else {
+    await db.insert(taskScheduleRules).values({
+      id: crypto.randomUUID(),
+      templateId,
+      ...scheduleValues,
+    });
+  }
 }
 
 function shouldGenerateOnDate(
@@ -504,7 +703,7 @@ export type FarmOpsTask = {
   proofId: string | null;
 };
 
-/** Today's farm board for supervisors/admins — tasks + assignees + proof ids. */
+/** Today's farm board for supervisors/admins tasks + assignees + proof ids. */
 export async function listFarmOpsBoard(dateKey = farmDateKey(), farmId = DEFAULT_FARM_ID): Promise<FarmOpsTask[]> {
   const instances = await listInstancesForFarmDate(dateKey, farmId);
   if (instances.length === 0) return [];
@@ -597,4 +796,84 @@ export async function listAssignableEmployees(farmId = DEFAULT_FARM_ID) {
     .where(and(eq(employeeProfiles.farmId, farmId), eq(employeeProfiles.employmentStatus, "ACTIVE")))
     .orderBy(asc(employeeProfiles.employeeCode))
     .all();
+}
+
+/** Hard-delete proofs/assignments/instances. Best-effort R2 cleanup. */
+async function hardDeleteTaskInstances(instanceIds: string[]) {
+  if (instanceIds.length === 0) return;
+  const db = getDb();
+
+  const proofs = await db
+    .select({ id: taskProofs.id, r2ObjectKey: taskProofs.r2ObjectKey })
+    .from(taskProofs)
+    .where(inArray(taskProofs.taskInstanceId, instanceIds))
+    .all();
+
+  for (const proof of proofs) {
+    if (!proof.r2ObjectKey) continue;
+    try {
+      await getR2().delete(proof.r2ObjectKey);
+    } catch {
+      /* best-effort */
+    }
+  }
+
+  if (proofs.length > 0) {
+    await db.delete(taskProofs).where(inArray(taskProofs.taskInstanceId, instanceIds));
+  }
+  await db.delete(taskAssignments).where(inArray(taskAssignments.taskInstanceId, instanceIds));
+  await db.delete(taskInstances).where(inArray(taskInstances.id, instanceIds));
+}
+
+/** Permanently remove one scheduled task (and its proofs). */
+export async function deleteTaskInstance(taskId: string) {
+  const db = getDb();
+  const task = await db.select().from(taskInstances).where(eq(taskInstances.id, taskId)).get();
+  if (!task) throw new Error("errors.tasks.taskNotFound");
+  await hardDeleteTaskInstances([taskId]);
+}
+
+/** Permanently remove a routine and all generated tasks under it. */
+export async function deleteTemplate(templateId: string) {
+  const db = getDb();
+  const template = await db.select().from(taskTemplates).where(eq(taskTemplates.id, templateId)).get();
+  if (!template) throw new Error("errors.tasks.templateNotFound");
+
+  const instances = await db
+    .select({ id: taskInstances.id })
+    .from(taskInstances)
+    .where(eq(taskInstances.templateId, templateId))
+    .all();
+  await hardDeleteTaskInstances(instances.map((row) => row.id));
+
+  await db.delete(taskScheduleRules).where(eq(taskScheduleRules.templateId, templateId));
+  await db
+    .update(taskTemplates)
+    .set({ currentVersionId: null, updatedAt: new Date().toISOString() })
+    .where(eq(taskTemplates.id, templateId));
+  await db.delete(taskTemplateVersions).where(eq(taskTemplateVersions.templateId, templateId));
+  await db.delete(taskTemplates).where(eq(taskTemplates.id, templateId));
+}
+
+/** Permanently remove a work type and every routine under it. */
+export async function deleteCategory(categoryId: string) {
+  const db = getDb();
+  const category = await db
+    .select()
+    .from(taskCategories)
+    .where(eq(taskCategories.id, categoryId))
+    .get();
+  if (!category) throw new Error("errors.tasks.categoryNotFound");
+
+  const templates = await db
+    .select({ id: taskTemplates.id })
+    .from(taskTemplates)
+    .where(eq(taskTemplates.categoryId, categoryId))
+    .all();
+
+  for (const template of templates) {
+    await deleteTemplate(template.id);
+  }
+
+  await db.delete(taskCategories).where(eq(taskCategories.id, categoryId));
 }

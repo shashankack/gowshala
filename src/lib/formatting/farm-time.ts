@@ -1,4 +1,4 @@
-/** Asia/Kolkata helpers — fixed UTC+05:30, no DST. */
+/** Asia/Kolkata helpers fixed UTC+05:30, no DST. */
 
 const IST_OFFSET_MS = (5 * 60 + 30) * 60 * 1000;
 

@@ -182,7 +182,7 @@ SELECT id, 'role_admin' FROM users WHERE email = ${sqlString(email)};
   console.log(`  Target:   ${args.remote ? "remote" : "local"} D1`);
   if (generated) {
     console.log(`  Password: ${password}`);
-    console.log("  (generated once — store it now; it will not be shown again)");
+    console.log("  (generated once store it now; it will not be shown again)");
   } else {
     console.log("  Password: (as provided)");
   }

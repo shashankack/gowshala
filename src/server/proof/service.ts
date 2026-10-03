@@ -7,7 +7,7 @@ import { farmDateKey, farmLocalToUtc, listFarmDateKeys } from "@/lib/formatting/
 import { buildFarmObjectKey, getR2 } from "@/server/storage/r2";
 
 const MAX_BYTES = 15 * 1024 * 1024; // total assembled video
-const MAX_PART_BYTES = 512 * 1024; // 512KB chunks — stays under tunnel/proxy limits
+const MAX_PART_BYTES = 512 * 1024; // 512KB chunks stays under tunnel/proxy limits
 
 function normalizeMime(mime: string) {
   return mime.split(";")[0]!.trim().toLowerCase();
@@ -177,7 +177,7 @@ export async function beginProofMultipartUpload(proofId: string, userId: string,
   }
   const mime = assertVideoMime(mimeType);
   const key = objectKeyForProof(loaded.proof, mime);
-  // Client-generated session id — parts land as small R2 puts, assembled on complete.
+  // Client-generated session id parts land as small R2 puts, assembled on complete.
   const uploadId = crypto.randomUUID();
   return {
     alreadyConfirmed: false as const,
@@ -323,7 +323,7 @@ export async function completeProofMultipartUpload(
   return db.select().from(taskProofs).where(eq(taskProofs.id, proofId)).get();
 }
 
-/** @deprecated Prefer multipart helpers — kept for small local payloads */
+/** @deprecated Prefer multipart helpers kept for small local payloads */
 export async function uploadAndConfirmProof(
   proofId: string,
   userId: string,

@@ -190,7 +190,7 @@ export function AdminNav() {
 
   return (
     <>
-      {/* Desktop — fixed left sidebar */}
+      {/* Desktop fixed left sidebar */}
       <aside className="fixed inset-y-0 left-0 z-50 hidden w-64 flex-col border-r border-border/70 bg-card/95 backdrop-blur-md md:flex">
         <div className="border-b border-border/60 px-4 py-5">
           <Link href="/admin" className="block rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring">
@@ -233,7 +233,7 @@ export function AdminNav() {
         </div>
       </aside>
 
-      {/* Mobile — essentials only */}
+      {/* Mobile essentials only */}
       <div className="fixed inset-x-0 bottom-0 z-50 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
         <nav
           aria-label={t("nav.ariaLabelAdmin")}

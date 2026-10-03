@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
-/** Soft empty placeholder — title + one clear next step. */
+/** Soft empty placeholder title + one clear next step. */
 export function EmptyState({
   title,
   hint,

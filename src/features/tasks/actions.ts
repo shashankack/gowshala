@@ -10,10 +10,56 @@ import {
   completeTask,
   createCategory,
   createTemplate,
+  deleteCategory,
+  deleteTaskInstance,
+  deleteTemplate,
   generateTasks,
   startTask,
+  updateCategory,
+  updateTemplate,
   verifyTask,
 } from "@/server/tasks/service";
+
+const templateFormSchema = z.object({
+  name: z.string().min(1),
+  categoryId: z.string().min(1),
+  instructions: z.string().optional(),
+  assigneeId: z.string().min(1),
+  proofType: z.enum(["NONE", "VIDEO"]).default("NONE"),
+  scheduleType: z.enum(["ONE_TIME", "DAILY", "EVERY_N_DAYS", "WEEKDAYS"]),
+  windowStart: z.string().regex(/^\d{2}:\d{2}$/),
+  windowEnd: z.string().regex(/^\d{2}:\d{2}$/),
+  intervalDays: z.number().int().positive().optional(),
+  weekdays: z.array(z.number().int().min(0).max(6)).optional(),
+  graceMinutes: z.number().int().nonnegative().default(15),
+});
+
+function parseTemplateForm(formData: FormData) {
+  const weekdaysRaw = String(formData.get("weekdays") ?? "")
+    .split(",")
+    .map((v) => v.trim())
+    .filter(Boolean)
+    .map(Number)
+    .filter((n) => !Number.isNaN(n));
+
+  return templateFormSchema.safeParse({
+    name: formData.get("name"),
+    categoryId: formData.get("categoryId"),
+    instructions: formData.get("instructions") || undefined,
+    assigneeId: formData.get("assigneeId"),
+    proofType: formData.get("proofType") || "NONE",
+    scheduleType: formData.get("scheduleType"),
+    windowStart: formData.get("windowStart"),
+    windowEnd: formData.get("windowEnd"),
+    intervalDays: formData.get("intervalDays")
+      ? Number(formData.get("intervalDays"))
+      : undefined,
+    weekdays: weekdaysRaw.length ? weekdaysRaw : undefined,
+    graceMinutes: formData.get("graceMinutes")
+      ? Number(formData.get("graceMinutes"))
+      : 15,
+  });
+}
 
 export type FormState = { error?: string; success?: string };
 
@@ -66,45 +112,7 @@ export async function createTemplateAction(
     redirect("/login");
   }
 
-  const weekdaysRaw = String(formData.get("weekdays") ?? "")
-    .split(",")
-    .map((v) => v.trim())
-    .filter(Boolean)
-    .map(Number)
-    .filter((n) => !Number.isNaN(n));
-
-  const parsed = z
-    .object({
-      name: z.string().min(1),
-      categoryId: z.string().min(1),
-      instructions: z.string().optional(),
-      assigneeId: z.string().min(1),
-      proofType: z.enum(["NONE", "VIDEO"]).default("NONE"),
-      scheduleType: z.enum(["ONE_TIME", "DAILY", "EVERY_N_DAYS", "WEEKDAYS"]),
-      windowStart: z.string().regex(/^\d{2}:\d{2}$/),
-      windowEnd: z.string().regex(/^\d{2}:\d{2}$/),
-      intervalDays: z.number().int().positive().optional(),
-      weekdays: z.array(z.number().int().min(0).max(6)).optional(),
-      graceMinutes: z.number().int().nonnegative().default(15),
-    })
-    .safeParse({
-      name: formData.get("name"),
-      categoryId: formData.get("categoryId"),
-      instructions: formData.get("instructions") || undefined,
-      assigneeId: formData.get("assigneeId"),
-      proofType: formData.get("proofType") || "NONE",
-      scheduleType: formData.get("scheduleType"),
-      windowStart: formData.get("windowStart"),
-      windowEnd: formData.get("windowEnd"),
-      intervalDays: formData.get("intervalDays")
-        ? Number(formData.get("intervalDays"))
-        : undefined,
-      weekdays: weekdaysRaw.length ? weekdaysRaw : undefined,
-      graceMinutes: formData.get("graceMinutes")
-        ? Number(formData.get("graceMinutes"))
-        : 15,
-    });
-
+  const parsed = parseTemplateForm(formData);
   if (!parsed.success) {
     return { error: t("errors.tasks.templateFieldsRequired") };
   }
@@ -123,6 +131,80 @@ export async function createTemplateAction(
   }
 }
 
+export async function updateCategoryAction(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const t = await getTranslator();
+  try {
+    await requirePermission("task_category.manage");
+  } catch {
+    redirect("/login");
+  }
+
+  const parsed = z
+    .object({
+      categoryId: z.string().min(1),
+      name: z.string().min(1),
+      code: z.string().min(1),
+    })
+    .safeParse({
+      categoryId: formData.get("categoryId"),
+      name: formData.get("name"),
+      code: formData.get("code"),
+    });
+
+  if (!parsed.success) return { error: t("errors.tasks.nameAndCodeRequired") };
+
+  try {
+    await updateCategory({
+      id: parsed.data.categoryId,
+      name: parsed.data.name,
+      code: parsed.data.code,
+    });
+    revalidatePath("/admin/tasks");
+    return { success: t("success.categoryUpdated") };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "";
+    return { error: translateActionError(message, "errors.tasks.failedUpdateCategory", t) };
+  }
+}
+
+export async function updateTemplateAction(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const t = await getTranslator();
+  try {
+    await requirePermission("task_template.update");
+  } catch {
+    redirect("/login");
+  }
+
+  const templateId = String(formData.get("templateId") ?? "");
+  if (!templateId) return { error: t("errors.tasks.templateNotFound") };
+
+  const parsed = parseTemplateForm(formData);
+  if (!parsed.success) {
+    return { error: t("errors.tasks.templateFieldsRequired") };
+  }
+
+  try {
+    await updateTemplate(templateId, {
+      ...parsed.data,
+      assigneeType: "USER",
+      scopeType: "GENERAL",
+    });
+    revalidatePath("/admin/tasks");
+    revalidatePath("/employee/today");
+    revalidatePath("/supervisor");
+    return { success: t("success.taskTemplateUpdated") };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "";
+    return { error: translateActionError(message, "errors.tasks.failedUpdateTemplate", t) };
+  }
+}
+
 export async function generateTasksAction() {
   try {
     await requirePermission("task_template.create");
@@ -133,6 +215,69 @@ export async function generateTasksAction() {
   revalidatePath("/admin/tasks");
   revalidatePath("/employee/today");
   redirect(`/admin/tasks?generated=${result.created}`);
+}
+
+export async function deleteCategoryAction(formData: FormData) {
+  try {
+    await requirePermission("task_category.manage");
+  } catch {
+    redirect("/login");
+  }
+  const id = String(formData.get("categoryId") ?? "");
+  if (!id) redirect("/admin/tasks?error=errors.tasks.categoryNotFound");
+  try {
+    await deleteCategory(id);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "errors.tasks.failedDeleteCategory";
+    const key = message.startsWith("errors.") ? message : "errors.tasks.failedDeleteCategory";
+    redirect(`/admin/tasks?error=${encodeURIComponent(key)}`);
+  }
+  revalidatePath("/admin/tasks");
+  revalidatePath("/employee/today");
+  revalidatePath("/supervisor");
+  redirect("/admin/tasks?deleted=category");
+}
+
+export async function deleteTemplateAction(formData: FormData) {
+  try {
+    await requirePermission("task_template.archive");
+  } catch {
+    redirect("/login");
+  }
+  const id = String(formData.get("templateId") ?? "");
+  if (!id) redirect("/admin/tasks?error=errors.tasks.templateNotFound");
+  try {
+    await deleteTemplate(id);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "errors.tasks.failedDeleteTemplate";
+    const key = message.startsWith("errors.") ? message : "errors.tasks.failedDeleteTemplate";
+    redirect(`/admin/tasks?error=${encodeURIComponent(key)}`);
+  }
+  revalidatePath("/admin/tasks");
+  revalidatePath("/employee/today");
+  revalidatePath("/supervisor");
+  redirect("/admin/tasks?deleted=template");
+}
+
+export async function deleteTaskInstanceAction(formData: FormData) {
+  try {
+    await requirePermission("task_template.archive");
+  } catch {
+    redirect("/login");
+  }
+  const id = String(formData.get("taskId") ?? "");
+  if (!id) redirect("/admin/tasks?error=errors.tasks.taskNotFound");
+  try {
+    await deleteTaskInstance(id);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "errors.tasks.failedDeleteTask";
+    const key = message.startsWith("errors.") ? message : "errors.tasks.failedDeleteTask";
+    redirect(`/admin/tasks?error=${encodeURIComponent(key)}`);
+  }
+  revalidatePath("/admin/tasks");
+  revalidatePath("/employee/today");
+  revalidatePath("/supervisor");
+  redirect("/admin/tasks?deleted=task");
 }
 
 export async function startTaskAction(formData: FormData) {

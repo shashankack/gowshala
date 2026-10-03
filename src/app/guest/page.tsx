@@ -11,7 +11,7 @@ import { getUserRoles, requirePermission } from "@/server/permissions/check";
 import { listCows } from "@/server/cows/service";
 import { getFarmMilkDaySummary } from "@/server/milk/service";
 
-/** Guest-safe read-only farm snapshot — no staff, finance, or proof details. */
+/** Guest-safe read-only farm snapshot no staff, finance, or proof details. */
 export default async function GuestPage() {
   const session = await getSessionUser();
   if (!session) redirect("/login");

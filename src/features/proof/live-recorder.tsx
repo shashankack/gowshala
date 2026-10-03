@@ -16,7 +16,7 @@ async function readErrorMessage(res: Response, fallback: string) {
     /* plain-text body (e.g. Cloudflare 413) */
   }
   if (res.status === 413 || /payload too large/i.test(text)) {
-    return "Video is too large to upload. Try again — shorter / lower quality.";
+    return "Video is too large to upload. Try again shorter / lower quality.";
   }
   return text.trim().slice(0, 160) || fallback;
 }

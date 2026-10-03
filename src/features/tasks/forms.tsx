@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,54 +9,134 @@ import { Select } from "@/components/ui/select";
 import {
   createCategoryAction,
   createTemplateAction,
+  updateCategoryAction,
+  updateTemplateAction,
   type FormState,
 } from "@/features/tasks/actions";
 import { useT } from "@/i18n/locale-provider";
 
 const initial: FormState = {};
 
-export function CreateCategoryForm() {
+export function CategoryForm({
+  category,
+  onSuccess,
+}: {
+  category?: { id: string; name: string; code: string };
+  onSuccess?: () => void;
+}) {
   const t = useT();
-  const [state, action, pending] = useActionState(createCategoryAction, initial);
+  const isEdit = Boolean(category);
+  const [state, action, pending] = useActionState(
+    isEdit ? updateCategoryAction : createCategoryAction,
+    initial,
+  );
+
+  useEffect(() => {
+    if (state.success) onSuccess?.();
+    // Close once after a successful save; ignore unstable callback identity.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.success]);
 
   return (
     <form action={action} className="grid gap-3 sm:grid-cols-2">
+      {category ? <input type="hidden" name="categoryId" value={category.id} /> : null}
       <div className="space-y-2">
         <Label htmlFor="cat-name">{t("forms.tasks.categoryNameLabel")}</Label>
-        <Input id="cat-name" name="name" required placeholder={t("forms.tasks.categoryNamePlaceholder")} />
+        <Input
+          id="cat-name"
+          name="name"
+          required
+          defaultValue={category?.name}
+          placeholder={t("forms.tasks.categoryNamePlaceholder")}
+        />
       </div>
       <div className="space-y-2">
         <Label htmlFor="cat-code">{t("forms.tasks.categoryCodeLabel")}</Label>
-        <Input id="cat-code" name="code" required placeholder={t("forms.tasks.categoryCodePlaceholder")} />
+        <Input
+          id="cat-code"
+          name="code"
+          required
+          defaultValue={category?.code}
+          placeholder={t("forms.tasks.categoryCodePlaceholder")}
+        />
       </div>
       {state.error ? <p className="text-sm text-destructive sm:col-span-2">{state.error}</p> : null}
       {state.success ? <p className="text-sm text-muted-foreground sm:col-span-2">{state.success}</p> : null}
       <Button type="submit" disabled={pending} className="sm:col-span-2">
-        {pending ? t("common.saving") : t("forms.tasks.submitAddCategory")}
+        {pending
+          ? t("common.saving")
+          : isEdit
+            ? t("forms.tasks.submitUpdateCategory")
+            : t("forms.tasks.submitAddCategory")}
       </Button>
     </form>
   );
 }
 
-export function CreateTemplateForm({
+export function CreateCategoryForm({ onSuccess }: { onSuccess?: () => void }) {
+  return <CategoryForm onSuccess={onSuccess} />;
+}
+
+export type TemplateFormValues = {
+  id?: string;
+  name: string;
+  categoryId: string;
+  instructions: string | null;
+  assigneeId: string | null;
+  proofType: string;
+  scheduleType: string;
+  windowStart: string;
+  windowEnd: string;
+  intervalDays: number | null;
+  weekdays: number[];
+  graceMinutes: number;
+};
+
+export function TemplateForm({
   categories,
   employees,
+  template,
+  onSuccess,
 }: {
   categories: { id: string; name: string }[];
   employees: { userId: string; displayName: string; employeeCode: string }[];
+  template?: TemplateFormValues;
+  onSuccess?: () => void;
 }) {
   const t = useT();
-  const [state, action, pending] = useActionState(createTemplateAction, initial);
+  const isEdit = Boolean(template?.id);
+  const [state, action, pending] = useActionState(
+    isEdit ? updateTemplateAction : createTemplateAction,
+    initial,
+  );
+
+  useEffect(() => {
+    if (state.success) onSuccess?.();
+    // Close once after a successful save; ignore unstable callback identity.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.success]);
 
   return (
     <form action={action} className="grid gap-3 sm:grid-cols-2">
+      {template?.id ? <input type="hidden" name="templateId" value={template.id} /> : null}
       <div className="space-y-2 sm:col-span-2">
         <Label htmlFor="tpl-name">{t("forms.tasks.templateNameLabel")}</Label>
-        <Input id="tpl-name" name="name" required placeholder={t("forms.tasks.templateNamePlaceholder")} />
+        <Input
+          id="tpl-name"
+          name="name"
+          required
+          defaultValue={template?.name}
+          placeholder={t("forms.tasks.templateNamePlaceholder")}
+        />
       </div>
       <div className="space-y-2">
         <Label htmlFor="categoryId">{t("forms.tasks.categoryPickLabel")}</Label>
-        <Select id="categoryId" name="categoryId" required defaultValue="">
+        <Select
+          id="categoryId"
+          name="categoryId"
+          required
+          defaultValue={template?.categoryId ?? ""}
+        >
           <option value="" disabled>
             {t("forms.tasks.categoryPickPlaceholder")}
           </option>
@@ -69,7 +149,12 @@ export function CreateTemplateForm({
       </div>
       <div className="space-y-2">
         <Label htmlFor="assigneeId">{t("forms.tasks.assigneeLabel")}</Label>
-        <Select id="assigneeId" name="assigneeId" required defaultValue="">
+        <Select
+          id="assigneeId"
+          name="assigneeId"
+          required
+          defaultValue={template?.assigneeId ?? ""}
+        >
           <option value="" disabled>
             {t("forms.tasks.assigneePlaceholder")}
           </option>
@@ -88,12 +173,17 @@ export function CreateTemplateForm({
         <Input
           id="instructions"
           name="instructions"
+          defaultValue={template?.instructions ?? ""}
           placeholder={t("forms.tasks.instructionsPlaceholder")}
         />
       </div>
       <div className="space-y-2">
         <Label htmlFor="scheduleType">{t("forms.tasks.scheduleLabel")}</Label>
-        <Select id="scheduleType" name="scheduleType" defaultValue="DAILY">
+        <Select
+          id="scheduleType"
+          name="scheduleType"
+          defaultValue={template?.scheduleType ?? "DAILY"}
+        >
           <option value="DAILY">{t("forms.tasks.scheduleDaily")}</option>
           <option value="EVERY_N_DAYS">{t("forms.tasks.scheduleEveryNDays")}</option>
           <option value="WEEKDAYS">{t("forms.tasks.scheduleWeekdays")}</option>
@@ -102,18 +192,30 @@ export function CreateTemplateForm({
       </div>
       <div className="space-y-2">
         <Label htmlFor="proofType">{t("forms.tasks.proofLabel")}</Label>
-        <Select id="proofType" name="proofType" defaultValue="NONE">
+        <Select id="proofType" name="proofType" defaultValue={template?.proofType ?? "NONE"}>
           <option value="NONE">{t("forms.tasks.proofNone")}</option>
           <option value="VIDEO">{t("forms.tasks.proofVideo")}</option>
         </Select>
       </div>
       <div className="space-y-2">
         <Label htmlFor="windowStart">{t("forms.tasks.windowStartLabel")}</Label>
-        <Input id="windowStart" name="windowStart" type="time" required defaultValue="07:00" />
+        <Input
+          id="windowStart"
+          name="windowStart"
+          type="time"
+          required
+          defaultValue={template?.windowStart ?? "07:00"}
+        />
       </div>
       <div className="space-y-2">
         <Label htmlFor="windowEnd">{t("forms.tasks.windowEndLabel")}</Label>
-        <Input id="windowEnd" name="windowEnd" type="time" required defaultValue="08:00" />
+        <Input
+          id="windowEnd"
+          name="windowEnd"
+          type="time"
+          required
+          defaultValue={template?.windowEnd ?? "08:00"}
+        />
       </div>
       <div className="space-y-2">
         <Label htmlFor="intervalDays">{t("forms.tasks.intervalDaysLabel")}</Label>
@@ -122,12 +224,18 @@ export function CreateTemplateForm({
           name="intervalDays"
           type="number"
           min={1}
+          defaultValue={template?.intervalDays ?? undefined}
           placeholder={t("forms.tasks.intervalDaysPlaceholder")}
         />
       </div>
       <div className="space-y-2">
         <Label htmlFor="weekdays">{t("forms.tasks.weekdaysLabel")}</Label>
-        <Input id="weekdays" name="weekdays" placeholder={t("forms.tasks.weekdaysPlaceholder")} />
+        <Input
+          id="weekdays"
+          name="weekdays"
+          defaultValue={template?.weekdays?.length ? template.weekdays.join(",") : ""}
+          placeholder={t("forms.tasks.weekdaysPlaceholder")}
+        />
       </div>
       <div className="space-y-2 sm:col-span-2">
         <Label htmlFor="graceMinutes">{t("forms.tasks.graceMinutesLabel")}</Label>
@@ -136,15 +244,38 @@ export function CreateTemplateForm({
           name="graceMinutes"
           type="number"
           min={0}
-          defaultValue={15}
+          defaultValue={template?.graceMinutes ?? 15}
           placeholder={t("forms.tasks.graceMinutesPlaceholder")}
         />
       </div>
+      {isEdit ? (
+        <p className="text-xs text-muted-foreground sm:col-span-2">
+          {t("admin.tasks.editTemplateHint")}
+        </p>
+      ) : null}
       {state.error ? <p className="text-sm text-destructive sm:col-span-2">{state.error}</p> : null}
       {state.success ? <p className="text-sm text-muted-foreground sm:col-span-2">{state.success}</p> : null}
       <Button type="submit" disabled={pending} className="sm:col-span-2">
-        {pending ? t("common.saving") : t("forms.tasks.submitCreateTemplate")}
+        {pending
+          ? t("common.saving")
+          : isEdit
+            ? t("forms.tasks.submitUpdateTemplate")
+            : t("forms.tasks.submitCreateTemplate")}
       </Button>
     </form>
+  );
+}
+
+export function CreateTemplateForm({
+  categories,
+  employees,
+  onSuccess,
+}: {
+  categories: { id: string; name: string }[];
+  employees: { userId: string; displayName: string; employeeCode: string }[];
+  onSuccess?: () => void;
+}) {
+  return (
+    <TemplateForm categories={categories} employees={employees} onSuccess={onSuccess} />
   );
 }

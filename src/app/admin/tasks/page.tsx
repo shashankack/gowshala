@@ -15,7 +15,7 @@ import {
   listAssignableEmployees,
   listCategories,
   listInstancesForFarmDate,
-  listTemplates,
+  listTemplatesForEditor,
 } from "@/server/tasks/service";
 
 function formatWindow(startIso: string, endIso: string) {
@@ -30,7 +30,7 @@ function formatWindow(startIso: string, endIso: string) {
 export default async function TasksAdminPage({
   searchParams,
 }: {
-  searchParams?: Promise<{ generated?: string }>;
+  searchParams?: Promise<{ generated?: string; deleted?: string; error?: string }>;
 }) {
   try {
     await requirePermission("task_template.read");
@@ -41,9 +41,23 @@ export default async function TasksAdminPage({
   const t = await getTranslator();
   const params = searchParams ? await searchParams : {};
   const farmDate = farmDateKey();
+  const deletedKey =
+    params.deleted === "category"
+      ? "admin.tasks.deletedCategoryBanner"
+      : params.deleted === "template"
+        ? "admin.tasks.deletedTemplateBanner"
+        : params.deleted === "task"
+          ? "admin.tasks.deletedTaskBanner"
+          : null;
+  const errorMessage =
+    params.error && (params.error.startsWith("errors.") || params.error.startsWith("admin."))
+      ? t(params.error)
+      : params.error
+        ? t("errors.tasks.failedDeleteGeneric")
+        : null;
   const [categories, templates, employees, todayRaw] = await Promise.all([
     listCategories(),
-    listTemplates(),
+    listTemplatesForEditor(),
     listAssignableEmployees(),
     listInstancesForFarmDate(farmDate),
   ]);
@@ -90,15 +104,22 @@ export default async function TasksAdminPage({
         </Panel>
       ) : null}
 
+      {deletedKey ? (
+        <Panel className="animate-rise">
+          <p className="text-sm text-primary">{t(deletedKey)}</p>
+        </Panel>
+      ) : null}
+
+      {errorMessage ? (
+        <Panel className="animate-rise">
+          <p className="text-sm text-destructive">{errorMessage}</p>
+        </Panel>
+      ) : null}
+
       <div className="animate-rise-delay-1">
         <AdminTasksWorkspace
           categories={categories.map((c) => ({ id: c.id, name: c.name, code: c.code }))}
-          templates={templates.map((tpl) => ({
-            id: tpl.id,
-            name: tpl.name,
-            categoryName: tpl.categoryName,
-            isActive: tpl.isActive,
-          }))}
+          templates={templates}
           employees={employees}
           todayTasks={todayTasks}
           farmDate={farmDate}

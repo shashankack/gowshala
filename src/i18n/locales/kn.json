@@ -21,6 +21,8 @@
     "activate": "ಸಕ್ರಿಯಗೊಳಿಸಿ",
     "deactivate": "ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ",
     "archive": "ಆರ್ಕೈವ್ ಮಾಡಿ",
+    "delete": "ಅಳಿಸಿ",
+    "deleting": "ಅಳಿಸಲಾಗುತ್ತಿದೆ…",
     "start": "ಪ್ರಾರಂಭ",
     "complete": "ಪೂರ್ಣ",
     "skipForNow": "ಈಗ ಬಿಟ್ಟುಬಿಡಿ",
@@ -29,7 +31,8 @@
     "language": "ಭಾಷೆ",
     "tagline": "ಪ್ರತಿದಿನ ಕಾಳಜಿ.",
     "completed": "ಪೂರ್ಣ",
-    "problems": "ಇನ್ನಷ್ಟು"
+    "problems": "ಇನ್ನಷ್ಟು",
+    "edit": "ಸಂಪಾದಿಸಿ"
   },
   "locale": {
     "en": "English",
@@ -43,7 +46,7 @@
     "locations": "ಶೆಡ್‌ಗಳು",
     "employees": "ಜನರು",
     "cows": "ಕುಲ",
-    "employeeToday": "ಉದ್ಯೋಗಿ — ಇಂದು",
+    "employeeToday": "ಉದ್ಯೋಗಿ ಇಂದು",
     "operations": "ಕಾರ್ಯಾಚರಣೆ",
     "milk": "ಹಾಲು",
     "finance": "ಹಣಕಾಸು",
@@ -59,7 +62,7 @@
   },
   "home": {
     "tagline": "ನಿಮ್ಮ ಗೋಶಾಲೆ. ಪ್ರತಿದಿನ ಕಾಣುತ್ತದೆ.",
-    "guestSubtitle": "ಒಳ್ಳೆಯ ದಿನ ಕಾಳಜಿಯಿಂದ ಪ್ರಾರಂಭ — ಕಾರ್ಯ, ಹಾಲು ಮತ್ತು ಅನುಮೋದನೆ.",
+    "guestSubtitle": "ಒಳ್ಳೆಯ ದಿನ ಕಾಳಜಿಯಿಂದ ಪ್ರಾರಂಭ ಕಾರ್ಯ, ಹಾಲು ಮತ್ತು ಅನುಮೋದನೆ.",
     "welcomeBack": "ಮತ್ತೆ ಸ್ವಾಗತ, {{displayName}}.",
     "heroLine1": "ನಿಮ್ಮ ಗೋಶಾಲೆ.",
     "heroLine2": "ಪ್ರತಿದಿನ ಕಾಣುತ್ತದೆ.",
@@ -74,8 +77,8 @@
     "sectionEmployeeEyebrow": "ಉದ್ಯೋಗಿ",
     "sectionEmployeeTitlePin": "ಕಾರ್ಮಿಕ ಲಾಗಿನ್",
     "sectionEmployeeTitlePhoneRequired": "ಫೋನ್ ಅಗತ್ಯ",
-    "sectionEmployeeBlockedBody": "ಉದ್ಯೋಗಿ ಸೈನ್-ಇನ್ ನಿಜವಾದ ಮೊಬೈಲ್‌ನಲ್ಲಿ ಮಾತ್ರ — ಡೆಸ್ಕ್‌ಟಾಪ್ ಅಥವಾ ಬ್ರೌಸರ್ ಡಿವೈಸ್ ಮೋಡ್‌ನಲ್ಲಿ ಅಲ್ಲ.",
-    "devBypassBanner": "DEV bypass ಆನ್ — ಡೆಸ್ಕ್‌ಟಾಪ್‌ನಲ್ಲಿ ಉದ್ಯೋಗಿ ಲಾಗಿನ್",
+    "sectionEmployeeBlockedBody": "ಉದ್ಯೋಗಿ ಸೈನ್-ಇನ್ ನಿಜವಾದ ಮೊಬೈಲ್‌ನಲ್ಲಿ ಮಾತ್ರ ಡೆಸ್ಕ್‌ಟಾಪ್ ಅಥವಾ ಬ್ರೌಸರ್ ಡಿವೈಸ್ ಮೋಡ್‌ನಲ್ಲಿ ಅಲ್ಲ.",
+    "devBypassBanner": "DEV bypass ಆನ್ ಡೆಸ್ಕ್‌ಟಾಪ್‌ನಲ್ಲಿ ಉದ್ಯೋಗಿ ಲಾಗಿನ್",
     "emailLabel": "ಇಮೇಲ್",
     "emailPlaceholder": "e.g. admin@gowshala.local",
     "passwordLabel": "ಪಾಸ್‌ವರ್ಡ್",
@@ -106,14 +109,14 @@
     "attentionEmptyTitle": "ತುರ್ತು ಏನೂ ಇಲ್ಲ",
     "attentionEmptyHint": "ಈಗ ಬಾಕಿ ಅಥವಾ ಈಗ-ಮಾಡಿ ಕಾರ್ಯಗಳಿಲ್ಲ.",
     "proofsHeading": "ಇಂದಿನ ಪುರಾವೆಗಳು ({{count}})",
-    "proofsHint": "ದೃಢೀಕರಿಸಿದ ಲೈವ್ ವೀಡಿಯೊಗಳು — ನೋಡಿ ಮತ್ತು ಪರಿಶೀಲಿಸಿ.",
+    "proofsHint": "ದೃಢೀಕರಿಸಿದ ಲೈವ್ ವೀಡಿಯೊಗಳು ನೋಡಿ ಮತ್ತು ಪರಿಶೀಲಿಸಿ.",
     "proofsEmptyTitle": "ಇನ್ನೂ ಪುರಾವೆಗಳಿಲ್ಲ",
     "proofsEmptyHint": "ಸಿಬ್ಬಂದಿ ಲೈವ್ ಪುರಾವೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಿದಾಗ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.",
     "awaitingVerifyHeading": "ಪರಿಶೀಲನೆ ಬಾಕಿ ({{count}})",
-    "awaitingVerifySummary": "{{count}} ಪೂರ್ಣ — ವಿಮರ್ಶೆಗೆ ಟ್ಯಾಪ್ ಮಾಡಿ",
+    "awaitingVerifySummary": "{{count}} ಪೂರ್ಣ ವಿಮರ್ಶೆಗೆ ಟ್ಯಾಪ್ ಮಾಡಿ",
     "awaitingVerifyEmpty": "ಪರಿಶೀಲನೆಗೆ ಏನೂ ಇಲ್ಲ.",
     "completedHeading": "ಪೂರ್ಣ ({{count}})",
-    "completedSummary": "ಇಂದು {{count}} ಪೂರ್ಣ — ವಿಮರ್ಶೆಗೆ ಟ್ಯಾಪ್ ಮಾಡಿ",
+    "completedSummary": "ಇಂದು {{count}} ಪೂರ್ಣ ವಿಮರ್ಶೆಗೆ ಟ್ಯಾಪ್ ಮಾಡಿ",
     "completedEmpty": "ಇನ್ನೂ ಪೂರ್ಣ ಕಾರ್ಯಗಳಿಲ್ಲ.",
     "upcomingHeading": "ಮುಂದಿನ ({{count}})",
     "upcomingSummary": "ಇಂದು ನಂತರ {{count}}",
@@ -131,11 +134,11 @@
     "dashboard": {
       "eyebrow": "ಫಾರ್ಮ್",
       "title": "ನಿಮ್ಮ ಫಾರ್ಮ್",
-      "description": "ನಮಸ್ಕಾರ {{displayName}} — ಜನರು, ಹಸುಗಳು ಮತ್ತು ದೈನಂದಿನ ಕೆಲಸ ನಿರ್ವಹಿಸಿ.",
+      "description": "ನಮಸ್ಕಾರ {{displayName}} ಜನರು, ಹಸುಗಳು ಮತ್ತು ದೈನಂದಿನ ಕೆಲಸ ನಿರ್ವಹಿಸಿ.",
       "setupTitle": "ಸೆಟಪ್‌ಗೆ ಇನ್ನೂ ಕೆಲವು ವಿಷಯಗಳು ಬಾಕಿ",
-      "setupHint": "ಜನರು, ಶೆಡ್‌ಗಳು, ಕುಲ ಸೇರಿಸಿ, ನಂತರ ದೈನಂದಿನ ದಿನಚರಿಗಳನ್ನು ರಚಿಸಿ — ಸಿಬ್ಬಂದಿಗೆ ಏನು ಮಾಡಬೇಕೆಂದು ತಿಳಿಯಲಿ.",
+      "setupHint": "ಜನರು, ಶೆಡ್‌ಗಳು, ಕುಲ ಸೇರಿಸಿ, ನಂತರ ದೈನಂದಿನ ದಿನಚರಿಗಳನ್ನು ರಚಿಸಿ ಸಿಬ್ಬಂದಿಗೆ ಏನು ಮಾಡಬೇಕೆಂದು ತಿಳಿಯಲಿ.",
       "actionOpsTitle": "ಕಾರ್ಯಾಚರಣೆ",
-      "actionOpsHint": "ಇಂದಿನ ಬೋರ್ಡ್ — ಬಾಕಿ ಕೆಲಸ, ಪುರಾವೆ ಮತ್ತು ಪರಿಶೀಲನೆ.",
+      "actionOpsHint": "ಇಂದಿನ ಬೋರ್ಡ್ ಬಾಕಿ ಕೆಲಸ, ಪುರಾವೆ ಮತ್ತು ಪರಿಶೀಲನೆ.",
       "actionOpsCount": "ಲೈವ್ ಬೋರ್ಡ್",
       "actionMilkTitle": "ಹಾಲು",
       "actionMilkHint": "ಹಾಲು ಕರೆಯುವ ಸೆಷನ್ ತೆರೆಯಿರಿ ಮತ್ತು ಪ್ರತಿ ಹಸುವಿಗೆ ಲೀಟರ್ ನಮೂದಿಸಿ.",
@@ -172,11 +175,11 @@
       "addGroupHeading": "ಗುಂಪು ಸೇರಿಸಿ",
       "herdHeading": "ಕುಲ ({{count}})",
       "emptyGroupsTitle": "ಇನ್ನೂ ಗುಂಪುಗಳಿಲ್ಲ",
-      "emptyGroupsHint": "ಐಚ್ಛಿಕ — ನಂತರ ಹಸುಗಳನ್ನು ಜೋಡಿಸಲು ಹಾಲು ಕೊಡುವ ಅಥವಾ ಒಣ ಗುಂಪುಗಳಂತೆ ಬಳಸಿ.",
+      "emptyGroupsHint": "ಐಚ್ಛಿಕ ನಂತರ ಹಸುಗಳನ್ನು ಜೋಡಿಸಲು ಹಾಲು ಕೊಡುವ ಅಥವಾ ಒಣ ಗುಂಪುಗಳಂತೆ ಬಳಸಿ.",
       "emptyHerdTitle": "ಕುಲ ಖಾಲಿ",
-      "emptyHerdHint": "ಮೇಲೆ ಹಸು ಸೇರಿಸಿ — ಪ್ರಾರಂಭಿಸಲು ಫಾರ್ಮ್ ID ಮತ್ತು ಹೆಸರು ಸಾಕು.",
+      "emptyHerdHint": "ಮೇಲೆ ಹಸು ಸೇರಿಸಿ ಪ್ರಾರಂಭಿಸಲು ಫಾರ್ಮ್ ID ಮತ್ತು ಹೆಸರು ಸಾಕು.",
       "cowMeta": "ಟ್ಯಾಗ್ {{tag}} · {{breed}} · {{location}} · {{status}}",
-      "breedUnknown": "ಜಾತಿ — ಲಭ್ಯವಿಲ್ಲ",
+      "breedUnknown": "ಜಾತಿ ಲಭ್ಯವಿಲ್ಲ",
       "noLocation": "ಸ್ಥಳ ಇಲ್ಲ"
     },
     "employees": {
@@ -186,7 +189,7 @@
       "addEmployeeHeading": "ವ್ಯಕ್ತಿಯನ್ನು ಸೇರಿಸಿ",
       "listHeading": "ಎಲ್ಲರೂ ({{count}})",
       "emptyTitle": "ಇನ್ನೂ ಸಿಬ್ಬಂದಿ ಇಲ್ಲ",
-      "emptyHint": "ಮೇಲೆ ಕೋಡ್ ಮತ್ತು PIN ಜೊತೆ ಯಾರನ್ನಾದರೂ ಸೇರಿಸಿ — ಅವರು ಫೋನ್ ಆ್ಯಪ್‌ನಲ್ಲಿ ಸೈನ್ ಇನ್ ಮಾಡಬಹುದು."
+      "emptyHint": "ಮೇಲೆ ಕೋಡ್ ಮತ್ತು PIN ಜೊತೆ ಯಾರನ್ನಾದರೂ ಸೇರಿಸಿ ಅವರು ಫೋನ್ ಆ್ಯಪ್‌ನಲ್ಲಿ ಸೈನ್ ಇನ್ ಮಾಡಬಹುದು."
     },
     "locations": {
       "eyebrow": "ಫಾರ್ಮ್",
@@ -195,7 +198,7 @@
       "addLocationHeading": "ಶೆಡ್ ಸೇರಿಸಿ",
       "listHeading": "ಎಲ್ಲಾ ಶೆಡ್‌ಗಳು ({{count}})",
       "emptyTitle": "ಇನ್ನೂ ಶೆಡ್‌ಗಳಿಲ್ಲ",
-      "emptyHint": "ಮೇಲೆ ಒಂದು ಸೇರಿಸಿ — ಉದಾ. ಮುಖ್ಯ ಹಸು ಶೆಡ್ — ನಂತರ ಹಸುಗಳನ್ನು ಇರಿಸಲು."
+      "emptyHint": "ಮೇಲೆ ಒಂದು ಸೇರಿಸಿ ಉದಾ. ಮುಖ್ಯ ಹಸು ಶೆಡ್ ನಂತರ ಹಸುಗಳನ್ನು ಇರಿಸಲು."
     },
     "tasks": {
       "eyebrow": "ಫಾರ್ಮ್",
@@ -204,7 +207,7 @@
       "generateButton": "ಈ ವಾರದ ಕೆಲಸವನ್ನು ವೇಳಾಪಟ್ಟಿ ಮಾಡಿ",
       "generatedBanner": "ವಾರಕ್ಕೆ {{count}} ಕಾರ್ಯಗಳನ್ನು ಸೇರಿಸಲಾಗಿದೆ. ಈಗಾಗಲೇ ವೇಳಾಪಟ್ಟಿ ಮಾಡಿದ ಕೆಲಸ ಹಾಗೆಯೇ ಇದೆ.",
       "setupHeading": "ಸೆಟಪ್",
-      "setupHint": "ಕೆಲಸದ ಪ್ರಕಾರಗಳು ಮತ್ತು ದಿನಚರಿಗಳನ್ನು ಪ್ರತ್ಯೇಕ ಡೈಲಾಗ್‌ನಲ್ಲಿ ಸೇರಿಸಿ — ಪುಟವನ್ನು ವಿಮರ್ಶೆಗಾಗಿ ಇರಿಸಿ.",
+      "setupHint": "ಕೆಲಸದ ಪ್ರಕಾರಗಳು ಮತ್ತು ದಿನಚರಿಗಳನ್ನು ಪ್ರತ್ಯೇಕ ಡೈಲಾಗ್‌ನಲ್ಲಿ ಸೇರಿಸಿ ಪುಟವನ್ನು ವಿಮರ್ಶೆಗಾಗಿ ಇರಿಸಿ.",
       "addCategoryButton": "ಕೆಲಸದ ಪ್ರಕಾರ ಸೇರಿಸಿ",
       "addTemplateButton": "ಹೊಸ ದಿನಚರಿ",
       "addCategoryHeading": "ಕೆಲಸದ ಪ್ರಕಾರಗಳು",
@@ -213,9 +216,9 @@
       "templatesHeading": "ದಿನಚರಿಗಳು ({{count}})",
       "todayHeading": "ಇಂದಿನ ಪಟ್ಟಿ ({{farmDate}}) · {{count}}",
       "todayOpenSummary": "{{open}} ತೆರೆದ · {{completed}} ಪೂರ್ಣ",
-      "allCaughtUp": "ಈಗ ತೆರೆದುದು ಇಲ್ಲ — ಪೂರ್ಣ ಕೆಲಸ ಕೆಳಗೆ.",
+      "allCaughtUp": "ಈಗ ತೆರೆದುದು ಇಲ್ಲ ಪೂರ್ಣ ಕೆಲಸ ಕೆಳಗೆ.",
       "completedHeading": "ಪೂರ್ಣ ({{count}})",
-      "completedSummary": "{{count}} ಪೂರ್ಣ — ಪುರಾವೆ ನೋಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ",
+      "completedSummary": "{{count}} ಪೂರ್ಣ ಪುರಾವೆ ನೋಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ",
       "completedEmpty": "ಇಂದು ಇನ್ನೂ ಪೂರ್ಣ ಕಾರ್ಯಗಳಿಲ್ಲ.",
       "viewTask": "ನೋಡಿ",
       "proofPending": "ಲೈವ್ ಪುರಾವೆ ಇನ್ನೂ ಅಪ್‌ಲೋಡ್ ಆಗಿಲ್ಲ",
@@ -223,7 +226,7 @@
       "noInstructions": "ಈ ಕಾರ್ಯದಲ್ಲಿ ಸೂಚನೆಗಳಿಲ್ಲ.",
       "noProofRequired": "ವೀಡಿಯೊ ಪುರಾವೆ ಅಗತ್ಯವಿಲ್ಲ.",
       "emptyCategoriesTitle": "ಇನ್ನೂ ಕೆಲಸದ ಪ್ರಕಾರಗಳಿಲ್ಲ",
-      "emptyCategoriesHint": "ಒಂದು ಸೇರಿಸಿ — ಉದಾ. ಹಾಲು ಕರೆಯುವಿಕೆ ಅಥವಾ ಆಹಾರ — ನಂತರ ದಿನಚರಿಗಳನ್ನು ರಚಿಸಿ.",
+      "emptyCategoriesHint": "ಒಂದು ಸೇರಿಸಿ ಉದಾ. ಹಾಲು ಕರೆಯುವಿಕೆ ಅಥವಾ ಆಹಾರ ನಂತರ ದಿನಚರಿಗಳನ್ನು ರಚಿಸಿ.",
       "emptyTemplatePrereqTitle": "ಬರೆ ಸಿದ್ಧ",
       "emptyTemplatePrereqBoth": "ಮೊದಲು ಒಂದು ಕೆಲಸದ ಪ್ರಕಾರ ಮತ್ತು ಕನಿಷ್ಠ ಒಬ್ಬ ವ್ಯಕ್ತಿ ಸೇರಿಸಿ.",
       "emptyTemplatePrereqCategory": "ಮೊದಲು ಒಂದು ಕೆಲಸದ ಪ್ರಕಾರ ಸೇರಿಸಿ.",
@@ -232,7 +235,17 @@
       "emptyTemplatesHint": "ದಿನಚರಿ ರಚಿಸಿ, ನಂತರ ಈ ವಾರದ ಕೆಲಸವನ್ನು ವೇಳಾಪಟ್ಟಿ ಮಾಡಿ.",
       "emptyTodayTitle": "ಇಂದು ಏನೂ ನಿಗದಿಯಿಲ್ಲ",
       "emptyTodayHint": "ದಿನಚರಿ ರಚಿಸಿ, ನಂತರ \"ಈ ವಾರದ ಕೆಲಸವನ್ನು ವೇಳಾಪಟ್ಟಿ ಮಾಡಿ\" ಒತ್ತಿ.",
-      "templateMeta": "{{categoryName}} · {{status}}"
+      "templateMeta": "{{categoryName}} · {{status}}",
+      "confirmDeleteCategory": "ಕೆಲಸದ ಪ್ರಕಾರ “{{name}}” ಮತ್ತು ಅದರ ಅಡಿಯ ಎಲ್ಲಾ ದಿನಚರಿ/ಕಾರ್ಯಗಳನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸುವುದೇ? ಇದನ್ನು ಹಿಂಪಡೆಯಲಾಗುವುದಿಲ್ಲ.",
+      "confirmDeleteTemplate": "ದಿನಚರಿ “{{name}}” ಮತ್ತು ಅದರಿಂದ ರಚಿತವಾದ ಎಲ್ಲಾ ವೇಳಾಪಟ್ಟಿ ಕಾರ್ಯಗಳನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸುವುದೇ? ಇದನ್ನು ಹಿಂಪಡೆಯಲಾಗುವುದಿಲ್ಲ.",
+      "confirmDeleteTask": "ಇಂದಿನ ಕಾರ್ಯ “{{name}}” ಅನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸುವುದೇ? ಇದನ್ನು ಹಿಂಪಡೆಯಲಾಗುವುದಿಲ್ಲ.",
+      "deleteTaskButton": "ಈ ಕಾರ್ಯವನ್ನು ಅಳಿಸಿ",
+      "deletedCategoryBanner": "ಕೆಲಸದ ಪ್ರಕಾರ ಅಳಿಸಲಾಗಿದೆ.",
+      "deletedTemplateBanner": "ದಿನಚರಿ ಅಳಿಸಲಾಗಿದೆ.",
+      "deletedTaskBanner": "ಕಾರ್ಯ ಅಳಿಸಲಾಗಿದೆ.",
+      "editCategoryHeading": "ಕೆಲಸದ ಪ್ರಕಾರ ಸಂಪಾದಿಸಿ",
+      "editTemplateHeading": "ದಿನಚರಿ ಸಂಪಾದಿಸಿ",
+      "editTemplateHint": "ಉಳಿಸಿದ ಮೇಲೆ ಹೊಸ ಆವೃತ್ತಿ ರಚನೆಯಾಗುತ್ತದೆ. ಈಗಾಗಲೇ ವೇಳಾಪಟ್ಟಿ ಕಾರ್ಯಗಳು ಹಾಗೆಯೇ ಇರುತ್ತವೆ ಮುಂದೆ ಅನ್ವಯಿಸಲು Schedule this week’s work ಒತ್ತಿ."
     }
   },
   "employee": {
@@ -241,8 +254,8 @@
       "title": "ಇಂದು",
       "description": "{{displayName}} · {{farmDate}}",
       "sectionHeading": "{{title}} ({{count}})",
-      "emptySectionTitle": "{{section}} — ಕಾರ್ಯಗಳಿಲ್ಲ",
-      "hintOverdue": "ಎಲ್ಲಾ ಸರಿ — ಬಾಕಿ ಏನೂ ಇಲ್ಲ.",
+      "emptySectionTitle": "{{section}} ಕಾರ್ಯಗಳಿಲ್ಲ",
+      "hintOverdue": "ಎಲ್ಲಾ ಸರಿ ಬಾಕಿ ಏನೂ ಇಲ್ಲ.",
       "hintDueNow": "ಈ ಸಮಯಕ್ಕೆ ಕಾರ್ಯಗಳಿಲ್ಲ. ಮುಂದಿನವುಗಳನ್ನು ನೋಡಿ.",
       "hintUpcoming": "ಇಂದು ನಂತರ ಏನೂ ಇಲ್ಲ. ಸ್ವಲ್ಪ ವಿಶ್ರಾಂತಿ.",
       "hintCompleted": "ಕಾರ್ಯ ಪೂರ್ಣಗೊಳಿಸಿ, ಅದು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.",
@@ -252,9 +265,9 @@
       "sectionCompleted": "ಪೂರ್ಣ",
       "taskMeta": "{{categoryName}} · {{timeWindow}} · {{status}}",
       "videoProofNotice": "ಲೈವ್ ವೀಡಿಯೊ ಪುರಾವೆ ಅಗತ್ಯ",
-      "proofReady": "ಪುರಾವೆ ಅಪ್‌ಲೋಡ್ — ನೋಡಿ ಅಥವಾ ಪೂರ್ಣಗೊಳಿಸಿ",
+      "proofReady": "ಪುರಾವೆ ಅಪ್‌ಲೋಡ್ ನೋಡಿ ಅಥವಾ ಪೂರ್ಣಗೊಳಿಸಿ",
       "viewCompleted": "ನೋಡಿ",
-      "completedSummary": "ಇಂದು {{count}} ಪೂರ್ಣ — ನೋಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ",
+      "completedSummary": "ಇಂದು {{count}} ಪೂರ್ಣ ನೋಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ",
       "noProofOnCompleted": "ಈ ಕಾರ್ಯಕ್ಕೆ ವೀಡಿಯೊ ಪುರಾವೆ ಇಲ್ಲ.",
       "greeting": "ಶುಭೋದಯ, {{displayName}}",
       "subtitle": "ಇಂದಿನ ನಿಮ್ಮ ಕೆಲಸ.",
@@ -274,8 +287,8 @@
       "uploading": "ಅಪ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ…",
       "recording": "ರೆಕಾರ್ಡಿಂಗ್ {{seconds}}s / {{max}}s",
       "success": "ಪುರಾವೆ ಉಳಿಸಲಾಗಿದೆ. ಈಗ ಕಾರ್ಯವನ್ನು ಪೂರ್ಣಗೊಳಿಸಬಹುದು.",
-      "tooShort": "ರೆಕಾರ್ಡಿಂಗ್ ಮುಂದುವರಿಸಿ — ಕನಿಷ್ಠ {{min}} ಸೆಕೆಂಡುಗಳು ಬೇಕು.",
-      "tooLong": "ಬಹಳ ಉದ್ದ — ಗರಿಷ್ಠ {{max}} ಸೆಕೆಂಡುಗಳು. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "tooShort": "ರೆಕಾರ್ಡಿಂಗ್ ಮುಂದುವರಿಸಿ ಕನಿಷ್ಠ {{min}} ಸೆಕೆಂಡುಗಳು ಬೇಕು.",
+      "tooLong": "ಬಹಳ ಉದ್ದ ಗರಿಷ್ಠ {{max}} ಸೆಕೆಂಡುಗಳು. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
       "completeLocked": "ಪೂರ್ಣಗೊಳಿಸುವ ಮೊದಲು ಲೈವ್ ಪುರಾವೆ ರೆಕಾರ್ಡ್ ಮಾಡಿ ಮತ್ತು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.",
       "retake": "ಮತ್ತೆ ರೆಕಾರ್ಡ್ ಮಾಡಿ",
       "retaking": "ಹಳೆಯ ಪುರಾವೆ ತೆರವುಗೊಳಿಸಲಾಗುತ್ತಿದೆ…"
@@ -285,9 +298,9 @@
   },
   "device": {
     "phoneOnlyTitle": "ಫೋನ್ ಮಾತ್ರ",
-    "desktopBlockedDefault": "ಉದ್ಯೋಗಿ ಆ್ಯಪ್ ನಿಜವಾದ ಮೊಬೈಲ್‌ನಲ್ಲಿ ಮಾತ್ರ — ಡೆಸ್ಕ್‌ಟಾಪ್ ಅಥವಾ ಬ್ರೌಸರ್ ಡಿವೈಸ್ ಮೋಡ್‌ನಲ್ಲಿ ಅಲ್ಲ.",
+    "desktopBlockedDefault": "ಉದ್ಯೋಗಿ ಆ್ಯಪ್ ನಿಜವಾದ ಮೊಬೈಲ್‌ನಲ್ಲಿ ಮಾತ್ರ ಡೆಸ್ಕ್‌ಟಾಪ್ ಅಥವಾ ಬ್ರೌಸರ್ ಡಿವೈಸ್ ಮೋಡ್‌ನಲ್ಲಿ ಅಲ್ಲ.",
     "desktopAccessBlocked": "ಡೆಸ್ಕ್‌ಟಾಪ್ ಪ್ರವೇಶ ನಿರ್ಬಂಧ",
-    "devBypassBanner": "DEV: ಉದ್ಯೋಗಿ ಮೊಬೈಲ್ ಗೇಟ್ bypass — ಫೋನ್‌ಗಳನ್ನು ಅನುಸರಿಸಲು .dev.vars ನಲ್ಲಿ EMPLOYEE_UI_DEV_BYPASS=false ಹೊಂದಿಸಿ"
+    "devBypassBanner": "DEV: ಉದ್ಯೋಗಿ ಮೊಬೈಲ್ ಗೇಟ್ bypass ಫೋನ್‌ಗಳನ್ನು ಅನುಸರಿಸಲು .dev.vars ನಲ್ಲಿ EMPLOYEE_UI_DEV_BYPASS=false ಹೊಂದಿಸಿ"
   },
   "theme": {
     "dark": "ಇರುಳು",
@@ -313,8 +326,8 @@
       "locationLabel": "ಸ್ಥಳ",
       "groupLabel": "ಗುಂಪು",
       "lactationLabel": "ಹಾಲು ಸ್ಥಿತಿ",
-      "lactationLactating": "ಹಾಲು ಕೊಡುತ್ತಿದೆ — ಕರೆಯುವಿಕೆ",
-      "lactationDry": "ಒಣ — ಕರೆಯುವಿಕೆ ಇಲ್ಲ",
+      "lactationLactating": "ಹಾಲು ಕೊಡುತ್ತಿದೆ ಕರೆಯುವಿಕೆ",
+      "lactationDry": "ಒಣ ಕರೆಯುವಿಕೆ ಇಲ್ಲ",
       "lactationHeifer": "ಯುವ ಹೆಣ್ಣು ಹಸು",
       "submitAddCow": "ಹಸು ಸೇರಿಸಿ",
       "changeTagWas": "ಹೊಸ ಕಿವಿ ಟ್ಯಾಗ್ (ಹಿಂದೆ {{tag}})",
@@ -348,18 +361,18 @@
       "pinLabel": "ಲಾಗಿನ್ PIN",
       "pinPlaceholder": "e.g. 123456",
       "roleLabel": "ಪಾತ್ರ",
-      "roleEmployee": "ಉದ್ಯೋಗಿ — ಫೋನ್ ಆ್ಯಪ್",
-      "roleSupervisor": "ಮೇಲ್ವಿಚಾರಕ — ಕೆಲಸ ಮೇಲ್ವಿಚಾರ",
+      "roleEmployee": "ಉದ್ಯೋಗಿ ಫೋನ್ ಆ್ಯಪ್",
+      "roleSupervisor": "ಮೇಲ್ವಿಚಾರಕ ಕೆಲಸ ಮೇಲ್ವಿಚಾರ",
       "submitAddEmployee": "ವ್ಯಕ್ತಿ ಸೇರಿಸಿ"
     },
     "tasks": {
       "categoryNameLabel": "ಕೆಲಸದ ಪ್ರಕಾರದ ಹೆಸರು",
       "categoryNamePlaceholder": "e.g. Milking",
-      "categoryCodeLabel": "ಚಿಕ್ಕ ಲೇಬಲ್ (ನಂತರ ಐಚ್ಛಿಕ — ಈಗ ಅಗತ್ಯ)",
+      "categoryCodeLabel": "ಚಿಕ್ಕ ಲೇಬಲ್ (ನಂತರ ಐಚ್ಛಿಕ ಈಗ ಅಗತ್ಯ)",
       "categoryCodePlaceholder": "e.g. MILKING",
       "submitAddCategory": "ಕೆಲಸದ ಪ್ರಕಾರ ಸೇರಿಸಿ",
       "templateNameLabel": "ಸಿಬ್ಬಂದಿ ಏನು ಮಾಡಬೇಕು?",
-      "templateNamePlaceholder": "e.g. Morning feed — shed A",
+      "templateNamePlaceholder": "e.g. Morning feed shed A",
       "categoryPickLabel": "ಕೆಲಸದ ಪ್ರಕಾರ",
       "categoryPickPlaceholder": "ಕೆಲಸದ ಪ್ರಕಾರ ಆಯ್ಕೆಮಾಡಿ…",
       "assigneeLabel": "ಯಾರು ಮಾಡುತ್ತಾರೆ?",
@@ -383,7 +396,9 @@
       "weekdaysPlaceholder": "e.g. 1,3,5 (Mon, Wed, Fri)",
       "graceMinutesLabel": "ಅಂತ್ಯ ಸಮಯದ ನಂತರ ಹೆಚ್ಚುವರಿ ನಿಮಿಷಗಳು",
       "graceMinutesPlaceholder": "e.g. 15",
-      "submitCreateTemplate": "ದಿನಚರಿ ಉಳಿಸಿ"
+      "submitCreateTemplate": "ದಿನಚರಿ ಉಳಿಸಿ",
+      "submitUpdateCategory": "ಕೆಲಸದ ಪ್ರಕಾರ ಉಳಿಸಿ",
+      "submitUpdateTemplate": "ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಿ"
     }
   },
   "success": {
@@ -394,7 +409,9 @@
     "employeeCreated": "ವ್ಯಕ್ತಿಯನ್ನು ಸೇರಿಸಲಾಗಿದೆ.",
     "pinUpdated": "PIN ನವೀಕರಿಸಲಾಗಿದೆ.",
     "categoryCreated": "ಕೆಲಸದ ಪ್ರಕಾರ ಸೇರಿಸಲಾಗಿದೆ.",
-    "taskTemplateCreated": "ದಿನಚರಿ ಉಳಿಸಲಾಗಿದೆ."
+    "taskTemplateCreated": "ದಿನಚರಿ ಉಳಿಸಲಾಗಿದೆ.",
+    "categoryUpdated": "ಕೆಲಸದ ಪ್ರಕಾರ ನವೀಕರಿಸಲಾಗಿದೆ.",
+    "taskTemplateUpdated": "ದಿನಚರಿ ನವೀಕರಿಸಲಾಗಿದೆ."
   },
   "errors": {
     "auth": {
@@ -432,7 +449,15 @@
       "taskNotAssignedToYou": "ಈ ಕಾರ್ಯವನ್ನು ನಿಮಗೆ ನಿಯೋಜಿಸಲಾಗಿಲ್ಲ.",
       "taskNotFound": "ಕಾರ್ಯ ಕಂಡುಬಂದಿಲ್ಲ.",
       "cannotCompleteTaskStatus": "ಈ ಕಾರ್ಯವು ಈಗಿನ ಸ್ಥಿತಿಯಲ್ಲಿ ಪೂರ್ಣಗೊಳಿಸಲಾಗುವುದಿಲ್ಲ.",
-      "cannotVerifyTaskStatus": "ಪೂರ್ಣಗೊಂಡ ಕಾರ್ಯಗಳನ್ನು ಮಾತ್ರ ಪರಿಶೀಲಿಸಬಹುದು."
+      "cannotVerifyTaskStatus": "ಪೂರ್ಣಗೊಂಡ ಕಾರ್ಯಗಳನ್ನು ಮಾತ್ರ ಪರಿಶೀಲಿಸಬಹುದು.",
+      "failedDeleteCategory": "ಕೆಲಸದ ಪ್ರಕಾರ ಅಳಿಸಲು ವಿಫಲ",
+      "failedDeleteTemplate": "ದಿನಚರಿ ಅಳಿಸಲು ವಿಫಲ",
+      "failedDeleteTask": "ಕಾರ್ಯ ಅಳಿಸಲು ವಿಫಲ",
+      "failedDeleteGeneric": "ಅಳಿಸುವಿಕೆ ವಿಫಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "categoryNotFound": "ಕೆಲಸದ ಪ್ರಕಾರ ಕಂಡುಬಂದಿಲ್ಲ.",
+      "templateNotFound": "ದಿನಚರಿ ಕಂಡುಬಂದಿಲ್ಲ.",
+      "failedUpdateCategory": "ಕೆಲಸದ ಪ್ರಕಾರ ನವೀಕರಿಸಲು ವಿಫಲ",
+      "failedUpdateTemplate": "ದಿನಚರಿ ನವೀಕರಿಸಲು ವಿಫಲ"
     },
     "proof": {
       "notAssigned": "ಈ ಕಾರ್ಯವನ್ನು ನಿಮಗೆ ನಿಯೋಜಿಸಲಾಗಿಲ್ಲ.",
@@ -453,7 +478,7 @@
       "invalidUpload": "ಅಮಾನ್ಯ ಅಪ್‌ಲೋಡ್.",
       "videoRequired": "ವೀಡಿಯೊ ರೆಕಾರ್ಡಿಂಗ್ ಅಗತ್ಯ.",
       "cameraFailed": "ಕ್ಯಾಮೆರಾ ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಅನುಮತಿಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
-      "taskAlreadyDone": "ಈ ಕಾರ್ಯ ಈಗಾಗಲೇ ಪೂರ್ಣವಾಗಿದೆ — ಪುರಾವೆಯನ್ನು ಬದಲಾಯಿಸಲಾಗುವುದಿಲ್ಲ."
+      "taskAlreadyDone": "ಈ ಕಾರ್ಯ ಈಗಾಗಲೇ ಪೂರ್ಣವಾಗಿದೆ ಪುರಾವೆಯನ್ನು ಬದಲಾಯಿಸಲಾಗುವುದಿಲ್ಲ."
     }
   },
   "status": {

@@ -10,7 +10,7 @@
   - Soft accent yellow for progress / highlights
 */
 
-/* Light — Figma default (forest CTA + cream label) */
+/* Light Figma default (forest CTA + cream label) */
 :root {
   --background: 40 38% 93%;
   --foreground: 153 39% 18%;
@@ -51,7 +51,7 @@
   --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Dark — same forest CTAs; cream text on primary (never green-on-green) */
+/* Dark same forest CTAs; cream text on primary (never green-on-green) */
 .dark {
   --background: 153 28% 7%;
   --foreground: 42 40% 96%;
@@ -172,7 +172,7 @@ h3,
   letter-spacing: -0.02em;
 }
 
-/* Do not force a { color: inherit } — it fights Button-as-Link primary labels */
+/* Do not force a { color: inherit } it fights Button-as-Link primary labels */
 
 ::selection {
   background: hsl(var(--primary) / 0.22);
@@ -269,7 +269,7 @@ h3,
   color: #fffdf7;
 }
 
-/* Soft primary wash — never solid primary (avoids green-on-green with text-primary) */
+/* Soft primary wash never solid primary (avoids green-on-green with text-primary) */
 .bg-primary-soft {
   background-color: hsl(var(--primary) / 0.12);
 }

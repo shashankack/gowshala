@@ -22,6 +22,8 @@
     "activate": "सक्रिय करें",
     "deactivate": "निष्क्रिय करें",
     "archive": "संग्रहित करें",
+    "delete": "हटाएँ",
+    "deleting": "हटाया जा रहा है…",
     "start": "शुरू",
     "complete": "पूरा",
     "skipForNow": "अभी छोड़ें",
@@ -29,7 +31,8 @@
     "theme": "थीम",
     "language": "भाषा",
     "completed": "पूरा",
-    "problems": "और"
+    "problems": "और",
+    "edit": "संपादित करें"
   },
   "locale": {
     "en": "English",
@@ -43,7 +46,7 @@
     "locations": "शेड",
     "employees": "लोग",
     "cows": "झुंड",
-    "employeeToday": "आज — कर्मचारी",
+    "employeeToday": "आज कर्मचारी",
     "operations": "संचालन",
     "milk": "दूध",
     "finance": "वित्त",
@@ -59,7 +62,7 @@
   },
   "home": {
     "tagline": "आपकी गौशाला। हर दिन दिखे।",
-    "guestSubtitle": "अच्छा दिन देखभाल से शुरू होता है — कार्य, दूध और मंज़ूरी।",
+    "guestSubtitle": "अच्छा दिन देखभाल से शुरू होता है कार्य, दूध और मंज़ूरी।",
     "welcomeBack": "वापस स्वागत है, {{displayName}}।",
     "heroLine1": "आपकी गौशाला।",
     "heroLine2": "हर दिन दिखे।",
@@ -74,8 +77,8 @@
     "sectionEmployeeEyebrow": "कर्मचारी",
     "sectionEmployeeTitlePin": "कर्मचारी लॉगिन",
     "sectionEmployeeTitlePhoneRequired": "फ़ोन ज़रूरी",
-    "sectionEmployeeBlockedBody": "कर्मचारी साइन-इन सिर्फ़ असली मोबाइल पर — डेस्कटॉप या ब्राउज़र डिवाइस मोड पर नहीं।",
-    "devBypassBanner": "DEV बायपास चालू — डेस्कटॉप पर कर्मचारी लॉगिन",
+    "sectionEmployeeBlockedBody": "कर्मचारी साइन-इन सिर्फ़ असली मोबाइल पर डेस्कटॉप या ब्राउज़र डिवाइस मोड पर नहीं।",
+    "devBypassBanner": "DEV बायपास चालू डेस्कटॉप पर कर्मचारी लॉगिन",
     "emailLabel": "ईमेल",
     "emailPlaceholder": "e.g. admin@gowshala.local",
     "passwordLabel": "पासवर्ड",
@@ -106,14 +109,14 @@
     "attentionEmptyTitle": "कुछ ज़रूरी नहीं",
     "attentionEmptyHint": "अभी कोई बाकी या अभी-करें कार्य नहीं।",
     "proofsHeading": "आज के सबूत ({{count}})",
-    "proofsHint": "पुष्टि किए लाइव वीडियो — देखने और सत्यापित करने के लिए खोलें।",
+    "proofsHint": "पुष्टि किए लाइव वीडियो देखने और सत्यापित करने के लिए खोलें।",
     "proofsEmptyTitle": "अभी कोई सबूत नहीं",
     "proofsEmptyHint": "स्टाफ़ लाइव सबूत अपलोड करे तो यहाँ दिखेगा।",
     "awaitingVerifyHeading": "सत्यापन बाकी ({{count}})",
-    "awaitingVerifySummary": "{{count}} पूरे — समीक्षा के लिए टैप करें",
+    "awaitingVerifySummary": "{{count}} पूरे समीक्षा के लिए टैप करें",
     "awaitingVerifyEmpty": "सत्यापन के लिए कुछ नहीं।",
     "completedHeading": "पूरे ({{count}})",
-    "completedSummary": "आज {{count}} पूरे — समीक्षा के लिए टैप करें",
+    "completedSummary": "आज {{count}} पूरे समीक्षा के लिए टैप करें",
     "completedEmpty": "अभी कोई पूरा कार्य नहीं।",
     "upcomingHeading": "आगामी ({{count}})",
     "upcomingSummary": "आज बाद में {{count}}",
@@ -131,11 +134,11 @@
     "dashboard": {
       "eyebrow": "फार्म",
       "title": "आपका फार्म",
-      "description": "नमस्ते {{displayName}} — लोग, पशु और रोज़ का काम संभालें।",
+      "description": "नमस्ते {{displayName}} लोग, पशु और रोज़ का काम संभालें।",
       "setupTitle": "कुछ चीज़ें अभी सेट करनी बाकी हैं",
       "setupHint": "लोग, शेड और झुंड जोड़ें, फिर दैनिक दिनचर्या बनाएँ ताकि स्टाफ़ को पता रहे क्या करना है।",
       "actionOpsTitle": "संचालन",
-      "actionOpsHint": "आज का बोर्ड — बाकी काम, सबूत और सत्यापन।",
+      "actionOpsHint": "आज का बोर्ड बाकी काम, सबूत और सत्यापन।",
       "actionOpsCount": "लाइव बोर्ड",
       "actionMilkTitle": "दूध",
       "actionMilkHint": "दुहाई सत्र खोलें और प्रति गाय लीटर दर्ज करें।",
@@ -172,11 +175,11 @@
       "addGroupHeading": "समूह जोड़ें",
       "herdHeading": "झुंड ({{count}})",
       "emptyGroupsTitle": "अभी कोई समूह नहीं",
-      "emptyGroupsHint": "वैकल्पिक — बाद में गायों को जोड़ने के लिए दूध देने वाली या सूखी जैसे समूह बनाएँ।",
+      "emptyGroupsHint": "वैकल्पिक बाद में गायों को जोड़ने के लिए दूध देने वाली या सूखी जैसे समूह बनाएँ।",
       "emptyHerdTitle": "झुंड खाली है",
-      "emptyHerdHint": "ऊपर गाय जोड़ें — शुरू करने के लिए फार्म ID और नाम काफी हैं।",
+      "emptyHerdHint": "ऊपर गाय जोड़ें शुरू करने के लिए फार्म ID और नाम काफी हैं।",
       "cowMeta": "टैग {{tag}} · {{breed}} · {{location}} · {{status}}",
-      "breedUnknown": "नस्ल — उपलब्ध नहीं",
+      "breedUnknown": "नस्ल उपलब्ध नहीं",
       "noLocation": "कोई स्थान नहीं"
     },
     "employees": {
@@ -186,7 +189,7 @@
       "addEmployeeHeading": "व्यक्ति जोड़ें",
       "listHeading": "सभी ({{count}})",
       "emptyTitle": "अभी कोई स्टाफ़ नहीं",
-      "emptyHint": "ऊपर कोड और PIN के साथ किसी को जोड़ें — वे फ़ोन ऐप पर साइन इन कर सकते हैं।"
+      "emptyHint": "ऊपर कोड और PIN के साथ किसी को जोड़ें वे फ़ोन ऐप पर साइन इन कर सकते हैं।"
     },
     "locations": {
       "eyebrow": "फार्म",
@@ -195,7 +198,7 @@
       "addLocationHeading": "शेड जोड़ें",
       "listHeading": "सभी शेड ({{count}})",
       "emptyTitle": "अभी कोई शेड नहीं",
-      "emptyHint": "ऊपर एक जोड़ें — जैसे मुख्य गाय शेड — ताकि बाद में गाय रख सकें।"
+      "emptyHint": "ऊपर एक जोड़ें जैसे मुख्य गाय शेड ताकि बाद में गाय रख सकें।"
     },
     "tasks": {
       "eyebrow": "फार्म",
@@ -204,7 +207,7 @@
       "generateButton": "इस हफ़्ते का काम शेड्यूल करें",
       "generatedBanner": "हफ़्ते के लिए {{count}} कार्य जोड़े गए। पहले से तय काम वैसे ही रखे गए।",
       "setupHeading": "सेटअप",
-      "setupHint": "काम के प्रकार और दिनचर्या अलग डायलॉग में जोड़ें — पेज समीक्षा के लिए रखें।",
+      "setupHint": "काम के प्रकार और दिनचर्या अलग डायलॉग में जोड़ें पेज समीक्षा के लिए रखें।",
       "addCategoryButton": "काम का प्रकार जोड़ें",
       "addTemplateButton": "नई दिनचर्या",
       "addCategoryHeading": "काम के प्रकार",
@@ -213,9 +216,9 @@
       "templatesHeading": "दिनचर्या ({{count}})",
       "todayHeading": "आज की सूची ({{farmDate}}) · {{count}}",
       "todayOpenSummary": "{{open}} खुले · {{completed}} पूरे",
-      "allCaughtUp": "अभी कुछ खुला नहीं — पूरे काम नीचे हैं।",
+      "allCaughtUp": "अभी कुछ खुला नहीं पूरे काम नीचे हैं।",
       "completedHeading": "पूरे ({{count}})",
-      "completedSummary": "{{count}} पूरे — सबूत देखने के लिए टैप करें",
+      "completedSummary": "{{count}} पूरे सबूत देखने के लिए टैप करें",
       "completedEmpty": "आज अभी कोई पूरा कार्य नहीं।",
       "viewTask": "देखें",
       "proofPending": "लाइव सबूत अभी अपलोड नहीं हुआ",
@@ -223,7 +226,7 @@
       "noInstructions": "इस कार्य पर कोई निर्देश नहीं।",
       "noProofRequired": "वीडियो सबूत ज़रूरी नहीं।",
       "emptyCategoriesTitle": "अभी कोई काम का प्रकार नहीं",
-      "emptyCategoriesHint": "एक जोड़ें — जैसे दुहाई या चारा — फिर दिनचर्या बनाएँ।",
+      "emptyCategoriesHint": "एक जोड़ें जैसे दुहाई या चारा फिर दिनचर्या बनाएँ।",
       "emptyTemplatePrereqTitle": "लगभग तैयार",
       "emptyTemplatePrereqBoth": "पहले एक काम का प्रकार और कम से कम एक व्यक्ति जोड़ें।",
       "emptyTemplatePrereqCategory": "पहले एक काम का प्रकार जोड़ें।",
@@ -232,7 +235,17 @@
       "emptyTemplatesHint": "दिनचर्या बनाएँ, फिर इस हफ़्ते का काम शेड्यूल करें।",
       "emptyTodayTitle": "आज कुछ तय नहीं",
       "emptyTodayHint": "दिनचर्या बनाएँ, फिर \"इस हफ़्ते का काम शेड्यूल करें\" दबाएँ।",
-      "templateMeta": "{{categoryName}} · {{status}}"
+      "templateMeta": "{{categoryName}} · {{status}}",
+      "confirmDeleteCategory": "काम का प्रकार “{{name}}” और इसके सभी दिनचर्या/कार्य स्थायी रूप से हटाएँ? यह वापस नहीं होगा।",
+      "confirmDeleteTemplate": "दिनचर्या “{{name}}” और इससे बने सभी शेड्यूल किए गए कार्य स्थायी रूप से हटाएँ? यह वापस नहीं होगा।",
+      "confirmDeleteTask": "आज का कार्य “{{name}}” स्थायी रूप से हटाएँ? यह वापस नहीं होगा।",
+      "deleteTaskButton": "यह कार्य हटाएँ",
+      "deletedCategoryBanner": "काम का प्रकार हटा दिया गया।",
+      "deletedTemplateBanner": "दिनचर्या हटा दी गई।",
+      "deletedTaskBanner": "कार्य हटा दिया गया।",
+      "editCategoryHeading": "काम का प्रकार संपादित करें",
+      "editTemplateHeading": "दिनचर्या संपादित करें",
+      "editTemplateHint": "सेव करने पर नया वर्शन बनता है। पहले से शेड्यूल कार्य वैसे ही रहते हैं आगे लागू करने के लिए Schedule this week’s work दबाएँ।"
     }
   },
   "employee": {
@@ -241,8 +254,8 @@
       "title": "आज",
       "description": "{{displayName}} · {{farmDate}}",
       "sectionHeading": "{{title}} ({{count}})",
-      "emptySectionTitle": "{{section}} — कोई कार्य नहीं",
-      "hintOverdue": "सब ठीक — कुछ भी बाकी नहीं।",
+      "emptySectionTitle": "{{section}} कोई कार्य नहीं",
+      "hintOverdue": "सब ठीक कुछ भी बाकी नहीं।",
       "hintDueNow": "इस समय के लिए कोई कार्य नहीं। आगामी देखें।",
       "hintUpcoming": "आज बाद में कुछ नहीं। थोड़ा आराम करें।",
       "hintCompleted": "कार्य पूरा करें, वह यहाँ दिखेगा।",
@@ -252,9 +265,9 @@
       "sectionCompleted": "पूरे",
       "taskMeta": "{{categoryName}} · {{timeWindow}} · {{status}}",
       "videoProofNotice": "लाइव वीडियो सबूत ज़रूरी",
-      "proofReady": "सबूत अपलोड हो गया — देखें या पूरा करें",
+      "proofReady": "सबूत अपलोड हो गया देखें या पूरा करें",
       "viewCompleted": "देखें",
-      "completedSummary": "आज {{count}} पूरे — देखने के लिए टैप करें",
+      "completedSummary": "आज {{count}} पूरे देखने के लिए टैप करें",
       "noProofOnCompleted": "इस कार्य के लिए कोई वीडियो सबूत नहीं।",
       "greeting": "सुप्रभात, {{displayName}}",
       "subtitle": "आज का आपका काम।",
@@ -274,8 +287,8 @@
       "uploading": "अपलोड हो रहा है…",
       "recording": "रिकॉर्डिंग {{seconds}}s / {{max}}s",
       "success": "सबूत सेव हो गया। अब आप कार्य पूरा कर सकते हैं।",
-      "tooShort": "रिकॉर्डिंग जारी रखें — कम से कम {{min}} सेकंड चाहिए।",
-      "tooLong": "बहुत लंबा — अधिकतम {{max}} सेकंड। फिर कोशिश करें।",
+      "tooShort": "रिकॉर्डिंग जारी रखें कम से कम {{min}} सेकंड चाहिए।",
+      "tooLong": "बहुत लंबा अधिकतम {{max}} सेकंड। फिर कोशिश करें।",
       "completeLocked": "पूरा करने से पहले लाइव सबूत रिकॉर्ड करें और अपलोड करें।",
       "retake": "फिर से रिकॉर्ड करें",
       "retaking": "पुराना सबूत हटाया जा रहा है…"
@@ -285,9 +298,9 @@
   },
   "device": {
     "phoneOnlyTitle": "सिर्फ़ फ़ोन",
-    "desktopBlockedDefault": "कर्मचारी ऐप सिर्फ़ असली मोबाइल पर — डेस्कटॉप या ब्राउज़र डिवाइस मोड पर नहीं।",
+    "desktopBlockedDefault": "कर्मचारी ऐप सिर्फ़ असली मोबाइल पर डेस्कटॉप या ब्राउज़र डिवाइस मोड पर नहीं।",
     "desktopAccessBlocked": "डेस्कटॉप पर प्रवेश बंद",
-    "devBypassBanner": "DEV: कर्मचारी मोबाइल गेट बायपास — फ़ोन लागू करने के लिए .dev.vars में EMPLOYEE_UI_DEV_BYPASS=false करें"
+    "devBypassBanner": "DEV: कर्मचारी मोबाइल गेट बायपास फ़ोन लागू करने के लिए .dev.vars में EMPLOYEE_UI_DEV_BYPASS=false करें"
   },
   "theme": {
     "dark": "गहरा",
@@ -313,9 +326,9 @@
       "locationLabel": "स्थान",
       "groupLabel": "समूह",
       "lactationLabel": "दूध की स्थिति",
-      "lactationLactating": "दूध दे रही — दुहाई",
-      "lactationDry": "सूखी — दुहाई नहीं",
-      "lactationHeifer": "बछिया — युवा मादा",
+      "lactationLactating": "दूध दे रही दुहाई",
+      "lactationDry": "सूखी दुहाई नहीं",
+      "lactationHeifer": "बछिया युवा मादा",
       "submitAddCow": "गाय जोड़ें",
       "changeTagWas": "नया कान टैग (पहले {{tag}})",
       "changeTagNone": "नया कान टैग (अभी कोई नहीं)",
@@ -348,18 +361,18 @@
       "pinLabel": "लॉगिन PIN",
       "pinPlaceholder": "e.g. 123456",
       "roleLabel": "भूमिका",
-      "roleEmployee": "कर्मचारी — फ़ोन ऐप",
-      "roleSupervisor": "सुपरवाइज़र — काम देखें",
+      "roleEmployee": "कर्मचारी फ़ोन ऐप",
+      "roleSupervisor": "सुपरवाइज़र काम देखें",
       "submitAddEmployee": "व्यक्ति जोड़ें"
     },
     "tasks": {
       "categoryNameLabel": "काम के प्रकार का नाम",
       "categoryNamePlaceholder": "e.g. Milking",
-      "categoryCodeLabel": "छोटा लेबल (बाद में वैकल्पिक — अभी ज़रूरी)",
+      "categoryCodeLabel": "छोटा लेबल (बाद में वैकल्पिक अभी ज़रूरी)",
       "categoryCodePlaceholder": "e.g. MILKING",
       "submitAddCategory": "काम का प्रकार जोड़ें",
       "templateNameLabel": "स्टाफ़ को क्या करना है?",
-      "templateNamePlaceholder": "e.g. Morning feed — shed A",
+      "templateNamePlaceholder": "e.g. Morning feed shed A",
       "categoryPickLabel": "काम का प्रकार",
       "categoryPickPlaceholder": "काम का प्रकार चुनें…",
       "assigneeLabel": "कौन करेगा?",
@@ -383,7 +396,9 @@
       "weekdaysPlaceholder": "e.g. 1,3,5 (Mon, Wed, Fri)",
       "graceMinutesLabel": "समाप्ति के बाद अतिरिक्त मिनट",
       "graceMinutesPlaceholder": "e.g. 15",
-      "submitCreateTemplate": "दिनचर्या सेव करें"
+      "submitCreateTemplate": "दिनचर्या सेव करें",
+      "submitUpdateCategory": "काम का प्रकार सेव करें",
+      "submitUpdateTemplate": "बदलाव सेव करें"
     }
   },
   "success": {
@@ -394,7 +409,9 @@
     "employeeCreated": "व्यक्ति जोड़ा गया।",
     "pinUpdated": "PIN अपडेट।",
     "categoryCreated": "काम का प्रकार जोड़ा गया।",
-    "taskTemplateCreated": "दिनचर्या सेव हो गई।"
+    "taskTemplateCreated": "दिनचर्या सेव हो गई।",
+    "categoryUpdated": "काम का प्रकार अपडेट हुआ।",
+    "taskTemplateUpdated": "दिनचर्या अपडेट हुई।"
   },
   "errors": {
     "auth": {
@@ -429,10 +446,18 @@
       "templateFieldsRequired": "नाम, श्रेणी, जिम्मेदार, समय-सारिणी और समय खिड़की भरें।",
       "failedCreateCategory": "श्रेणी नहीं बनी",
       "failedCreateTemplate": "टेम्पलेट नहीं बना",
+      "failedDeleteCategory": "काम का प्रकार नहीं हट सका",
+      "failedDeleteTemplate": "दिनचर्या नहीं हट सकी",
+      "failedDeleteTask": "कार्य नहीं हट सका",
+      "failedDeleteGeneric": "हटाना विफल। फिर कोशिश करें।",
+      "categoryNotFound": "काम का प्रकार नहीं मिला।",
+      "templateNotFound": "दिनचर्या नहीं मिली।",
       "taskNotAssignedToYou": "यह कार्य आपको सौंपा नहीं गया है।",
       "taskNotFound": "कार्य नहीं मिला।",
       "cannotCompleteTaskStatus": "इस कार्य की अभी की स्थिति में इसे पूरा नहीं किया जा सकता।",
-      "cannotVerifyTaskStatus": "केवल पूरे कार्यों को सत्यापित किया जा सकता है।"
+      "cannotVerifyTaskStatus": "केवल पूरे कार्यों को सत्यापित किया जा सकता है।",
+      "failedUpdateCategory": "काम का प्रकार अपडेट नहीं हुआ",
+      "failedUpdateTemplate": "दिनचर्या अपडेट नहीं हुई"
     },
     "proof": {
       "notAssigned": "यह कार्य आपको सौंपा नहीं गया है।",
@@ -453,7 +478,7 @@
       "invalidUpload": "अमान्य अपलोड।",
       "videoRequired": "वीडियो रिकॉर्डिंग ज़रूरी है।",
       "cameraFailed": "कैमरा नहीं खुल सका। अनुमति जाँचें और फिर कोशिश करें।",
-      "taskAlreadyDone": "यह कार्य पहले ही पूरा हो चुका है — सबूत नहीं बदला जा सकता।"
+      "taskAlreadyDone": "यह कार्य पहले ही पूरा हो चुका है सबूत नहीं बदला जा सकता।"
     }
   },
   "status": {
