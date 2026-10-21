@@ -407,6 +407,31 @@ export async function updateTemplate(
       ...scheduleValues,
     });
   }
+
+  // New version changes occurrence keys   drop not-started upcoming slots so ensure
+  // does not leave duplicates next to the previous version’s instances.
+  if (template.isActive) {
+    await clearOpenUpcomingInstancesForTemplate(templateId);
+    await ensureUpcomingTasks(template.farmId);
+  }
+}
+
+/** Not-started (incl. overdue never started) from today onward for one routine. */
+async function clearOpenUpcomingInstancesForTemplate(templateId: string) {
+  const db = getDb();
+  const todayStart = farmLocalToUtc(farmDateKey(), "00:00").toISOString();
+  const openUpcoming = await db
+    .select({ id: taskInstances.id })
+    .from(taskInstances)
+    .where(
+      and(
+        eq(taskInstances.templateId, templateId),
+        inArray(taskInstances.status, ["SCHEDULED", "ASSIGNED", "OVERDUE"]),
+        gte(taskInstances.dueStartAt, todayStart),
+      ),
+    )
+    .all();
+  await hardDeleteTaskInstances(openUpcoming.map((row) => row.id));
 }
 
 function shouldGenerateOnDate(
@@ -483,7 +508,8 @@ export async function generateTasks(options?: { daysAhead?: number; farmId?: str
         }
         const graceUntil = new Date(dueEnd.getTime() + rule.graceMinutes * 60 * 1000);
         const scopePart = version.scopeId ?? version.scopeType;
-        const occurrenceKey = `${version.id}:${rule.id}:${dueStart.toISOString()}:${scopePart}`;
+        const dueStartIso = dueStart.toISOString();
+        const occurrenceKey = `${version.id}:${rule.id}:${dueStartIso}:${scopePart}`;
 
         const existing = await db
           .select({ id: taskInstances.id })
@@ -491,6 +517,20 @@ export async function generateTasks(options?: { daysAhead?: number; farmId?: str
           .where(eq(taskInstances.occurrenceKey, occurrenceKey))
           .get();
         if (existing) continue;
+
+        // Same routine + same slot already open under an older version   don't duplicate.
+        const existingSlot = await db
+          .select({ id: taskInstances.id })
+          .from(taskInstances)
+          .where(
+            and(
+              eq(taskInstances.templateId, template.id),
+              eq(taskInstances.dueStartAt, dueStartIso),
+              inArray(taskInstances.status, ["SCHEDULED", "ASSIGNED", "OVERDUE", "IN_PROGRESS"]),
+            ),
+          )
+          .get();
+        if (existingSlot) continue;
 
         const instanceId = crypto.randomUUID();
         const status = assigneeIds.length > 0 ? "ASSIGNED" : "SCHEDULED";
@@ -535,8 +575,63 @@ export async function generateTasks(options?: { daysAhead?: number; farmId?: str
   return { created, daysAhead: maxDaysAhead };
 }
 
+/** Drop duplicate open slots (same routine + due start), keeping the current-version row when possible. */
+async function dedupeOpenUpcomingInstances(farmId = DEFAULT_FARM_ID) {
+  const db = getDb();
+  const todayStart = farmLocalToUtc(farmDateKey(), "00:00").toISOString();
+  const open = await db
+    .select({
+      id: taskInstances.id,
+      templateId: taskInstances.templateId,
+      templateVersionId: taskInstances.templateVersionId,
+      dueStartAt: taskInstances.dueStartAt,
+      createdAt: taskInstances.createdAt,
+    })
+    .from(taskInstances)
+    .where(
+      and(
+        eq(taskInstances.farmId, farmId),
+        inArray(taskInstances.status, ["SCHEDULED", "ASSIGNED", "OVERDUE"]),
+        gte(taskInstances.dueStartAt, todayStart),
+      ),
+    )
+    .all();
+
+  if (open.length < 2) return;
+
+  const templates = await db
+    .select({ id: taskTemplates.id, currentVersionId: taskTemplates.currentVersionId })
+    .from(taskTemplates)
+    .where(eq(taskTemplates.farmId, farmId))
+    .all();
+  const currentByTemplate = new Map(templates.map((t) => [t.id, t.currentVersionId]));
+
+  const groups = new Map<string, typeof open>();
+  for (const row of open) {
+    const key = `${row.templateId}:${row.dueStartAt}`;
+    const list = groups.get(key) ?? [];
+    list.push(row);
+    groups.set(key, list);
+  }
+
+  const toDelete: string[] = [];
+  for (const rows of groups.values()) {
+    if (rows.length < 2) continue;
+    const currentVersionId = currentByTemplate.get(rows[0]!.templateId);
+    const keep =
+      rows.find((r) => r.templateVersionId === currentVersionId) ??
+      [...rows].sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0]!;
+    for (const row of rows) {
+      if (row.id !== keep.id) toDelete.push(row.id);
+    }
+  }
+
+  await hardDeleteTaskInstances(toDelete);
+}
+
 /** Idempotent: fill the rolling horizon for every active routine. */
 export async function ensureUpcomingTasks(farmId = DEFAULT_FARM_ID) {
+  await dedupeOpenUpcomingInstances(farmId);
   return generateTasks({ farmId });
 }
 
@@ -919,19 +1014,7 @@ export async function setTemplateActive(templateId: string, isActive: boolean) {
     .where(eq(taskTemplates.id, templateId));
 
   if (!isActive) {
-    const todayStart = farmLocalToUtc(farmDateKey(), "00:00").toISOString();
-    const openFuture = await db
-      .select({ id: taskInstances.id })
-      .from(taskInstances)
-      .where(
-        and(
-          eq(taskInstances.templateId, templateId),
-          inArray(taskInstances.status, ["SCHEDULED", "ASSIGNED"]),
-          gte(taskInstances.dueStartAt, todayStart),
-        ),
-      )
-      .all();
-    await hardDeleteTaskInstances(openFuture.map((row) => row.id));
+    await clearOpenUpcomingInstancesForTemplate(templateId);
     return;
   }
 

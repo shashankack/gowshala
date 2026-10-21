@@ -737,7 +737,7 @@ Morning Milking
 
 438721  Gauri     7.2 L
 438729  Radha     6.8 L
-438731  Lakshmi   —
+438731  Lakshmi    
 ```
 
 Employee selects cow:

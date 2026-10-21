@@ -28,7 +28,7 @@
     "start": "Start",
     "complete": "Complete",
     "skipForNow": "Skip for now",
-    "notAvailable": "—",
+    "notAvailable": " ",
     "theme": "Theme",
     "language": "Language",
     "completed": "Done",
@@ -206,8 +206,8 @@
       "description": "Define routines, turn them on, and staff see today’s list automatically.",
       "generateButton": "Schedule this week’s work",
       "generatedBanner": "Added {{count}} tasks for the week. Work that was already scheduled was left as-is.",
-      "activatedBanner": "Routine activated — today’s work will show for assigned staff.",
-      "deactivatedBanner": "Routine turned off — future open tasks from it were cleared.",
+      "activatedBanner": "Routine activated   today’s work will show for assigned staff.",
+      "deactivatedBanner": "Routine turned off   future open tasks from it were cleared.",
       "setupHeading": "Setup",
       "setupHint": "Add work types and routines, then Activate. Active routines fill Today automatically.",
       "addCategoryButton": "Add work type",
@@ -239,7 +239,7 @@
       "emptyTemplatesTitle": "No routines yet",
       "emptyTemplatesHint": "Create a routine and Activate it so staff see today’s work.",
       "emptyTodayTitle": "Nothing scheduled today",
-      "emptyTodayHint": "Activate a routine (or create one) — tasks appear here automatically.",
+      "emptyTodayHint": "Activate a routine (or create one)   tasks appear here automatically.",
       "templateMeta": "{{categoryName}} · {{status}}",
       "templateMetaActive": "{{categoryName}} · {{status}} · {{weeks}} week(s) ahead",
       "confirmDeleteCategory": "Permanently delete work type “{{name}}” and every routine/task under it? This cannot be undone.",
@@ -445,7 +445,7 @@
       "COMPLETED": "Completed"
     },
     "boardProgress": "{{recorded}} / {{total}} recorded · {{litres}} L",
-    "notRecorded": "—",
+    "notRecorded": " ",
     "sessionClosedHint": "This session is closed. Reopen it to change entries."
   },
   "proof": {
