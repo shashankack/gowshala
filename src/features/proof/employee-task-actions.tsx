@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { PendingButton } from "@/components/ui/pending-button";
 import { Modal } from "@/components/ui/modal";
 import { LiveProofRecorder } from "@/features/proof/live-recorder";
 import { completeTaskAction, startTaskAction } from "@/features/tasks/actions";
@@ -92,9 +93,9 @@ export function EmployeeTaskActions({
         {canStart ? (
           <form action={startTaskAction}>
             <input type="hidden" name="taskId" value={taskId} />
-            <Button type="submit" size="sm">
+            <PendingButton type="submit" size="sm" pendingLabel={t("common.saving")}>
               {t("common.start")}
-            </Button>
+            </PendingButton>
           </form>
         ) : null}
 
@@ -124,9 +125,9 @@ export function EmployeeTaskActions({
         {canComplete ? (
           <form action={completeTaskAction}>
             <input type="hidden" name="taskId" value={taskId} />
-            <Button type="submit" size="sm" variant="secondary">
+            <PendingButton type="submit" size="sm" variant="secondary" pendingLabel={t("common.saving")}>
               {t("common.complete")}
-            </Button>
+            </PendingButton>
           </form>
         ) : canCompleteStatus ? (
           <Button type="button" size="sm" variant="secondary" disabled>

@@ -35,6 +35,12 @@ const templateFormSchema = z.object({
   horizonWeeks: z.number().int().min(1).max(8).default(1),
 });
 
+function clockHm(value: FormDataEntryValue | null) {
+  const raw = String(value ?? "");
+  const match = raw.match(/^(\d{2}:\d{2})/);
+  return match ? match[1] : raw;
+}
+
 function parseTemplateForm(formData: FormData) {
   const weekdaysRaw = String(formData.get("weekdays") ?? "")
     .split(",")
@@ -50,8 +56,8 @@ function parseTemplateForm(formData: FormData) {
     assigneeId: formData.get("assigneeId"),
     proofType: formData.get("proofType") || "NONE",
     scheduleType: formData.get("scheduleType"),
-    windowStart: formData.get("windowStart"),
-    windowEnd: formData.get("windowEnd"),
+    windowStart: clockHm(formData.get("windowStart")),
+    windowEnd: clockHm(formData.get("windowEnd")),
     intervalDays: formData.get("intervalDays")
       ? Number(formData.get("intervalDays"))
       : undefined,

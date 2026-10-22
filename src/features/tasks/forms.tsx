@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect } from "react";
+import { Loader2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -32,10 +33,10 @@ export function CategoryForm({
   );
 
   useEffect(() => {
-    if (state.success) onSuccess?.();
-    // Close once after a successful save; ignore unstable callback identity.
+    if (state.success && !pending) onSuccess?.();
+    // Close after the action fully settles so the form isn't torn down mid-transition.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state.success]);
+  }, [state.success, pending]);
 
   return (
     <form action={action} className="grid gap-3 sm:grid-cols-2">
@@ -63,6 +64,7 @@ export function CategoryForm({
       {state.error ? <p className="text-sm text-destructive sm:col-span-2">{state.error}</p> : null}
       {state.success ? <p className="text-sm text-muted-foreground sm:col-span-2">{state.success}</p> : null}
       <Button type="submit" disabled={pending} className="sm:col-span-2">
+        {pending ? <Loader2 className="size-4 animate-spin" /> : null}
         {pending
           ? t("common.saving")
           : isEdit
@@ -112,10 +114,10 @@ export function TemplateForm({
   );
 
   useEffect(() => {
-    if (state.success) onSuccess?.();
-    // Close once after a successful save; ignore unstable callback identity.
+    if (state.success && !pending) onSuccess?.();
+    // Close after the action fully settles so the form isn't torn down mid-transition.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state.success]);
+  }, [state.success, pending]);
 
   return (
     <form action={action} className="grid gap-3 sm:grid-cols-2">
@@ -271,6 +273,7 @@ export function TemplateForm({
       {state.error ? <p className="text-sm text-destructive sm:col-span-2">{state.error}</p> : null}
       {state.success ? <p className="text-sm text-muted-foreground sm:col-span-2">{state.success}</p> : null}
       <Button type="submit" disabled={pending} className="sm:col-span-2">
+        {pending ? <Loader2 className="size-4 animate-spin" /> : null}
         {pending
           ? t("common.saving")
           : isEdit

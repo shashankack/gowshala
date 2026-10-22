@@ -14,6 +14,8 @@
     "health": "स्वास्थ्य",
     "healthCheck": "स्वास्थ्य जाँच",
     "saving": "सेव हो रहा है…",
+    "loading": "लोड हो रहा है…",
+    "retry": "फिर कोशिश करें",
     "signingIn": "साइन इन हो रहा है…",
     "checkingDevice": "डिवाइस जाँच हो रही है…",
     "active": "सक्रिय",
@@ -420,6 +422,17 @@
     "taskTemplateUpdated": "दिनचर्या अपडेट हुई।"
   },
   "errors": {
+    "page": {
+      "eyebrow": "Gowshala",
+      "title": "कुछ गड़बड़ हो गई",
+      "description": "यह स्क्रीन रुक गई। फिर कोशिश करें, या होम पर जाएँ। आपका डेटा सेव है।",
+      "home": "होम"
+    },
+    "notFound": {
+      "eyebrow": "Gowshala",
+      "title": "पेज नहीं मिला",
+      "description": "यह रास्ता फार्म में नहीं है। लिंक जाँचें, या होम पर लौटें।"
+    },
     "auth": {
       "invalidEmailPassword": "सही ईमेल और पासवर्ड डालें।",
       "invalidEmployeePinInput": "कर्मचारी कोड/फ़ोन और 4–6 अंकों का PIN डालें।",

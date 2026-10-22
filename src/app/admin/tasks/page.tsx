@@ -63,12 +63,20 @@ export default async function TasksAdminPage({
       : params.error
         ? t("errors.tasks.failedDeleteGeneric")
         : null;
-  const [categories, templates, employees, todayRaw] = await Promise.all([
-    listCategories(),
-    listTemplatesForEditor(),
-    listAssignableEmployees(),
-    listInstancesForFarmDate(farmDate),
-  ]);
+  let categories: Awaited<ReturnType<typeof listCategories>> = [];
+  let templates: Awaited<ReturnType<typeof listTemplatesForEditor>> = [];
+  let employees: Awaited<ReturnType<typeof listAssignableEmployees>> = [];
+  let todayRaw: Awaited<ReturnType<typeof listInstancesForFarmDate>> = [];
+  try {
+    [categories, templates, employees, todayRaw] = await Promise.all([
+      listCategories(),
+      listTemplatesForEditor(),
+      listAssignableEmployees(),
+      listInstancesForFarmDate(farmDate),
+    ]);
+  } catch {
+    /* Keep the page up; empty lists are safer than a crash. */
+  }
   const proofByTask = await listConfirmedProofIdsByTaskIds(todayRaw.map((task) => task.id));
 
   const todayTasks: AdminTodayTask[] = todayRaw.map((task) => ({

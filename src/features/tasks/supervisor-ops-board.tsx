@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import { EmptyState } from "@/components/layout/empty-state";
 import { Panel } from "@/components/layout/page-shell";
 import { Button } from "@/components/ui/button";
+import { PendingButton } from "@/components/ui/pending-button";
 import { Modal } from "@/components/ui/modal";
 import { verifyTaskAction } from "@/features/tasks/actions";
 import { useT } from "@/i18n/locale-provider";
@@ -139,9 +140,9 @@ function OpsTaskRow({
           {showVerify ? (
             <form action={verifyTaskAction}>
               <input type="hidden" name="taskId" value={task.id} />
-              <Button type="submit" size="sm">
+              <PendingButton type="submit" size="sm" pendingLabel={t("common.saving")}>
                 {t("supervisor.verifyWork")}
-              </Button>
+              </PendingButton>
             </form>
           ) : null}
         </div>

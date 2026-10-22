@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import { EmptyState } from "@/components/layout/empty-state";
 import { Panel } from "@/components/layout/page-shell";
 import { Button } from "@/components/ui/button";
+import { PendingButton } from "@/components/ui/pending-button";
 import { Modal } from "@/components/ui/modal";
 import {
   deleteCategoryAction,
@@ -74,6 +75,7 @@ function DeleteButton({
   value: string;
   iconOnly?: boolean;
 }) {
+  const t = useT();
   return (
     <form
       action={action}
@@ -82,12 +84,13 @@ function DeleteButton({
       }}
     >
       <input type="hidden" name={name} value={value} />
-      <Button
+      <PendingButton
         type="submit"
         size={iconOnly ? "icon" : "sm"}
         variant="outline"
         aria-label={label}
         title={label}
+        pendingLabel={iconOnly ? null : t("common.deleting")}
         className={cn(
           "border-destructive/40 text-destructive hover:bg-destructive/10 hover:text-destructive",
           iconOnly && "size-7 rounded-md",
@@ -95,7 +98,7 @@ function DeleteButton({
       >
         <Trash2 className="size-3.5" />
         {iconOnly ? null : label}
-      </Button>
+      </PendingButton>
     </form>
   );
 }
@@ -375,13 +378,14 @@ export function AdminTasksWorkspace({
                       name="isActive"
                       value={template.isActive ? "0" : "1"}
                     />
-                    <Button
+                    <PendingButton
                       type="submit"
                       size="sm"
                       variant={template.isActive ? "secondary" : "default"}
+                      pendingLabel={t("common.saving")}
                     >
                       {template.isActive ? t("common.deactivate") : t("common.activate")}
-                    </Button>
+                    </PendingButton>
                   </form>
                   <Button
                     type="button"

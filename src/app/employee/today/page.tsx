@@ -62,7 +62,12 @@ export default async function EmployeeTodayPage({
   const t = await getTranslator();
   const params = searchParams ? await searchParams : {};
   const farmDate = farmDateKey();
-  const tasks = await listTasksForUser(user.id, farmDate);
+  let tasks: Awaited<ReturnType<typeof listTasksForUser>> = [];
+  try {
+    tasks = await listTasksForUser(user.id, farmDate);
+  } catch {
+    tasks = [];
+  }
   const raw = bucketTasks(tasks);
   const buckets = {
     overdue: await withProofIds(raw.overdue, user.id),

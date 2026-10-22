@@ -1,4 +1,4 @@
-import { and, asc, eq, gte, inArray } from "drizzle-orm";
+import { and, asc, eq, gte, inArray, lte } from "drizzle-orm";
 
 import { getDb } from "@/db/client";
 import {
@@ -223,6 +223,12 @@ export async function createTemplate(input: {
     isActive: true,
   });
 
+  try {
+    await generateTasks({ farmId, templateId });
+  } catch {
+    /* Today's list will fill the gap on next load */
+  }
+
   return templateId;
 }
 
@@ -412,7 +418,11 @@ export async function updateTemplate(
   // does not leave duplicates next to the previous version’s instances.
   if (template.isActive) {
     await clearOpenUpcomingInstancesForTemplate(templateId);
-    await ensureUpcomingTasks(template.farmId);
+    try {
+      await generateTasks({ farmId: template.farmId, templateId });
+    } catch {
+      /* Today's list will fill the gap on next load */
+    }
   }
 }
 
@@ -458,7 +468,11 @@ function shouldGenerateOnDate(
   return false;
 }
 
-export async function generateTasks(options?: { daysAhead?: number; farmId?: string }) {
+export async function generateTasks(options?: {
+  daysAhead?: number;
+  farmId?: string;
+  templateId?: string;
+}) {
   const db = getDb();
   const farmId = options?.farmId ?? DEFAULT_FARM_ID;
   const today = farmDateKey();
@@ -468,7 +482,15 @@ export async function generateTasks(options?: { daysAhead?: number; farmId?: str
   const templates = await db
     .select()
     .from(taskTemplates)
-    .where(and(eq(taskTemplates.farmId, farmId), eq(taskTemplates.isActive, true)))
+    .where(
+      options?.templateId
+        ? and(
+            eq(taskTemplates.farmId, farmId),
+            eq(taskTemplates.id, options.templateId),
+            eq(taskTemplates.isActive, true),
+          )
+        : and(eq(taskTemplates.farmId, farmId), eq(taskTemplates.isActive, true)),
+    )
     .all();
 
   let created = 0;
@@ -486,6 +508,7 @@ export async function generateTasks(options?: { daysAhead?: number; farmId?: str
     const daysAhead = fallbackDaysAhead ?? horizonDaysAhead(template.horizonWeeks);
     maxDaysAhead = Math.max(maxDaysAhead, daysAhead);
     const dateKeys = listFarmDateKeys(today, daysAhead);
+    if (dateKeys.length === 0) continue;
 
     const rules = await db
       .select()
@@ -494,6 +517,33 @@ export async function generateTasks(options?: { daysAhead?: number; farmId?: str
       .all();
 
     const assigneeIds = await resolveAssignees(version.assigneeType, version.assigneeId);
+
+    const rangeStart = farmLocalToUtc(dateKeys[0]!, "00:00").toISOString();
+    const rangeEnd = farmLocalToUtc(dateKeys[dateKeys.length - 1]!, "23:59").toISOString();
+    const existingRows = await db
+      .select({
+        occurrenceKey: taskInstances.occurrenceKey,
+        dueStartAt: taskInstances.dueStartAt,
+        status: taskInstances.status,
+      })
+      .from(taskInstances)
+      .where(
+        and(
+          eq(taskInstances.templateId, template.id),
+          gte(taskInstances.dueStartAt, rangeStart),
+          lte(taskInstances.dueStartAt, rangeEnd),
+        ),
+      )
+      .all();
+
+    const existingKeys = new Set(existingRows.map((row) => row.occurrenceKey));
+    const openSlots = new Set(
+      existingRows
+        .filter((row) =>
+          ["SCHEDULED", "ASSIGNED", "OVERDUE", "IN_PROGRESS"].includes(row.status),
+        )
+        .map((row) => row.dueStartAt),
+    );
 
     for (const rule of rules) {
       if (!rule.windowStart || !rule.windowEnd) continue;
@@ -511,26 +561,7 @@ export async function generateTasks(options?: { daysAhead?: number; farmId?: str
         const dueStartIso = dueStart.toISOString();
         const occurrenceKey = `${version.id}:${rule.id}:${dueStartIso}:${scopePart}`;
 
-        const existing = await db
-          .select({ id: taskInstances.id })
-          .from(taskInstances)
-          .where(eq(taskInstances.occurrenceKey, occurrenceKey))
-          .get();
-        if (existing) continue;
-
-        // Same routine + same slot already open under an older version   don't duplicate.
-        const existingSlot = await db
-          .select({ id: taskInstances.id })
-          .from(taskInstances)
-          .where(
-            and(
-              eq(taskInstances.templateId, template.id),
-              eq(taskInstances.dueStartAt, dueStartIso),
-              inArray(taskInstances.status, ["SCHEDULED", "ASSIGNED", "OVERDUE", "IN_PROGRESS"]),
-            ),
-          )
-          .get();
-        if (existingSlot) continue;
+        if (existingKeys.has(occurrenceKey) || openSlots.has(dueStartIso)) continue;
 
         const instanceId = crypto.randomUUID();
         const status = assigneeIds.length > 0 ? "ASSIGNED" : "SCHEDULED";
@@ -551,7 +582,7 @@ export async function generateTasks(options?: { daysAhead?: number; farmId?: str
           quantityRequired: version.quantityRequired,
           quantityUnit: version.quantityUnit,
           status,
-          dueStartAt: dueStart.toISOString(),
+          dueStartAt: dueStartIso,
           dueEndAt: dueEnd.toISOString(),
           graceUntilAt: graceUntil.toISOString(),
           locationId: version.scopeType === "LOCATION" ? version.scopeId : null,
@@ -567,6 +598,8 @@ export async function generateTasks(options?: { daysAhead?: number; farmId?: str
           });
         }
 
+        existingKeys.add(occurrenceKey);
+        openSlots.add(dueStartIso);
         created += 1;
       }
     }
@@ -629,10 +662,14 @@ async function dedupeOpenUpcomingInstances(farmId = DEFAULT_FARM_ID) {
   await hardDeleteTaskInstances(toDelete);
 }
 
-/** Idempotent: fill the rolling horizon for every active routine. */
+/** Cheap safety net on page load: fill only today's missing slots. */
 export async function ensureUpcomingTasks(farmId = DEFAULT_FARM_ID) {
-  await dedupeOpenUpcomingInstances(farmId);
-  return generateTasks({ farmId });
+  try {
+    await dedupeOpenUpcomingInstances(farmId);
+    return await generateTasks({ farmId, daysAhead: 0 });
+  } catch {
+    return { created: 0, daysAhead: 0 };
+  }
 }
 
 export async function reconcileOverdue(farmId = DEFAULT_FARM_ID) {
@@ -1018,5 +1055,9 @@ export async function setTemplateActive(templateId: string, isActive: boolean) {
     return;
   }
 
-  await ensureUpcomingTasks(template.farmId);
+  try {
+    await generateTasks({ farmId: template.farmId, templateId });
+  } catch {
+    /* Today's list will fill the gap on next load */
+  }
 }

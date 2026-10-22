@@ -14,6 +14,8 @@
     "health": "Health",
     "healthCheck": "Health check",
     "saving": "Saving…",
+    "loading": "Loading…",
+    "retry": "Try again",
     "signingIn": "Signing in…",
     "checkingDevice": "Checking device…",
     "active": "Active",
@@ -628,6 +630,17 @@
     "expensePresetCreated": "Expense option added."
   },
   "errors": {
+    "page": {
+      "eyebrow": "Gowshala",
+      "title": "Something went wrong",
+      "description": "This screen hit a snag. Try again, or go back home. Your data is still saved.",
+      "home": "Home"
+    },
+    "notFound": {
+      "eyebrow": "Gowshala",
+      "title": "Page not found",
+      "description": "That path isn’t in the farm. Check the link, or return to the home screen."
+    },
     "auth": {
       "invalidEmailPassword": "Enter a valid email and password.",
       "invalidEmployeePinInput": "Enter employee code/phone and a 4–6 digit PIN.",

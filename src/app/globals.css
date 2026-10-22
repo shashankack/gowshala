@@ -20,6 +20,7 @@
   --popover-foreground: 153 39% 18%;
   /* Primary CTA always forest + cream text (both themes) */
   --primary: 153 39% 21%;
+  --primary-fill: 153 39% 21%;
   --primary-foreground: 42 100% 97%;
   --secondary: 40 24% 90%;
   --secondary-foreground: 153 30% 20%;
@@ -59,7 +60,9 @@
   --card-foreground: 42 40% 96%;
   --popover: 153 22% 11%;
   --popover-foreground: 42 40% 96%;
-  --primary: 153 36% 34%;
+  /* Lighter sage for labels/icons on dark surfaces */
+  --primary: 153 42% 64%;
+  --primary-fill: 153 32% 28%;
   --primary-foreground: 42 100% 97%;
   --secondary: 153 16% 16%;
   --secondary-foreground: 42 30% 94%;
@@ -287,7 +290,7 @@ h3,
 :is(button, a).bg-primary:focus-visible,
 :is(button, a).bg-primary:active,
 :is(button, a).bg-primary:visited {
-  background-color: hsl(var(--primary)) !important;
+  background-color: hsl(var(--primary-fill)) !important;
   color: #fffdf7 !important;
 }
 
