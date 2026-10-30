@@ -15,8 +15,8 @@ export function PageShell({
     width === "narrow" ? "max-w-lg" : width === "wide" ? "max-w-6xl" : "max-w-5xl";
 
   return (
-    <main className={cn("app-scene relative px-4 py-6 text-foreground sm:px-6 sm:py-8", className)}>
-      <div className={cn("relative z-10 mx-auto flex w-full flex-col gap-5 sm:gap-7", max)}>
+    <main className={cn("app-scene relative min-w-0 px-4 py-6 text-foreground sm:px-6 sm:py-8", className)}>
+      <div className={cn("relative z-10 mx-auto flex w-full min-w-0 flex-col gap-5 sm:gap-7", max)}>
         {children}
       </div>
     </main>
@@ -35,8 +35,8 @@ export function Panel({
   return (
     <section
       className={cn(
-        strong ? "glass-panel-strong" : "glass-panel",
-        "rounded-2xl p-4 sm:p-6",
+        strong ?         strong ? "glass-panel-strong" : "glass-panel",
+        "min-w-0 overflow-x-auto rounded-2xl p-4 sm:p-6",
         className,
       )}
     >
@@ -64,7 +64,7 @@ export function PageHeader({
             {eyebrow}
           </p>
         ) : null}
-        <h1 className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-[2.1rem]">
+        <h1 className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
           {title}
         </h1>
         {description ? (

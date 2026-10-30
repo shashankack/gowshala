@@ -2,13 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, type ReactNode } from "react";
-import { AlertTriangle, ClipboardList, Globe, Home, UserRound } from "lucide-react";
+import type { ReactNode } from "react";
+import { AlertTriangle, ClipboardList, Home, UserRound } from "lucide-react";
 
 import { GowshalaMark } from "@/components/worker/mark";
-import { setLocaleAction } from "@/i18n/actions";
-import { locales, type Locale } from "@/i18n/config";
-import { useLocale, useT } from "@/i18n/locale-provider";
+import { useT } from "@/i18n/locale-provider";
 import { cn } from "@/lib/utils";
 
 function isOwnerTab(pathname: string) {
@@ -31,9 +29,9 @@ export function OwnerChrome({
   const tab = isOwnerTab(pathname);
 
   return (
-    <div className="owner-app flex min-h-dvh flex-col">
+    <div className="owner-app flex h-dvh max-w-[480px] flex-col overflow-hidden">
       {tab ? <OwnerHeader farmName={farmName} /> : null}
-      {children}
+      <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto">{children}</div>
       {tab ? <OwnerNav /> : null}
     </div>
   );
@@ -41,12 +39,10 @@ export function OwnerChrome({
 
 function OwnerHeader({ farmName }: { farmName: string }) {
   const t = useT();
-  const { locale } = useLocale();
-  const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[#e0dccc] bg-[#f6f0e4]/92 pt-[env(safe-area-inset-top)] backdrop-blur">
-      <div className="mx-auto flex w-full max-w-[480px] items-center gap-3 px-5 py-3">
+    <header className="shrink-0 border-b border-[#e0dccc] bg-[#f6f0e4]/92 pt-[env(safe-area-inset-top)] backdrop-blur">
+      <div className="flex w-full items-center gap-3 px-5 py-3">
         <Link href="/admin" className="flex min-w-0 items-center gap-3">
           <GowshalaMark className="size-[34px] shrink-0" />
           <span className="min-w-0 leading-tight">
@@ -58,47 +54,13 @@ function OwnerHeader({ farmName }: { farmName: string }) {
             </span>
           </span>
         </Link>
-        <div className="ml-auto flex shrink-0 items-center gap-2">
-          <div className="relative">
-            <button
-              type="button"
-              className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#eee9df] px-3 text-sm font-medium text-[#214b3a]"
-              aria-expanded={open}
-              onClick={() => setOpen((value) => !value)}
-            >
-              <Globe className="size-4" />
-              {t(`locale.${locale}`)}
-            </button>
-            {open ? (
-              <ul className="absolute right-0 z-30 mt-2 w-36 overflow-hidden rounded-2xl border border-[#e0dccc] bg-[#fffdf7] py-1 shadow-lg">
-                {locales.map((code) => (
-                  <li key={code}>
-                    <button
-                      type="button"
-                      className={cn(
-                        "block w-full px-3 py-2 text-left text-sm",
-                        code === locale ? "bg-[#e6ecda] font-semibold text-[#214b3a]" : "text-[#214b3a]",
-                      )}
-                      onClick={() => {
-                        setOpen(false);
-                        if (code !== locale) void setLocaleAction(code as Locale);
-                      }}
-                    >
-                      {t(`locale.${code}`)}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </div>
-          <Link
-            href="/admin/settings"
-            aria-label={t("owner.settings.title")}
-            className="grid size-10 place-items-center rounded-full bg-[#eee9df] text-[#214b3a]"
-          >
-            <UserRound className="size-5" />
-          </Link>
-        </div>
+        <Link
+          href="/admin/settings"
+          aria-label={t("owner.settings.title")}
+          className="ml-auto grid size-10 shrink-0 place-items-center rounded-full bg-[#eee9df] text-[#214b3a]"
+        >
+          <UserRound className="size-5" />
+        </Link>
       </div>
     </header>
   );
@@ -109,8 +71,8 @@ export function OwnerNav() {
   const pathname = usePathname() ?? "/admin";
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-[#e0dccc] bg-[#fffdf7]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
-      <div className="mx-auto flex max-w-[480px] items-stretch px-2">
+    <nav className="shrink-0 border-t border-[#e0dccc] bg-[#fffdf7]/95 pb-[env(safe-area-inset-bottom)]">
+      <div className="flex items-stretch px-2">
         <NavLink href="/admin" label={t("owner.nav.home")} active={pathname === "/admin"}>
           <Home className="size-6" />
         </NavLink>
@@ -169,8 +131,8 @@ function CowNavIcon() {
 
 export function OwnerBackBar({ title, href = "/admin" }: { title: string; href?: string }) {
   return (
-    <header className="sticky top-0 z-30 border-b border-[#e0dccc] bg-[#f6f0e4]/92 pt-[env(safe-area-inset-top)] backdrop-blur">
-      <div className="mx-auto flex w-full max-w-[480px] items-center gap-2 px-4 py-3">
+    <header className="sticky top-0 z-20 border-b border-[#e0dccc] bg-[#f6f0e4]/92 pt-[env(safe-area-inset-top)] backdrop-blur">
+      <div className="flex w-full items-center gap-2 px-4 py-3">
         <Link
           href={href}
           className="grid size-10 place-items-center rounded-full bg-[#eee9df] text-lg text-[#214b3a]"
@@ -185,5 +147,5 @@ export function OwnerBackBar({ title, href = "/admin" }: { title: string; href?:
 }
 
 export function OwnerMain({ children }: { children: ReactNode }) {
-  return <main className="mx-auto flex w-full max-w-[480px] flex-1 flex-col gap-4 px-5 pb-28 pt-4">{children}</main>;
+  return <main className="mx-auto flex w-full flex-1 flex-col gap-4 px-5 pb-8 pt-4">{children}</main>;
 }

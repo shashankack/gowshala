@@ -944,8 +944,8 @@
     },
     "inboxHint": "Reports from the people on the farm.",
     "login": {
-      "title": "A good day starts with a little care.",
-      "sub": "Log in to see today’s work",
+      "title": "Welcome",
+      "sub": "Enter your mobile number",
       "mobile": "Mobile number",
       "sendOtp": "Send code",
       "sending": "Sending code…",
@@ -957,7 +957,7 @@
       "changeNumber": "Use a different number",
       "pickLang": "Choose your language",
       "wrongPhone": "Enter a 10-digit mobile number, or your employee code.",
-      "management": "Management sign in"
+      "management": "Management"
     }
   },
   "owner": {

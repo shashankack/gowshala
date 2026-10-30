@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter, Mukta } from "next/font/google";
 
 import { ThemeProvider, themeBootScript } from "@/components/theme/theme-provider";
@@ -33,6 +33,13 @@ export const metadata: Metadata = {
   description: "Daily gaushala work, cow-wise records, every day.",
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#f6f0e4",
+};
+
 export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   const locale = await getLocale();
   const dictionary = await getDictionary(locale);
@@ -49,7 +56,6 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       suppressHydrationWarning
     >
       <head>
-        <meta name="theme-color" content="#214b3a" />
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>
       <body className="min-h-dvh antialiased" style={fontVars}>

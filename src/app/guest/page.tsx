@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { AppTopBar } from "@/components/layout/brand-header";
 import { Button } from "@/components/ui/button";
 import { PageShell, Panel } from "@/components/layout/page-shell";
+import { LanguageSettings } from "@/i18n/language-settings";
 import { farmDateKey } from "@/lib/formatting/farm-time";
 import { getTranslator } from "@/i18n/server";
 import { getSessionUser } from "@/server/auth/session";
@@ -74,6 +75,8 @@ export default async function GuestPage() {
       <Panel className="animate-rise-delay-1">
         <p className="text-sm leading-relaxed text-muted-foreground">{t("guest.privacyNote")}</p>
       </Panel>
+
+      <LanguageSettings />
     </PageShell>
   );
 }

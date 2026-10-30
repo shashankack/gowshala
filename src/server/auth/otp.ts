@@ -1,7 +1,5 @@
 import { and, desc, eq, isNull } from "drizzle-orm";
 
-import { env } from "cloudflare:workers";
-
 import { getDb } from "@/db/client";
 import { authOtps, employeeProfiles, users } from "@/db/schema";
 import { isIndianMobile, maskMobile, normalizeIndianMobile } from "@/lib/formatting/phone";
@@ -18,9 +16,8 @@ const OTP_TTL_MS = 5 * 60 * 1000;
 const OTP_RESEND_MS = 45 * 1000;
 const OTP_MAX_ATTEMPTS = 5;
 
-function allowDevEcho() {
-  const value = (env as unknown as Record<string, string | undefined>).SMS_DEV_ECHO;
-  return value === "true" || value === "1";
+function isDevServer() {
+  return import.meta.env.DEV;
 }
 
 export function resolveLoginPhone(identifier: string) {
@@ -91,10 +88,10 @@ export async function requestLoginOtp(identifier: string) {
   });
 
   try {
-    if (smsConfigured()) {
+    if (isDevServer()) {
+      console.info(`[gowshala otp] ${maskMobile(phone)} ${otp}`);
+    } else if (smsConfigured()) {
       await sendOtpSms(phone, otp);
-    } else if (allowDevEcho()) {
-      /* Local only: skip carrier send when SMS_DEV_ECHO=true. */
     } else {
       throw new Error("errors.auth.smsNotConfigured");
     }
@@ -109,7 +106,6 @@ export async function requestLoginOtp(identifier: string) {
   return {
     phoneMasked: maskMobile(phone),
     expiresIn: OTP_TTL_MS / 1000,
-    otp: smsConfigured() ? undefined : allowDevEcho() ? otp : undefined,
   };
 }
 

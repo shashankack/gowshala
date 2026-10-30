@@ -4,7 +4,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { ThemeToggle } from "@/components/theme/theme-toggle";
-import { LocaleSwitcher } from "@/i18n/locale-switcher";
 import { useT } from "@/i18n/locale-provider";
 import { cn } from "@/lib/utils";
 
@@ -48,7 +47,6 @@ export function AppTopBar({
       </Link>
       <div className="flex shrink-0 items-center gap-2">
         {trailing}
-        <LocaleSwitcher size="sm" />
         <ThemeToggle size="sm" />
       </div>
     </header>

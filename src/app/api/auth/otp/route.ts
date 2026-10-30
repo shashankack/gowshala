@@ -27,7 +27,6 @@ export async function POST(request: Request) {
       ok: true,
       phoneMasked: result.phoneMasked,
       expiresIn: result.expiresIn,
-      ...(result.otp ? { otp: result.otp } : {}),
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : "errors.auth.smsFailed";

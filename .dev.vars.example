@@ -9,13 +9,11 @@ EMPLOYEE_UI_DEV_BYPASS=true
 
 # SMS OTP via textbee.dev (your Android phone sends the SMS).
 # Dashboard: https://app.textbee.dev/
-# Create an API key, keep a device online, then set:
+# Local `vinext dev` logs the code in the terminal and does not send SMS.
+# Production (wrangler deploy) sends the real SMS when TEXTBEE_API_KEY is set.
 TEXTBEE_API_KEY=
 # Optional: pin sends to one registered phone.
 # TEXTBEE_DEVICE_ID=
-#
-# Local only: skip the carrier and return the code in the API JSON.
-# SMS_DEV_ECHO=false
 
 # Local demo accounts (pnpm db:seed:local → scripts/seed-users.sql):
 #   Admin: admin@gowshala.local / Admin123!

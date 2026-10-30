@@ -3,11 +3,8 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 
-import { GowshalaMark, SunriseArt } from "@/components/worker/mark";
-import { setLocaleAction } from "@/i18n/actions";
-import { locales, type Locale } from "@/i18n/config";
-import { useLocale, useT } from "@/i18n/locale-provider";
-import { cn } from "@/lib/utils";
+import { GowshalaMark } from "@/components/worker/mark";
+import { useT } from "@/i18n/locale-provider";
 
 function redirectForRoles(roles: string[]) {
   if (roles.includes("ADMIN") || roles.includes("SUPERVISOR")) {
@@ -19,7 +16,6 @@ function redirectForRoles(roles: string[]) {
 
 export function WorkerLogin({ showEmployee }: { showEmployee: boolean }) {
   const t = useT();
-  const { locale } = useLocale();
   const [step, setStep] = useState<"phone" | "otp">("phone");
   const [phone, setPhone] = useState("");
   const [otp, setOtp] = useState("");
@@ -130,145 +126,147 @@ export function WorkerLogin({ showEmployee }: { showEmployee: boolean }) {
 
   return (
     <div className="worker-app min-h-dvh">
-      <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-5 px-5 py-6">
-        <div className="flex items-center gap-2 py-1">
-          <GowshalaMark className="size-[34px]" />
-          <span className="font-display text-xl font-semibold text-[#214b3a]">{t("common.brand")}</span>
-          <span className="ml-auto max-w-[9rem] text-right text-[11px] uppercase tracking-[0.14em] text-[#78796a]">
-            {t("worker.tagline")}
-          </span>
+      <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col">
+        <div className="relative h-56 overflow-hidden sm:h-64">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/brand/login-hero.jpg"
+            alt=""
+            className="h-full w-full object-cover object-[50%_40%]"
+          />
+          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#f6f0e4]" />
         </div>
 
-        <div className="overflow-hidden rounded-[1.25rem] border border-[#e0dccc] bg-[#fffdf7] shadow-sm">
-          <SunriseArt />
-        </div>
-
-        <div>
-          <p className="mb-2 text-sm font-medium text-[#3d5e4f]">{t("worker.login.pickLang")}</p>
-          <div className="flex gap-2">
-            {locales.map((code) => (
-              <button
-                key={code}
-                type="button"
-                onClick={() => {
-                  if (code !== locale) void setLocaleAction(code as Locale);
-                }}
-                className={cn(
-                  "flex-1 rounded-2xl border px-3 py-3 text-base font-medium",
-                  locale === code
-                    ? "border-[#214b3a] bg-[#e6ecda] text-[#214b3a]"
-                    : "border-[#e0dccc] bg-[#fffdf7] text-[#3d5e4f]",
-                )}
-              >
-                {t(`locale.${code}`)}
-              </button>
-            ))}
+        <div className="flex flex-1 flex-col gap-5 px-5 pb-8 pt-3">
+          <div className="flex items-center gap-2">
+            <GowshalaMark className="size-9" />
+            <span className="font-display text-xl font-semibold text-[#214b3a]">{t("common.brand")}</span>
           </div>
-        </div>
 
-        <div>
-          <h1 className="font-display text-4xl font-semibold leading-tight text-[#214b3a]">{t("worker.login.title")}</h1>
-          <p className="mt-2 text-[#5c675c]">
-            {step === "otp" ? t("worker.login.otpSub", { phone: phoneMasked }) : t("worker.login.sub")}
-          </p>
-        </div>
+          <div>
+            <h1 className="font-display text-[1.75rem] font-semibold leading-tight text-[#214b3a]">
+              {step === "otp" ? t("worker.login.otpTitle") : t("worker.login.title")}
+            </h1>
+            <p className="mt-1.5 text-[#5c675c]">
+              {step === "otp" ? t("worker.login.otpSub", { phone: phoneMasked }) : t("worker.login.sub")}
+            </p>
+          </div>
 
-        {showEmployee ? (
-          <form onSubmit={submitEmployee} className="space-y-3">
-            {step === "phone" ? (
-              <>
-                <label className="block text-sm font-semibold text-[#214b3a]" htmlFor="mobile">
-                  {t("worker.login.mobile")}
-                </label>
-                <div className="flex overflow-hidden rounded-2xl bg-[#fffdf7]">
-                  <span className="grid place-items-center border-r border-[#214b3a]/10 px-3 text-sm text-[#5c675c]">+91</span>
+          {showEmployee ? (
+            <form onSubmit={submitEmployee} className="space-y-3">
+              {step === "phone" ? (
+                <>
+                  <label className="sr-only" htmlFor="mobile">
+                    {t("worker.login.mobile")}
+                  </label>
+                  <div className="flex overflow-hidden rounded-2xl bg-[#fffdf7] ring-1 ring-[#214b3a]/10">
+                    <span className="grid place-items-center border-r border-[#214b3a]/10 px-3 text-sm text-[#5c675c]">
+                      +91
+                    </span>
+                    <input
+                      id="mobile"
+                      inputMode="numeric"
+                      autoComplete="username"
+                      placeholder="98765 43210"
+                      value={phone}
+                      onChange={(event) => setPhone(event.target.value)}
+                      className="h-12 w-full bg-transparent px-3 outline-none"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    disabled={pending}
+                    className="h-12 w-full rounded-full bg-[#214b3a] font-semibold text-[#fffdf7]"
+                  >
+                    {pending ? t("worker.login.sending") : t("worker.login.sendOtp")}
+                  </button>
+                </>
+              ) : (
+                <>
                   <input
-                    id="mobile"
                     inputMode="numeric"
-                    autoComplete="username"
-                    placeholder="98765 43210"
-                    value={phone}
-                    onChange={(event) => setPhone(event.target.value)}
-                    className="h-12 w-full bg-transparent px-3 outline-none"
+                    autoComplete="one-time-code"
+                    pattern="\d{6}"
+                    minLength={6}
+                    maxLength={6}
+                    required
+                    value={otp}
+                    onChange={(event) => setOtp(event.target.value.replace(/\D/g, "").slice(0, 6))}
+                    className="h-12 w-full rounded-2xl bg-[#fffdf7] px-3 tracking-[0.3em] outline-none ring-1 ring-[#214b3a]/10"
                   />
-                </div>
-                <p className="text-sm text-[#7c8775]">{t("worker.login.otpHint")}</p>
-                <button type="submit" disabled={pending} className="h-12 w-full rounded-full bg-[#214b3a] font-semibold text-[#fffdf7]">
-                  {pending ? t("worker.login.sending") : `${t("worker.login.sendOtp")} ›`}
-                </button>
-              </>
-            ) : (
-              <>
-                <h2 className="font-display text-2xl text-[#214b3a]">{t("worker.login.otpTitle")}</h2>
-                <input
-                  inputMode="numeric"
-                  autoComplete="one-time-code"
-                  pattern="\d{6}"
-                  minLength={6}
-                  maxLength={6}
-                  required
-                  value={otp}
-                  onChange={(event) => setOtp(event.target.value.replace(/\D/g, "").slice(0, 6))}
-                  className="h-12 w-full rounded-2xl bg-[#fffdf7] px-3 tracking-[0.3em] outline-none"
-                />
-                <button type="submit" disabled={pending} className="h-12 w-full rounded-full bg-[#214b3a] font-semibold text-[#fffdf7]">
-                  {pending ? t("common.signingIn") : t("worker.login.verify")}
-                </button>
-                <button type="button" disabled={pending} className="w-full text-sm font-semibold text-[#214b3a]" onClick={() => void sendOtp()}>
-                  {t("worker.login.resend")}
-                </button>
-                <button
-                  type="button"
-                  className="w-full text-sm text-[#5c675c]"
-                  onClick={() => {
-                    setStep("phone");
-                    setOtp("");
-                    setError(null);
-                  }}
-                >
-                  {t("worker.login.changeNumber")}
-                </button>
-              </>
-            )}
-          </form>
-        ) : (
-          <p className="text-sm text-[#5c675c]">{t("login.sectionEmployeeBlockedBody")}</p>
-        )}
-
-        {error ? <p className="text-sm text-[#a33b24]">{error}</p> : null}
-
-        <div className="mt-auto space-y-3 pb-4">
-          <p className="text-center text-xs uppercase tracking-[0.2em] text-[#8b947f]">or</p>
-          <button
-            type="button"
-            onClick={() => setAdminOpen((open) => !open)}
-            className="h-12 w-full rounded-full bg-white font-semibold text-[#214b3a]"
-          >
-            {t("worker.login.management")}
-          </button>
-          {adminOpen ? (
-            <form onSubmit={submitAdmin} className="space-y-2 rounded-2xl bg-white p-4">
-              <input
-                type="email"
-                required
-                value={adminEmail}
-                onChange={(event) => setAdminEmail(event.target.value)}
-                placeholder={t("login.emailLabel")}
-                className="h-11 w-full rounded-xl border border-[#214b3a]/10 px-3"
-              />
-              <input
-                type="password"
-                required
-                value={adminPassword}
-                onChange={(event) => setAdminPassword(event.target.value)}
-                placeholder={t("login.passwordLabel")}
-                className="h-11 w-full rounded-xl border border-[#214b3a]/10 px-3"
-              />
-              <button type="submit" disabled={pending} className="h-11 w-full rounded-full bg-[#214b3a] font-semibold text-[#fffdf7]">
-                {pending ? t("common.signingIn") : t("login.submitAdmin")}
-              </button>
+                  <button
+                    type="submit"
+                    disabled={pending}
+                    className="h-12 w-full rounded-full bg-[#214b3a] font-semibold text-[#fffdf7]"
+                  >
+                    {pending ? t("common.signingIn") : t("worker.login.verify")}
+                  </button>
+                  <div className="flex justify-between gap-3 text-sm">
+                    <button
+                      type="button"
+                      disabled={pending}
+                      className="font-semibold text-[#214b3a]"
+                      onClick={() => void sendOtp()}
+                    >
+                      {t("worker.login.resend")}
+                    </button>
+                    <button
+                      type="button"
+                      className="text-[#5c675c]"
+                      onClick={() => {
+                        setStep("phone");
+                        setOtp("");
+                        setError(null);
+                      }}
+                    >
+                      {t("worker.login.changeNumber")}
+                    </button>
+                  </div>
+                </>
+              )}
             </form>
-          ) : null}
+          ) : (
+            <p className="text-sm text-[#5c675c]">{t("login.sectionEmployeeBlockedBody")}</p>
+          )}
+
+          {error ? <p className="text-sm text-[#a33b24]">{error}</p> : null}
+
+          <div className="mt-auto space-y-3 pt-6">
+            <button
+              type="button"
+              onClick={() => setAdminOpen((open) => !open)}
+              className="mx-auto block text-sm text-[#78796a] underline-offset-4 hover:underline"
+            >
+              {t("worker.login.management")}
+            </button>
+            {adminOpen ? (
+              <form onSubmit={submitAdmin} className="space-y-2 rounded-2xl bg-[#fffdf7] p-4 ring-1 ring-[#214b3a]/10">
+                <input
+                  type="email"
+                  required
+                  value={adminEmail}
+                  onChange={(event) => setAdminEmail(event.target.value)}
+                  placeholder={t("login.emailLabel")}
+                  className="h-11 w-full rounded-xl border border-[#214b3a]/10 bg-white px-3"
+                />
+                <input
+                  type="password"
+                  required
+                  value={adminPassword}
+                  onChange={(event) => setAdminPassword(event.target.value)}
+                  placeholder={t("login.passwordLabel")}
+                  className="h-11 w-full rounded-xl border border-[#214b3a]/10 bg-white px-3"
+                />
+                <button
+                  type="submit"
+                  disabled={pending}
+                  className="h-11 w-full rounded-full bg-[#214b3a] font-semibold text-[#fffdf7]"
+                >
+                  {pending ? t("common.signingIn") : t("login.submitAdmin")}
+                </button>
+              </form>
+            ) : null}
+          </div>
         </div>
       </div>
     </div>

@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 
 import { BackBar, WorkerMain } from "@/components/worker/shell";
 import { logoutAction } from "@/features/auth/actions";
+import { LanguageSettings } from "@/i18n/language-settings";
 import { getTranslator } from "@/i18n/server";
 import { requirePermission } from "@/server/permissions/check";
 
@@ -32,6 +33,7 @@ export default async function SettingsPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#7c8775]">{t("worker.settings.worker")}</p>
           <p className="mt-1 font-display text-2xl text-[#214b3a]">{user.displayName}</p>
         </section>
+        <LanguageSettings />
         <ul className="overflow-hidden rounded-[1.4rem] bg-[#fffdf7]">
           {LINKS.map((link) => (
             <li key={link.href} className="border-b border-[#214b3a]/10 last:border-0">

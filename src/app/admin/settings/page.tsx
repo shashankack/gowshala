@@ -3,6 +3,7 @@ import Link from "next/link";
 import { OwnerBackBar, OwnerMain } from "@/components/owner/shell";
 import { logoutAction } from "@/features/auth/actions";
 import { saveMilkRateAction } from "@/features/owner/actions";
+import { LanguageSettings } from "@/i18n/language-settings";
 import { getTranslator } from "@/i18n/server";
 import { userHasPermission } from "@/server/permissions/check";
 import { requireOwnerPage } from "@/server/owner/guard";
@@ -44,6 +45,7 @@ export default async function OwnerSettingsPage({
           <p className="mt-1 font-display text-2xl text-[#214b3a]">{user.displayName}</p>
           <p className="text-sm text-[#5c675c]">{farm.name}</p>
         </section>
+        <LanguageSettings />
         {query.saved ? (
           <p className="rounded-2xl bg-[#e7f0ea] px-4 py-3 text-sm font-semibold text-[#214b3a]">{t("owner.settings.saved")}</p>
         ) : null}

@@ -72,24 +72,3 @@ function hash(value: string) {
   return total;
 }
 
-export function SunriseArt() {
-  return (
-    <svg viewBox="0 0 400 180" className="h-44 w-full" role="img" aria-label="Sunrise over the gaushala">
-      <defs>
-        <linearGradient id="worker-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f3e6c8" />
-          <stop offset="1" stopColor="#f6f0e4" />
-        </linearGradient>
-      </defs>
-      <rect width="400" height="180" fill="url(#worker-sky)" />
-      <circle cx="200" cy="120" r="58" fill="#e7c879" opacity="0.6" />
-      <circle cx="200" cy="120" r="38" fill="#e0b556" opacity="0.5" />
-      <path d="M0 140c60-18 120-18 200 0s140 14 200 0v40H0Z" fill="#cdd7b0" />
-      <path d="M0 152c80-12 150-6 230 6s110 6 170-2v24H0Z" fill="#9fb77f" />
-      <g fill="#214b3a" opacity="0.85">
-        <path d="M120 150c0-8 5-12 12-12 3-4 10-4 13 0 6 0 11 4 11 11v10h-6v-7h-3v7h-6v-7h-3v7h-6v-7h-3v7h-6Z" />
-        <path d="M250 152c0-7 5-11 11-11 3-3 9-3 12 0 5 0 10 4 10 10v9h-5v-6h-3v6h-5v-6h-3v6h-5v-6h-3v6h-5Z" />
-      </g>
-    </svg>
-  );
-}
