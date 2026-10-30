@@ -35,7 +35,7 @@ export function Panel({
   return (
     <section
       className={cn(
-        strong ?         strong ? "glass-panel-strong" : "glass-panel",
+        strong ? "glass-panel-strong" : "glass-panel",
         "min-w-0 overflow-x-auto rounded-2xl p-4 sm:p-6",
         className,
       )}

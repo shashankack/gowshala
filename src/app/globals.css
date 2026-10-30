@@ -48,8 +48,8 @@
   --glass-strong-to: 40 50% 98% / 0.98;
   --glass-strong-border: 153 25% 28% / 0.16;
   --hero-band: 153 39% 21%;
-  --font-display: "Fraunces", "Mukta", Georgia, serif;
-  --font-body: "Inter", "Mukta", system-ui, sans-serif;
+  --font-display: "Fraunces", "Mukta", "Noto Sans Kannada", Georgia, serif;
+  --font-body: "Inter", "Mukta", "Noto Sans Kannada", system-ui, sans-serif;
 }
 
 /* Dark same forest CTAs; cream text on primary (never green-on-green) */
@@ -367,9 +367,38 @@ select.field-control option:disabled {
 }
 
 @media print {
+  html,
+  body {
+    background: #fff !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .worker-app,
+  .owner-app {
+    max-width: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    background: #fff !important;
+  }
+
   .worker-app nav,
-  .worker-app header {
+  .worker-app header,
+  .no-print {
     display: none !important;
+  }
+
+  .qr-print-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 10mm !important;
+  }
+
+  .qr-print-card {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #d7d0c3;
   }
 }
 

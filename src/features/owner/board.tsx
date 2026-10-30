@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { MapPin } from "lucide-react";
+import { IconChevronRight, IconPin } from "@/components/icons";
 
 import { categoryImage, farmTimeLabel, isTaskDone } from "@/features/worker/format";
 import { useT } from "@/i18n/locale-provider";
@@ -65,13 +65,13 @@ export function OwnerBoard({ tasks }: { tasks: FarmOpsTask[] }) {
                   <span className="block font-semibold text-[#214b3a]">{task.name}</span>
                   <span className="mt-0.5 flex flex-wrap gap-2 text-sm text-[#5c675c]">
                     <span className="inline-flex items-center gap-1">
-                      <MapPin className="size-3.5" />
+                      <IconPin className="size-3.5" />
                       {task.assignees[0]?.displayName ?? t("owner.assign.anyWorker")}
                     </span>
                     <span>{farmTimeLabel(task.dueStartAt)}</span>
                   </span>
                 </span>
-                <span className="text-[#7c8775]">›</span>
+                <IconChevronRight className="size-4 text-[#7c8775]" />
               </Link>
             </li>
           ))}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Plus } from "lucide-react";
+import { IconPlus } from "@/components/icons";
 
 import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/ui/modal";
@@ -21,7 +21,7 @@ export function MilkStartSessionButton({
   return (
     <>
       <Button type="button" size="sm" onClick={() => setOpen(true)}>
-        <Plus className="size-4" />
+        <IconPlus className="size-4" />
         {t("admin.milk.startSession")}
       </Button>
       <Modal

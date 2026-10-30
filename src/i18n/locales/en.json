@@ -824,7 +824,9 @@
       "enterData": "Enter the numbers",
       "done": "Task completed",
       "late": "Overdue",
-      "needBoth": "Record both videos first"
+      "needBoth": "Record both videos first",
+      "speakLead": "Task: {{name}}.",
+      "speakPlace": "Place: {{place}}."
     },
     "freq": {
       "daily": "Daily",
@@ -940,7 +942,11 @@
     },
     "qr": {
       "title": "Cow QR codes",
-      "hint": "Print this sheet and stick one tag on each cow to scan it."
+      "hint": "Print this sheet and stick one tag on each cow to scan it.",
+      "print": "Print sheet",
+      "download": "Download sheet",
+      "downloading": "Preparing sheet…",
+      "empty": "No cows yet. Add cows first, then print tags."
     },
     "inboxHint": "Reports from the people on the farm.",
     "login": {
@@ -1141,5 +1147,9 @@
       "health": "Health",
       "general": "General"
     }
+  },
+  "speech": {
+    "available": "Voice ready on this phone",
+    "missing": "No {{language}} voice on this phone. Install one in system settings, or speech may stay in English."
   }
 }

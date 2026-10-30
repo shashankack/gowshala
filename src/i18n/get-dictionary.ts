@@ -11,10 +11,26 @@ const dictionaries: Record<Locale, () => Promise<Dictionary>> = {
   mwr: async () => (await import("@/i18n/locales/mwr.json")).default as Dictionary,
 };
 
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return !!value && typeof value === "object" && !Array.isArray(value);
+}
+
+function deepMerge<T>(base: T, overlay: unknown): T {
+  if (!isPlainObject(base) || !isPlainObject(overlay)) {
+    return (overlay as T) ?? base;
+  }
+  const next: Record<string, unknown> = { ...base };
+  for (const [key, value] of Object.entries(overlay)) {
+    next[key] = key in base ? deepMerge((base as Record<string, unknown>)[key], value) : value;
+  }
+  return next as T;
+}
+
 export async function getDictionary(locale: Locale): Promise<Dictionary> {
-  const load = dictionaries[isLocale(locale) ? locale : defaultLocale];
+  if (!isLocale(locale) || locale === defaultLocale) return en;
   try {
-    return await load();
+    const overlay = await dictionaries[locale]();
+    return deepMerge(en, overlay);
   } catch {
     return en;
   }

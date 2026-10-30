@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Check, MapPin } from "lucide-react";
+import { IconCheck, IconChevronRight, IconPin } from "@/components/icons";
 
 import { categoryImage, farmTimeLabel } from "@/features/worker/format";
 import { useT } from "@/i18n/locale-provider";
@@ -53,7 +53,7 @@ export function TaskSchedule({ items }: { items: WorkerCatalogItem[] }) {
                   <span className="mt-0.5 flex flex-wrap gap-2 text-sm text-[#5c675c]">
                     {item.locationName ? (
                       <span className="inline-flex items-center gap-1">
-                        <MapPin className="size-3.5" /> {item.locationName}
+                        <IconPin className="size-3.5" /> {item.locationName}
                       </span>
                     ) : null}
                     {item.timeLabel ? <span>{farmTimeLabel(item.timeLabel)}</span> : null}
@@ -61,10 +61,10 @@ export function TaskSchedule({ items }: { items: WorkerCatalogItem[] }) {
                 </span>
                 {item.done ? (
                   <span className="grid size-8 place-items-center rounded-full bg-[#e7f0ea] text-[#214b3a]">
-                    <Check className="size-4" />
+                    <IconCheck className="size-4" />
                   </span>
                 ) : (
-                  <span className="text-[#7c8775]">›</span>
+                  <IconChevronRight className="size-4 text-[#7c8775]" />
                 )}
               </>
             );

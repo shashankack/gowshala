@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { AlertTriangle, ClipboardList, Home, UserRound } from "lucide-react";
 
+import { IconAlert, IconBack, IconCow, IconHome, IconPerson, IconTasks } from "@/components/icons";
 import { GowshalaMark } from "@/components/worker/mark";
 import { useT } from "@/i18n/locale-provider";
 import { cn } from "@/lib/utils";
@@ -59,7 +59,7 @@ function OwnerHeader({ farmName }: { farmName: string }) {
           aria-label={t("owner.settings.title")}
           className="ml-auto grid size-10 shrink-0 place-items-center rounded-full bg-[#eee9df] text-[#214b3a]"
         >
-          <UserRound className="size-5" />
+          <IconPerson className="size-5" />
         </Link>
       </div>
     </header>
@@ -74,20 +74,20 @@ export function OwnerNav() {
     <nav className="shrink-0 border-t border-[#e0dccc] bg-[#fffdf7]/95 pb-[env(safe-area-inset-bottom)]">
       <div className="flex items-stretch px-2">
         <NavLink href="/admin" label={t("owner.nav.home")} active={pathname === "/admin"}>
-          <Home className="size-6" />
+          <IconHome className="size-6" />
         </NavLink>
         <NavLink href="/admin/board" label={t("owner.nav.tasks")} active={pathname.startsWith("/admin/board")}>
-          <ClipboardList className="size-6" />
+          <IconTasks className="size-6" />
         </NavLink>
         <NavLink href="/admin/herd" label={t("owner.nav.cows")} active={pathname.startsWith("/admin/herd")}>
-          <CowNavIcon />
+          <IconCow className="size-6" />
         </NavLink>
         <NavLink
           href="/admin/problems"
           label={t("owner.nav.problems")}
           active={pathname.startsWith("/admin/problems")}
         >
-          <AlertTriangle className="size-6" />
+          <IconAlert className="size-6" />
         </NavLink>
       </div>
     </nav>
@@ -119,16 +119,6 @@ function NavLink({
   );
 }
 
-function CowNavIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.8">
-      <path d="M6 9c-1.5-1-2.5-.4-3-1.4 1.4-.4 2.6.2 3.4 1.4M18 9c1.5-1 2.5-.4 3-1.4-1.4-.4-2.6.2-3.4 1.4" strokeLinecap="round" />
-      <ellipse cx="12" cy="13" rx="6.5" ry="5.5" />
-      <path d="M9.5 13h.01M14.5 13h.01" strokeLinecap="round" />
-    </svg>
-  );
-}
-
 export function OwnerBackBar({ title, href = "/admin" }: { title: string; href?: string }) {
   return (
     <header className="sticky top-0 z-20 border-b border-[#e0dccc] bg-[#f6f0e4]/92 pt-[env(safe-area-inset-top)] backdrop-blur">
@@ -138,7 +128,7 @@ export function OwnerBackBar({ title, href = "/admin" }: { title: string; href?:
           className="grid size-10 place-items-center rounded-full bg-[#eee9df] text-lg text-[#214b3a]"
           aria-label={title}
         >
-          ←
+          <IconBack className="size-5" />
         </Link>
         <h1 className="min-w-0 flex-1 truncate text-xl font-semibold text-[#214b3a]">{title}</h1>
       </div>

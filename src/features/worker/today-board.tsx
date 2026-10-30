@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { MapPin, ScanLine } from "lucide-react";
+import { IconChevronRight, IconPin, IconScan } from "@/components/icons";
 
 import { SpeakButton } from "@/features/worker/speak-button";
+import { spokenTask } from "@/i18n/spoken-task";
 import { categoryImage, farmTimeLabel, isTaskDone } from "@/features/worker/format";
 import type { Translator } from "@/i18n/get-dictionary";
 import type { WorkerTask } from "@/server/worker/service";
@@ -73,13 +74,13 @@ export function TodayBoard({
         className="flex items-center gap-3 rounded-[1.4rem] border border-dashed border-[#214b3a]/25 bg-[#e7f0ea] px-4 py-3 text-left"
       >
         <span className="grid size-11 place-items-center rounded-2xl bg-[#214b3a] text-[#fffdf7]">
-          <ScanLine className="size-5" />
+          <IconScan className="size-5" />
         </span>
         <span className="min-w-0 flex-1">
           <span className="block font-semibold text-[#214b3a]">{t("worker.today.scanCow")}</span>
           <span className="block text-sm text-[#5c675c]">{t("worker.scan.hint")}</span>
         </span>
-        <span aria-hidden>›</span>
+        <IconChevronRight className="size-5 text-[#214b3a]" />
       </Link>
 
       {day.current ? (
@@ -101,7 +102,7 @@ export function TodayBoard({
             <p className="flex flex-wrap gap-3 text-sm text-[#5c675c]">
               {day.current.locationName ? (
                 <span className="inline-flex items-center gap-1">
-                  <MapPin className="size-4" /> {day.current.locationName}
+                  <IconPin className="size-4" /> {day.current.locationName}
                 </span>
               ) : null}
               <span>{farmTimeLabel(day.current.dueStartAt)}</span>
@@ -116,10 +117,7 @@ export function TodayBoard({
               >
                 {t("worker.task.markDone")}
               </Link>
-              <SpeakButton
-                label={t("worker.task.listen")}
-                text={`${day.current.name}. ${day.current.locationName ?? ""}. ${day.current.instructions ?? ""}`}
-              />
+              <SpeakButton label={t("worker.task.listen")} text={spokenTask(t, day.current)} />
             </div>
           </div>
         </article>
@@ -153,10 +151,7 @@ export function TodayBoard({
                       </span>
                     </span>
                   </Link>
-                  <SpeakButton
-                    label={t("worker.task.listen")}
-                    text={`${task.name}. ${task.instructions ?? ""}`}
-                  />
+                  <SpeakButton label={t("worker.task.listen")} text={spokenTask(t, task)} />
                 </div>
               </li>
             ))}

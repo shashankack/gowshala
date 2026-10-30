@@ -1,8 +1,9 @@
 "use client";
 
-import { CheckCircle2, ChevronRight, ClipboardList, Pencil, Plus, Trash2 } from "lucide-react";
+import { Pencil, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
 
+import { IconCheck, IconChevronRight, IconPlus, IconTasks } from "@/components/icons";
 import { EmptyState } from "@/components/layout/empty-state";
 import { Panel } from "@/components/layout/page-shell";
 import { Button } from "@/components/ui/button";
@@ -122,9 +123,9 @@ function TodayTaskRow({
         )}
       >
         {compact ? (
-          <CheckCircle2 className="size-5 shrink-0 text-primary" aria-hidden />
+          <IconCheck className="size-5 shrink-0 text-primary" aria-hidden />
         ) : (
-          <ClipboardList className="size-5 shrink-0 text-muted-foreground" aria-hidden />
+          <IconTasks className="size-5 shrink-0 text-muted-foreground" aria-hidden />
         )}
         <div className="min-w-0 flex-1">
           <p className="truncate font-medium">{task.name}</p>
@@ -218,7 +219,7 @@ function CompletedTodaySection({ tasks }: { tasks: AdminTodayTask[] }) {
               : t("admin.tasks.completedSummary", { count: tasks.length })}
           </p>
         </div>
-        <ChevronRight
+        <IconChevronRight
           className={cn(
             "size-5 shrink-0 text-muted-foreground transition-transform duration-200",
             expanded && "rotate-90",
@@ -282,7 +283,7 @@ export function AdminTasksWorkspace({
             variant="outline"
             onClick={() => setModal({ type: "create-category" })}
           >
-            <Plus className="size-4" />
+            <IconPlus className="size-4" />
             {t("admin.tasks.addCategoryButton")}
           </Button>
           <Button
@@ -291,7 +292,7 @@ export function AdminTasksWorkspace({
             disabled={!canCreateTemplate}
             onClick={() => setModal({ type: "create-template" })}
           >
-            <Plus className="size-4" />
+            <IconPlus className="size-4" />
             {t("admin.tasks.addTemplateButton")}
           </Button>
         </div>

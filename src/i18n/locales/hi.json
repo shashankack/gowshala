@@ -34,7 +34,8 @@
     "language": "भाषा",
     "completed": "पूरा",
     "problems": "और",
-    "edit": "संपादित करें"
+    "edit": "संपादित करें",
+    "save": "सेव करें"
   },
   "locale": {
     "en": "English",
@@ -253,6 +254,83 @@
       "activatedBanner": "दिनचर्या सक्रिय   असाइन किए गए कर्मचारी आज का काम देखेंगे।",
       "deactivatedBanner": "दिनचर्या बंद   इससे जुड़े भविष्य के खुले कार्य हटा दिए गए।",
       "templateMetaActive": "{{categoryName}} · {{status}} · {{weeks}} सप्ताह आगे"
+    },
+    "milk": {
+      "eyebrow": "फार्म",
+      "title": "दूध",
+      "description": "{{farmDate}} के सत्र और लीटर।",
+      "startSession": "सत्र शुरू करें",
+      "statMorning": "सुबह",
+      "statEvening": "शाम",
+      "statDaily": "आज कुल",
+      "trendHeading": "पिछले 7 दिन",
+      "sessionsHeading": "आज के सत्र ({{count}})",
+      "emptySessionsTitle": "अभी कोई दूध सत्र नहीं",
+      "emptySessionsHint": "सुबह या शाम का सत्र शुरू करें, फिर हर गाय लिखें।",
+      "sessionMeta": "{{entries}} गाय · {{litres}} ली · {{by}}",
+      "openSession": "खोलें",
+      "sessionDetailDescription": "{{farmDate}} · {{status}}",
+      "backToMilk": "सारा दूध",
+      "completeSession": "सत्र पूरा करें",
+      "reopenSession": "सत्र फिर खोलें"
+    },
+    "finance": {
+      "eyebrow": "फार्म",
+      "title": "वित्त",
+      "description": "खर्च और कर्मचारी अनुरोध मंजूर करें।",
+      "statPendingExpenses": "लंबित खर्च",
+      "statPendingRequests": "लंबित अनुरोध",
+      "statTodayApproved": "आज मंजूर",
+      "pendingExpensesHeading": "देखने वाले खर्च ({{count}})",
+      "pendingRequestsHeading": "देखने वाले अनुरोध ({{count}})",
+      "emptyPendingExpensesTitle": "कोई लंबित खर्च नहीं",
+      "emptyPendingExpensesHint": "कर्मचारी के जमा खर्च यहाँ दिखेंगे।",
+      "emptyPendingRequestsTitle": "कोई लंबित अनुरोध नहीं",
+      "emptyPendingRequestsHint": "कर्मचारी के अनुरोध यहाँ दिखेंगे।",
+      "recentHeading": "हाल के फ़ैसले",
+      "emptyRecentTitle": "अभी कोई फ़ैसला नहीं",
+      "emptyRecentHint": "मंजूर और नामंजूर चीज़ें यहाँ दिखती हैं।",
+      "setupHeading": "खर्च सेटअप",
+      "modeCustomOn": "कर्मचारी प्रीसेट चुन सकते हैं या अपनी राशि और विवरण भर सकते हैं।",
+      "modePresetOnly": "कर्मचारी केवल आपके प्रीसेट चुन सकते हैं — फ्री-फॉर्म खर्च नहीं।",
+      "switchToPresetOnly": "केवल प्रीसेट पर लॉक करें",
+      "switchToCustom": "कस्टम खर्च चलने दें",
+      "categoriesHeading": "श्रेणियाँ",
+      "presetsHeading": "खर्च विकल्प",
+      "addCategory": "श्रेणी जोड़ें",
+      "addPreset": "विकल्प जोड़ें",
+      "emptyPresets": "अभी कोई विकल्प नहीं — चारा बोरी, डीज़ल आदि जोड़ें।"
+    },
+    "audit": {
+      "eyebrow": "फार्म",
+      "title": "ऑडिट लॉग",
+      "description": "महत्वपूर्ण फार्म काम का केवल-जोड़ इतिहास।",
+      "emptyTitle": "अभी कोई ऑडिट नहीं",
+      "emptyHint": "मंजूरी, दूध एंट्री और अन्य मुख्य काम यहाँ दिखेंगे।",
+      "systemActor": "सिस्टम"
+    },
+    "reports": {
+      "eyebrow": "फार्म",
+      "title": "रिपोर्ट",
+      "description": "{{dateKey}} का स्नैपशॉट",
+      "opsHeading": "आज का कामकाज",
+      "opsTotal": "तय",
+      "opsDone": "पूरा",
+      "opsOverdue": "लेट",
+      "opsPending": "अभी खुला",
+      "opsTrendHeading": "7 दिन पूरा %",
+      "opsTrendHint": "नियत दिन तक पूरे या जाँचे गए काम का हिस्सा।",
+      "milkHeading": "दूध",
+      "milkMorning": "सुबह (ली)",
+      "milkEvening": "शाम (ली)",
+      "milkToday": "आज कुल (ली)",
+      "milk7d": "7 दिन कुल (ली)",
+      "milkTrendHeading": "7 दिन लीटर",
+      "financeHeading": "वित्त",
+      "financePending": "लंबित आइटम",
+      "financeToday": "आज मंजूर",
+      "finance7d": "7 दिन मंजूर",
+      "finance30d": "30 दिन मंजूर"
     }
   },
   "employee": {
@@ -281,7 +359,39 @@
       "progressLabel": "{{done}} / {{total}} काम पूरे",
       "currentWork": "अभी का काम"
     },
-    "desktopBlockedReason": "कर्मचारी ऐप सिर्फ़ असली मोबाइल पर चलता है। यह लिंक फ़ोन पर खोलें।"
+    "desktopBlockedReason": "कर्मचारी ऐप सिर्फ़ असली मोबाइल पर चलता है। यह लिंक फ़ोन पर खोलें।",
+    "milk": {
+      "eyebrow": "कर्मचारी",
+      "title": "दूध",
+      "description": "{{displayName}} · {{farmDate}}",
+      "todayTotal": "आज लिखा",
+      "backToTasks": "काम",
+      "backToMilk": "दूध सूची",
+      "openSessionsHeading": "खुले सत्र ({{count}})",
+      "emptyOpenTitle": "कोई खुला सत्र नहीं",
+      "emptyOpenHint": "सत्र शुरू करें, फिर गाय-गाय लीटर लिखें।",
+      "enterMilk": "दूध लिखें",
+      "todayLinkTitle": "दूध एंट्री",
+      "todayLinkHint": "आज की दूह शुरू या जारी रखें।",
+      "todayLinkOpen": "{{count}} सत्र खुले",
+      "todayLinkButton": "दूध"
+    },
+    "finance": {
+      "eyebrow": "कर्मचारी",
+      "title": "वित्त",
+      "description": "{{displayName}} के खर्च और अनुरोध",
+      "backToTasks": "काम",
+      "myExpensesHeading": "मेरे खर्च ({{count}})",
+      "myRequestsHeading": "मेरे अनुरोध ({{count}})",
+      "emptyExpensesTitle": "अभी कोई खर्च नहीं",
+      "emptyExpensesHint": "चारा, डीज़ल या अन्य फार्म खर्च जमा करें।",
+      "emptyRequestsTitle": "अभी कोई अनुरोध नहीं",
+      "emptyRequestsHint": "छुट्टी, सामग्री या खरीदारी यहाँ माँगें।",
+      "todayLinkTitle": "खर्च और अनुरोध",
+      "todayLinkHint": "खर्च जमा करें या मंजूरी माँगें।",
+      "todayLinkButton": "वित्त",
+      "presetOnlyHint": "आपका फार्म केवल एडमिन की खर्च सूची से चुनने देता है।"
+    }
   },
   "proof": {
     "recorder": {
@@ -370,7 +480,8 @@
       "roleLabel": "भूमिका",
       "roleEmployee": "कर्मचारी फ़ोन ऐप",
       "roleSupervisor": "सुपरवाइज़र काम देखें",
-      "submitAddEmployee": "व्यक्ति जोड़ें"
+      "submitAddEmployee": "व्यक्ति जोड़ें",
+      "phoneHint": "साइन इन के लिए इस नंबर पर 6 अंकों का OTP मिलेगा।"
     },
     "tasks": {
       "categoryNameLabel": "काम के प्रकार का नाम",
@@ -409,6 +520,40 @@
       "horizonWeeksLabel": "आगे के सप्ताह",
       "horizonWeeksPlaceholder": "उदा. 1",
       "horizonWeeksHint": "सक्रिय रहने पर इतने सप्ताह के कार्य पहले से बनते रहेंगे (1–8)।"
+    },
+    "milk": {
+      "shiftLabel": "शिफ्ट",
+      "notesOptionalLabel": "नोट (वैकल्पिक)",
+      "notesPlaceholder": "जैसे शेड A पहले",
+      "submitOpenSession": "दूह शुरू करें",
+      "litresLabel": "दूध (लीटर)",
+      "litresPlaceholder": "जैसे 6.5",
+      "submitSaveEntry": "सेव करें और अगला"
+    },
+    "finance": {
+      "categoryLabel": "श्रेणी",
+      "categoryPlaceholder": "श्रेणी चुनें…",
+      "categoryNamePlaceholder": "जैसे पशु चिकित्सा",
+      "presetLabel": "खर्च विकल्प",
+      "presetPlaceholder": "विकल्प चुनें…",
+      "presetOptionalLabel": "प्रीसेट इस्तेमाल करें (वैकल्पिक)",
+      "presetCustomOption": "कस्टम — खुद भरें",
+      "presetNamePlaceholder": "जैसे चारा 2 बोरी",
+      "amountLabel": "राशि (₹)",
+      "amountOptionalLabel": "राशि (₹, वैकल्पिक)",
+      "amountPlaceholder": "जैसे 500",
+      "dateLabel": "तारीख",
+      "descriptionLabel": "विवरण",
+      "expenseDescPlaceholder": "जैसे मवेशी चारा 2 बोरी",
+      "submitExpense": "खर्च जमा करें",
+      "requestTypeLabel": "अनुरोध प्रकार",
+      "requestTypePlaceholder": "प्रकार चुनें…",
+      "titleLabel": "शीर्षक",
+      "titlePlaceholder": "जैसे तार की जरूरत",
+      "requestDescPlaceholder": "मंज़ूर करने वाले के लिए छोटी बात",
+      "priorityLabel": "प्राथमिकता",
+      "submitRequest": "अनुरोध जमा करें",
+      "rejectNotePlaceholder": "कारण (वैकल्पिक)"
     }
   },
   "success": {
@@ -421,7 +566,12 @@
     "categoryCreated": "काम का प्रकार जोड़ा गया।",
     "taskTemplateCreated": "दिनचर्या सेव हो गई।",
     "categoryUpdated": "काम का प्रकार अपडेट हुआ।",
-    "taskTemplateUpdated": "दिनचर्या अपडेट हुई।"
+    "taskTemplateUpdated": "दिनचर्या अपडेट हुई।",
+    "milkEntrySaved": "दूध सेव हो गया।",
+    "expenseSubmitted": "खर्च जमा हो गया।",
+    "requestSubmitted": "अनुरोध जमा हो गया।",
+    "expenseCategoryCreated": "श्रेणी जुड़ गई।",
+    "expensePresetCreated": "खर्च विकल्प जुड़ गया।"
   },
   "errors": {
     "page": {
@@ -442,7 +592,13 @@
       "loginFailed": "लॉगिन नहीं हुआ",
       "invalidEmailOrPassword": "गलत ईमेल या पासवर्ड",
       "invalidEmployeeCodeOrPin": "गलत कर्मचारी कोड/फ़ोन या PIN",
-      "tooManyLoginAttempts": "बहुत बार कोशिश। बाद में फिर कोशिश करें।"
+      "tooManyLoginAttempts": "बहुत बार कोशिश। बाद में फिर कोशिश करें।",
+      "unknownPhone": "इस नंबर पर कोई कर्मचारी दर्ज नहीं है।",
+      "otpInvalid": "कोड गलत है। फिर कोशिश करें।",
+      "otpExpired": "कोड खत्म हो गया। नया माँगें।",
+      "otpResendWait": "दूसरा कोड माँगने से पहले थोड़ा रुकें।",
+      "smsFailed": "SMS नहीं गया। फिर कोशिश करें।",
+      "smsNotConfigured": "SMS अभी सेट नहीं है। app.textbee.dev से TEXTBEE_API_KEY जोड़ें।"
     },
     "cow": {
       "internalCodeAndNameRequired": "आंतरिक कोड और नाम ज़रूरी हैं।",
@@ -456,7 +612,9 @@
       "codeNamePinRequired": "कर्मचारी कोड, नाम और 4–6 अंकों का PIN भरें।",
       "pinDigits": "PIN 4–6 अंकों का होना चाहिए।",
       "failedCreateEmployee": "कर्मचारी नहीं बना",
-      "failedUpdatePin": "PIN अपडेट नहीं हुआ"
+      "failedUpdatePin": "PIN अपडेट नहीं हुआ",
+      "phoneRequired": "10 अंकों का भारतीय मोबाइल लिखें। कर्मचारी OTP से साइन इन करते हैं।",
+      "phoneTaken": "यह मोबाइल नंबर फार्म पर पहले से है।"
     },
     "location": {
       "nameRequired": "नाम ज़रूरी है।",
@@ -500,6 +658,48 @@
       "videoRequired": "वीडियो रिकॉर्डिंग ज़रूरी है।",
       "cameraFailed": "कैमरा नहीं खुल सका। अनुमति जाँचें और फिर कोशिश करें।",
       "taskAlreadyDone": "यह कार्य पहले ही पूरा हो चुका है सबूत नहीं बदला जा सकता।"
+    },
+    "milk": {
+      "invalidLitres": "सही दूध मात्रा लिखें (0 से अधिक)।",
+      "invalidSession": "सही दूह शिफ्ट चुनें।",
+      "failedOpenSession": "दूध सत्र शुरू नहीं हो सका।",
+      "failedCompleteSession": "दूध सत्र पूरा नहीं हो सका।",
+      "failedReopenSession": "दूध सत्र फिर नहीं खुला।",
+      "failedSaveEntry": "दूध एंट्री सेव नहीं हुई।",
+      "sessionNotFound": "दूध सत्र नहीं मिला।",
+      "sessionClosed": "यह सत्र बंद है।",
+      "sessionAlreadyCompleted": "आज यह शिफ्ट पहले ही पूरी है।",
+      "cowNotFound": "गाय नहीं मिली।",
+      "cowInactive": "यह गाय सक्रिय नहीं है।"
+    },
+    "worker": {
+      "noteRequired": "पहले छोटी सी नोट लिखें।",
+      "photoType": "JPG, PNG या WebP फोटो लगाएँ।",
+      "photoSize": "फोटो 4 MB से कम होनी चाहिए।",
+      "notFound": "वह रिकॉर्ड नहीं मिला।"
+    },
+    "finance": {
+      "invalidAmount": "0 से अधिक सही राशि लिखें।",
+      "invalidDate": "सही तारीख लिखें।",
+      "invalidExpense": "श्रेणी, राशि, तारीख और विवरण भरें।",
+      "invalidRequest": "प्रकार, शीर्षक और विवरण भरें।",
+      "invalidCategory": "सही खर्च श्रेणी चुनें।",
+      "invalidPreset": "विकल्प नाम, विवरण, राशि और श्रेणी भरें।",
+      "invalidRequestType": "सही अनुरोध प्रकार चुनें।",
+      "invalidDecision": "अमान्य फ़ैसला।",
+      "descriptionRequired": "छोटा विवरण लिखें।",
+      "titleRequired": "शीर्षक लिखें।",
+      "presetNameRequired": "इस खर्च विकल्प का नाम लिखें।",
+      "expenseNotFound": "खर्च नहीं मिला।",
+      "requestNotFound": "अनुरोध नहीं मिला।",
+      "alreadyDecided": "इस पर पहले ही फ़ैसला हो चुका है।",
+      "customExpensesDisabled": "कस्टम खर्च बंद है — प्रीसेट चुनें।",
+      "noPresets": "अभी कोई खर्च विकल्प नहीं। एडमिन से जोड़ने को कहें।",
+      "failedCreateExpense": "खर्च जमा नहीं हो सका।",
+      "failedCreateRequest": "अनुरोध जमा नहीं हो सका।",
+      "failedCreateCategory": "श्रेणी नहीं जुड़ सकी।",
+      "failedCreatePreset": "खर्च विकल्प नहीं जुड़ सका।",
+      "failedDecide": "फ़ैसला सेव नहीं हो सका।"
     }
   },
   "status": {
@@ -519,7 +719,13 @@
   },
   "worker": {
     "tagline": "थोड़ी देखभाल। हर दिन।",
-    "nav": { "today": "आज", "tasks": "काम", "scan": "स्कैन", "cows": "गायें", "problems": "समस्या" },
+    "nav": {
+      "today": "आज",
+      "tasks": "काम",
+      "scan": "स्कैन",
+      "cows": "गायें",
+      "problems": "समस्या"
+    },
     "settings": {
       "title": "सेटिंग्स",
       "worker": "लॉग इन नाम",
@@ -554,12 +760,27 @@
       "enterData": "संख्या लिखें",
       "done": "काम पूरा",
       "late": "देर",
-      "needBoth": "पहले दोनों वीडियो बनाएँ"
+      "needBoth": "पहले दोनों वीडियो बनाएँ",
+      "speakLead": "काम: {{name}}।",
+      "speakPlace": "जगह: {{place}}।"
     },
-    "freq": { "daily": "रोज़", "weekly": "साप्ताहिक", "monthly": "मासिक", "event": "ज़रूरत पर" },
-    "tasks": { "schedule": "काम की सूची", "empty": "इस सूची में अभी कुछ नहीं।" },
-    "video": { "hint": "फ़ोन स्थिर रखें। {{min}}–{{max}} सेकंड।" },
-    "voice": { "tap": "बोलने के लिए टैप करें", "listening": "सुन रहे हैं…" },
+    "freq": {
+      "daily": "रोज़",
+      "weekly": "साप्ताहिक",
+      "monthly": "मासिक",
+      "event": "ज़रूरत पर"
+    },
+    "tasks": {
+      "schedule": "काम की सूची",
+      "empty": "इस सूची में अभी कुछ नहीं।"
+    },
+    "video": {
+      "hint": "फ़ोन स्थिर रखें। {{min}}–{{max}} सेकंड।"
+    },
+    "voice": {
+      "tap": "बोलने के लिए टैप करें",
+      "listening": "सुन रहे हैं…"
+    },
     "scan": {
       "title": "गाय का QR स्कैन करें",
       "hint": "कैमरा गाय के टैग पर रखें।",
@@ -594,9 +815,22 @@
       "list": "सारी गायें",
       "search": "नाम या टैग खोजें"
     },
-    "common": { "litres": "लीटर" },
-    "saved": { "milk": "दूध दर्ज हो गया", "health": "सेहत नोट हो गई", "emergency": "आपात सुपरवाइज़र को भेज दिया" },
-    "med": { "checkup": "जाँच", "treatment": "इलाज", "issue": "समस्या", "vaccination": "टीका", "report": "रिपोर्ट", "emergency": "आपात" },
+    "common": {
+      "litres": "लीटर"
+    },
+    "saved": {
+      "milk": "दूध दर्ज हो गया",
+      "health": "सेहत नोट हो गई",
+      "emergency": "आपात सुपरवाइज़र को भेज दिया"
+    },
+    "med": {
+      "checkup": "जाँच",
+      "treatment": "इलाज",
+      "issue": "समस्या",
+      "vaccination": "टीका",
+      "report": "रिपोर्ट",
+      "emergency": "आपात"
+    },
     "problem": {
       "title": "समस्याएँ",
       "openCount": "खुली समस्याएँ",
@@ -614,7 +848,10 @@
       "markResolved": "ठीक हुआ",
       "detailHint": "बोलें, लिखें, या फ़ोटो जोड़ें।"
     },
-    "media": { "photo": "फ़ोटो लें", "typeOrSpeak": "लिखें या बोलें" },
+    "media": {
+      "photo": "फ़ोटो लें",
+      "typeOrSpeak": "लिखें या बोलें"
+    },
     "ptype": {
       "health": "पशु ठीक नहीं",
       "water": "पानी",
@@ -635,8 +872,18 @@
       "material": "सामान या दवाइयाँ नहीं हैं।",
       "other": "कुछ और ध्यान माँगता है।"
     },
-    "history": { "title": "आज पूरे हुए", "none": "आज अभी कुछ पूरा नहीं हुआ।" },
-    "qr": { "title": "गाय के QR कोड", "hint": "यह शीट प्रिंट करके हर गाय पर एक टैग लगाएँ।" },
+    "history": {
+      "title": "आज पूरे हुए",
+      "none": "आज अभी कुछ पूरा नहीं हुआ।"
+    },
+    "qr": {
+      "title": "गाय के QR कोड",
+      "hint": "यह शीट प्रिंट करके हर गाय पर एक टैग लगाएँ।",
+      "print": "शीट प्रिंट करें",
+      "download": "शीट डाउनलोड करें",
+      "downloading": "शीट तैयार हो रही है…",
+      "empty": "अभी कोई गाय नहीं। पहले गाय जोड़ें, फिर टैग छापें।"
+    },
     "inboxHint": "खेत के लोगों की रिपोर्ट।",
     "login": {
       "title": "स्वागत है",
@@ -654,5 +901,271 @@
       "wrongPhone": "10 अंकों का मोबाइल नंबर या कर्मचारी कोड डालें।",
       "management": "प्रबंधन"
     }
+  },
+  "owner": {
+    "tagline": "मालिक",
+    "nav": {
+      "home": "होम",
+      "tasks": "काम",
+      "cows": "गायें",
+      "problems": "समस्याएँ"
+    },
+    "home": {
+      "morning": "सुप्रभात",
+      "afternoon": "नमस्ते",
+      "evening": "शुभ संध्या",
+      "subtitle": "आपकी गौशाला, जहाँ भी आप हों।",
+      "details": "विवरण"
+    },
+    "common": {
+      "viewAll": "सब देखें"
+    },
+    "stat": {
+      "tasksDone": "काम पूरे",
+      "workers": "कर्मचारी लगे",
+      "attention": "ध्यान दें",
+      "photos": "आज की फ़ोटो"
+    },
+    "progress": {
+      "title": "आज की प्रगति",
+      "onTrack": "ठीक चल रहा है",
+      "of": "में से",
+      "tasksCompleted": "काम पूरे",
+      "done": "पूरा",
+      "pending": "बाकी"
+    },
+    "attention": {
+      "title": "ध्यान दें",
+      "viewIssue": "समस्या देखें",
+      "none": "अभी कुछ ध्यान नहीं माँगता।",
+      "overdue": "लेट"
+    },
+    "numbers": {
+      "title": "आज के आंकड़े",
+      "milk": "दूध",
+      "income": "आय",
+      "expenses": "खर्च",
+      "balance": "शेष"
+    },
+    "finance": {
+      "rate": "दूध भाव",
+      "perLitre": "प्रति लीटर",
+      "milkByCow": "गाय के हिसाब से दूध",
+      "note": "आय = दूध × भाव। खर्च गौशाला पर लिखा जाता है।",
+      "addExpense": "खर्च जोड़ें",
+      "expenseName": "किस लिए?"
+    },
+    "cattle": {
+      "title": "पशु",
+      "total": "पशु",
+      "view": "झुंड देखें",
+      "milking": "दुधारू",
+      "calves": "बछड़े",
+      "medical": "इलाज"
+    },
+    "livestock": {
+      "title": "पशुधन"
+    },
+    "cow": {
+      "noMilkYet": "आज अभी दूध नहीं लिखा।"
+    },
+    "stories": {
+      "title": "आज की गौशाला",
+      "subtitle": "छोटे पल। पूरे दिन की देखभाल।",
+      "updates": "अपडेट",
+      "before": "पहले",
+      "after": "बाद"
+    },
+    "recap": {
+      "eyebrow": "हर पल मायने रखता है",
+      "title": "गौशाला में आज",
+      "subtitle": "आपके दिन की देखभाल, एक कहानी में।",
+      "watch": "आज का सार देखें",
+      "moments": "पल",
+      "seconds": "सेकंड"
+    },
+    "activity": {
+      "title": "ताज़ा गतिविधि",
+      "viewTasks": "काम देखें",
+      "empty": "आज अभी कोई गतिविधि नहीं।",
+      "problem": "समस्या बताई गई"
+    },
+    "tasks": {
+      "title": "काम",
+      "done": "पूरे",
+      "missed": "छूटे",
+      "upcoming": "आने वाले",
+      "none": "दिखाने को कोई काम नहीं।"
+    },
+    "task": {
+      "about": "इस काम के बारे में",
+      "doneBy": "किया",
+      "notDone": "अभी पूरा नहीं",
+      "beforeAfter": "पहले / बाद"
+    },
+    "problems": {
+      "title": "समस्याएँ",
+      "openProblems": "खुली समस्याएँ",
+      "resolved": "ठीक",
+      "none": "कोई खुली समस्या नहीं।",
+      "reportedBy": "रिपोर्ट किया"
+    },
+    "problem": {
+      "open": "खुली",
+      "aboutCow": "गाय"
+    },
+    "assign": {
+      "cta": "काम दें",
+      "ctaSub": "किसी कर्मचारी को समय के साथ काम दें",
+      "title": "काम दें",
+      "taskName": "काम क्या है?",
+      "taskPlaceholder": "जैसे पानी की टंकी साफ़ करें",
+      "category": "प्रकार",
+      "worker": "कर्मचारी",
+      "anyWorker": "कोई भी कर्मचारी",
+      "cow": "गाय",
+      "noCow": "कोई गाय नहीं",
+      "date": "तारीख",
+      "time": "समय",
+      "note": "नोट",
+      "optional": "ज़रूरी नहीं",
+      "submit": "काम दें",
+      "sent": "काम दे दिया",
+      "recent": "आज दिए गए",
+      "waiting": "इंतज़ार",
+      "doneByWorker": "कर्मचारी ने पूरा किया",
+      "none": "आज अभी कोई काम नहीं दिया।"
+    },
+    "ledger": {
+      "title": "दूध खरीदने वाले",
+      "cta": "दूध बिक्री और उधार",
+      "ctaSub": "किसने दूध लिया, किसका बाकी है",
+      "outstanding": "उधार बाकी",
+      "recordSale": "बिक्री लिखें",
+      "recordPayment": "पेमेंट लिखें",
+      "buyer": "खरीदार",
+      "buyerPlaceholder": "जैसे अमूल डेयरी",
+      "litres": "लीटर",
+      "rate": "भाव ₹/ली",
+      "amount": "रकम ₹",
+      "sold": "बेचा",
+      "received": "मिला",
+      "balance": "बाकी",
+      "sale": "बिक्री",
+      "payment": "पेमेंट",
+      "none": "अभी कोई खरीदार नहीं। बिक्री लिखकर शुरू करें।",
+      "history": "इतिहास",
+      "allPaid": "सब चुकता",
+      "save": "सेव करें"
+    },
+    "fodder": {
+      "title": "चारा",
+      "manage": "चारा संभालें",
+      "viewStock": "स्टॉक देखें",
+      "subtitle": "पूरी गौशाला का चारा स्टॉक।",
+      "inStock": "स्टॉक में",
+      "low": "कम पड़ रहा है",
+      "days": "दिन बाकी"
+    },
+    "settings": {
+      "title": "सेटिंग्स",
+      "milkRate": "दूध भाव (₹/ली)",
+      "about": "परिचय",
+      "aboutText": "यह ऐप दिखाता है कि कर्मचारी हर दिन गौशाला पर क्या लिखते हैं।",
+      "save": "सेव करें",
+      "saved": "सेव हो गया"
+    },
+    "cat": {
+      "milk": "दूध",
+      "fodder": "चारा",
+      "water": "पानी",
+      "clean": "सफ़ाई",
+      "health": "स्वास्थ्य",
+      "general": "सामान्य"
+    }
+  },
+  "audit": {
+    "events": {
+      "employee": {
+        "created": "कर्मचारी जोड़ा गया",
+        "deactivated": "कर्मचारी निष्क्रिय किया गया"
+      },
+      "cow": {
+        "created": "गाय जोड़ी गई",
+        "tag_changed": "गाय टैग बदला"
+      },
+      "task": {
+        "completed": "काम पूरा हुआ",
+        "verified": "काम जाँचा गया"
+      },
+      "milk": {
+        "entry_created": "दूध एंट्री लिखी गई",
+        "entry_corrected": "दूध एंट्री सुधारी गई",
+        "session_reopened": "दूध सत्र फिर खोला गया"
+      },
+      "expense": {
+        "submitted": "खर्च जमा हुआ",
+        "approved": "खर्च मंजूर",
+        "rejected": "खर्च नामंजूर"
+      },
+      "request": {
+        "submitted": "अनुरोध जमा हुआ",
+        "approved": "अनुरोध मंजूर",
+        "rejected": "अनुरोध नामंजूर"
+      },
+      "problem": {
+        "reported": "समस्या बताई गई",
+        "resolved": "समस्या हल हुई"
+      },
+      "medical": {
+        "logged": "स्वास्थ्य नोट जोड़ा गया",
+        "resolved": "स्वास्थ्य नोट हल हुआ"
+      }
+    }
+  },
+  "guest": {
+    "eyebrow": "मेहमान",
+    "title": "फार्म झलक",
+    "description": "{{farmDate}} का केवल-पढ़ने का दृश्य",
+    "statHerd": "सक्रिय झुंड",
+    "statMilk": "आज दूध",
+    "privacyNote": "मेहमान दृश्य में केवल झुंड संख्या और आज का दूध दिखता है — कर्मचारी, काम, सबूत या पैसे नहीं।",
+    "backHome": "होम"
+  },
+  "finance": {
+    "newExpense": "नया खर्च",
+    "newRequest": "नया अनुरोध",
+    "approve": "मंजूर",
+    "reject": "नामंजूर",
+    "kindExpense": "खर्च",
+    "kindRequest": "अनुरोध",
+    "status": {
+      "SUBMITTED": "लंबित",
+      "APPROVED": "मंजूर",
+      "REJECTED": "नामंजूर"
+    },
+    "priority": {
+      "LOW": "कम",
+      "NORMAL": "सामान्य",
+      "HIGH": "ऊँचा"
+    }
+  },
+  "milk": {
+    "shift": {
+      "MORNING": "सुबह की दूह",
+      "EVENING": "शाम की दूह",
+      "CUSTOM": "कस्टम सत्र"
+    },
+    "status": {
+      "OPEN": "खुला",
+      "COMPLETED": "पूरा"
+    },
+    "boardProgress": "{{recorded}} / {{total}} लिखा · {{litres}} ली",
+    "notRecorded": " ",
+    "sessionClosedHint": "यह सत्र बंद है। एंट्री बदलने के लिए फिर खोलें।"
+  },
+  "speech": {
+    "available": "इस फ़ोन पर आवाज़ तैयार है",
+    "missing": "इस फ़ोन पर {{language}} की आवाज़ नहीं है। सेटिंग में इंस्टॉल करें, नहीं तो अंग्रेज़ी में बोल सकता है।"
   }
 }

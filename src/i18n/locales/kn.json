@@ -34,7 +34,8 @@
     "tagline": "ಪ್ರತಿದಿನ ಕಾಳಜಿ.",
     "completed": "ಪೂರ್ಣ",
     "problems": "ಇನ್ನಷ್ಟು",
-    "edit": "ಸಂಪಾದಿಸಿ"
+    "edit": "ಸಂಪಾದಿಸಿ",
+    "save": "ಉಳಿಸಿ"
   },
   "locale": {
     "en": "English",
@@ -253,6 +254,83 @@
       "activatedBanner": "ದಿನಚರಿ ಸಕ್ರಿಯ   ನಿಯೋಜಿತ ಸಿಬ್ಬಂದಿಗೆ ಇಂದಿನ ಕೆಲಸ ಕಾಣುತ್ತದೆ.",
       "deactivatedBanner": "ದಿನಚರಿ ಆಫ್   ಅದರ ಮುಂದಿನ ತೆರೆದ ಕಾರ್ಯಗಳನ್ನು ತೆರವಾಗಿದೆ.",
       "templateMetaActive": "{{categoryName}} · {{status}} · {{weeks}} ವಾರ(ಗಳು) ಮುಂದೆ"
+    },
+    "milk": {
+      "eyebrow": "ಫಾರ್ಮ್",
+      "title": "ಹಾಲು",
+      "description": "{{farmDate}} ರ ಸೆಷನ್‌ಗಳು ಮತ್ತು ಲೀಟರ್.",
+      "startSession": "ಸೆಷನ್ ಪ್ರಾರಂಭಿಸಿ",
+      "statMorning": "ಬೆಳಿಗ್ಗೆ",
+      "statEvening": "ಸಂಜೆ",
+      "statDaily": "ಇಂದು ಒಟ್ಟು",
+      "trendHeading": "ಕಳೆದ 7 ದಿನ",
+      "sessionsHeading": "ಇಂದಿನ ಸೆಷನ್‌ಗಳು ({{count}})",
+      "emptySessionsTitle": "ಇನ್ನೂ ಹಾಲು ಸೆಷನ್ ಇಲ್ಲ",
+      "emptySessionsHint": "ಬೆಳಿಗ್ಗೆ ಅಥವಾ ಸಂಜೆ ಸೆಷನ್ ಪ್ರಾರಂಭಿಸಿ, ನಂತರ ಪ್ರತಿ ಹಸುವನ್ನು ಬರೆಯಿರಿ.",
+      "sessionMeta": "{{entries}} ಹಸು · {{litres}} ಲೀ · {{by}}",
+      "openSession": "ತೆರೆಯಿರಿ",
+      "sessionDetailDescription": "{{farmDate}} · {{status}}",
+      "backToMilk": "ಎಲ್ಲಾ ಹಾಲು",
+      "completeSession": "ಸೆಷನ್ ಮುಗಿಸಿ",
+      "reopenSession": "ಸೆಷನ್ ಮತ್ತೆ ತೆರೆಯಿರಿ"
+    },
+    "finance": {
+      "eyebrow": "ಫಾರ್ಮ್",
+      "title": "ಹಣಕಾಸು",
+      "description": "ವೆಚ್ಚ ಮತ್ತು ಕೆಲಸಗಾರರ ವಿನಂತಿಗಳನ್ನು ಅನುಮೋದಿಸಿ.",
+      "statPendingExpenses": "ಬಾಕಿ ವೆಚ್ಚ",
+      "statPendingRequests": "ಬಾಕಿ ವಿನಂತಿ",
+      "statTodayApproved": "ಇಂದು ಅನುಮೋದಿತ",
+      "pendingExpensesHeading": "ನೋಡಬೇಕಾದ ವೆಚ್ಚ ({{count}})",
+      "pendingRequestsHeading": "ನೋಡಬೇಕಾದ ವಿನಂತಿ ({{count}})",
+      "emptyPendingExpensesTitle": "ಬಾಕಿ ವೆಚ್ಚವಿಲ್ಲ",
+      "emptyPendingExpensesHint": "ಸಿಬ್ಬಂದಿ ಸಲ್ಲಿಸಿದ ವೆಚ್ಚ ಇಲ್ಲಿ ಕಾಣುತ್ತದೆ.",
+      "emptyPendingRequestsTitle": "ಬಾಕಿ ವಿನಂತಿಯಿಲ್ಲ",
+      "emptyPendingRequestsHint": "ಸಿಬ್ಬಂದಿ ವಿನಂತಿಗಳು ಇಲ್ಲಿ ಕಾಣುತ್ತವೆ.",
+      "recentHeading": "ಇತ್ತೀಚಿನ ನಿರ್ಧಾರಗಳು",
+      "emptyRecentTitle": "ಇನ್ನೂ ನಿರ್ಧಾರವಿಲ್ಲ",
+      "emptyRecentHint": "ಅನುಮೋದಿತ ಮತ್ತು ತಿರಸ್ಕೃತ ವಿಷಯಗಳು ಇಲ್ಲಿ ಕಾಣುತ್ತವೆ.",
+      "setupHeading": "ವೆಚ್ಚ ಸೆಟಪ್",
+      "modeCustomOn": "ಸಿಬ್ಬಂದಿ ಪ್ರಿಸೆಟ್ ಆಯ್ಕೆ ಮಾಡಬಹುದು ಅಥವಾ ತಮ್ಮ ಮೊತ್ತ ಮತ್ತು ವಿವರ ಭರ್ತಿ ಮಾಡಬಹುದು.",
+      "modePresetOnly": "ಸಿಬ್ಬಂದಿ ನಿಮ್ಮ ಪ್ರಿಸೆಟ್‌ಗಳನ್ನು ಮಾತ್ರ ಆಯ್ಕೆ ಮಾಡಬಹುದು — ಸ್ವಂತ ವೆಚ್ಚವಿಲ್ಲ.",
+      "switchToPresetOnly": "ಪ್ರಿಸೆಟ್ ಮಾತ್ರಕ್ಕೆ ಲಾಕ್",
+      "switchToCustom": "ಕಸ್ಟಮ್ ವೆಚ್ಚ ಅನುಮತಿಸಿ",
+      "categoriesHeading": "ವರ್ಗಗಳು",
+      "presetsHeading": "ವೆಚ್ಚ ಆಯ್ಕೆಗಳು",
+      "addCategory": "ವರ್ಗ ಸೇರಿಸಿ",
+      "addPreset": "ಆಯ್ಕೆ ಸೇರಿಸಿ",
+      "emptyPresets": "ಇನ್ನೂ ಆಯ್ಕೆಯಿಲ್ಲ — ಮೇವು ಚೀಲ, ಡೀಸೆಲ್ ಇತ್ಯಾದಿ ಸೇರಿಸಿ."
+    },
+    "audit": {
+      "eyebrow": "ಫಾರ್ಮ್",
+      "title": "ಆಡಿಟ್ ಲಾಗ್",
+      "description": "ಮುಖ್ಯ ಫಾರ್ಮ್ ಕ್ರಿಯೆಗಳ ಸೇರಿಸುವ-ಮಾತ್ರ ಇತಿಹಾಸ.",
+      "emptyTitle": "ಇನ್ನೂ ಆಡಿಟ್ ಇಲ್ಲ",
+      "emptyHint": "ಅನುಮೋದನೆ, ಹಾಲು ನಮೂದು ಮತ್ತು ಇತರ ಮುಖ್ಯ ಕ್ರಿಯೆಗಳು ಇಲ್ಲಿ ಕಾಣುತ್ತವೆ.",
+      "systemActor": "ಸಿಸ್ಟಮ್"
+    },
+    "reports": {
+      "eyebrow": "ಫಾರ್ಮ್",
+      "title": "ವರದಿಗಳು",
+      "description": "{{dateKey}} ರ ಸ್ನ್ಯಾಪ್‌ಶಾಟ್",
+      "opsHeading": "ಇಂದಿನ ಕಾರ್ಯಾಚರಣೆ",
+      "opsTotal": "ನಿಗದಿ",
+      "opsDone": "ಮುಗಿದಿದೆ",
+      "opsOverdue": "ತಡವಾಗಿದೆ",
+      "opsPending": "ಇನ್ನೂ ತೆರೆದಿದೆ",
+      "opsTrendHeading": "7 ದಿನ ಪೂರ್ಣ %",
+      "opsTrendHint": "ನಿಗದಿತ ದಿನದೊಳಗೆ ಮುಗಿದ ಅಥವಾ ಪರಿಶೀಲಿಸಿದ ಕೆಲಸದ ಪಾಲು.",
+      "milkHeading": "ಹಾಲು",
+      "milkMorning": "ಬೆಳಿಗ್ಗೆ (ಲೀ)",
+      "milkEvening": "ಸಂಜೆ (ಲೀ)",
+      "milkToday": "ಇಂದು ಒಟ್ಟು (ಲೀ)",
+      "milk7d": "7 ದಿನ ಒಟ್ಟು (ಲೀ)",
+      "milkTrendHeading": "7 ದಿನ ಲೀಟರ್",
+      "financeHeading": "ಹಣಕಾಸು",
+      "financePending": "ಬಾಕಿ ವಿಷಯಗಳು",
+      "financeToday": "ಇಂದು ಅನುಮೋದಿತ",
+      "finance7d": "7 ದಿನ ಅನುಮೋದಿತ",
+      "finance30d": "30 ದಿನ ಅನುಮೋದಿತ"
     }
   },
   "employee": {
@@ -281,7 +359,39 @@
       "progressLabel": "{{done}} / {{total}} ಕೆಲಸ ಪೂರ್ಣ",
       "currentWork": "ಪ್ರಸ್ತುತ ಕೆಲಸ"
     },
-    "desktopBlockedReason": "ಉದ್ಯೋಗಿ ಆ್ಯಪ್ ನಿಜವಾದ ಮೊಬೈಲ್‌ನಲ್ಲಿ ಮಾತ್ರ. ಈ ಲಿಂಕ್ ಫೋನ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ."
+    "desktopBlockedReason": "ಉದ್ಯೋಗಿ ಆ್ಯಪ್ ನಿಜವಾದ ಮೊಬೈಲ್‌ನಲ್ಲಿ ಮಾತ್ರ. ಈ ಲಿಂಕ್ ಫೋನ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ.",
+    "milk": {
+      "eyebrow": "ಕೆಲಸಗಾರ",
+      "title": "ಹಾಲು",
+      "description": "{{displayName}} · {{farmDate}}",
+      "todayTotal": "ಇಂದು ಬರೆದಿದೆ",
+      "backToTasks": "ಕೆಲಸ",
+      "backToMilk": "ಹಾಲು ಪಟ್ಟಿ",
+      "openSessionsHeading": "ತೆರೆದ ಸೆಷನ್‌ಗಳು ({{count}})",
+      "emptyOpenTitle": "ತೆರೆದ ಸೆಷನ್ ಇಲ್ಲ",
+      "emptyOpenHint": "ಸೆಷನ್ ಪ್ರಾರಂಭಿಸಿ, ನಂತರ ಹಸು-ಹಸು ಲೀಟರ್ ಬರೆಯಿರಿ.",
+      "enterMilk": "ಹಾಲು ಬರೆಯಿರಿ",
+      "todayLinkTitle": "ಹಾಲು ನಮೂದು",
+      "todayLinkHint": "ಇಂದಿನ ಕರೆ ಪ್ರಾರಂಭಿಸಿ ಅಥವಾ ಮುಂದುವರಿಸಿ.",
+      "todayLinkOpen": "{{count}} ಸೆಷನ್ ತೆರೆದಿದೆ",
+      "todayLinkButton": "ಹಾಲು"
+    },
+    "finance": {
+      "eyebrow": "ಕೆಲಸಗಾರ",
+      "title": "ಹಣಕಾಸು",
+      "description": "{{displayName}} ರ ವೆಚ್ಚ ಮತ್ತು ವಿನಂತಿಗಳು",
+      "backToTasks": "ಕೆಲಸ",
+      "myExpensesHeading": "ನನ್ನ ವೆಚ್ಚ ({{count}})",
+      "myRequestsHeading": "ನನ್ನ ವಿನಂತಿ ({{count}})",
+      "emptyExpensesTitle": "ಇನ್ನೂ ವೆಚ್ಚವಿಲ್ಲ",
+      "emptyExpensesHint": "ಮೇವು, ಡೀಸೆಲ್ ಅಥವಾ ಇತರ ಫಾರ್ಮ್ ವೆಚ್ಚ ಸಲ್ಲಿಸಿ.",
+      "emptyRequestsTitle": "ಇನ್ನೂ ವಿನಂತಿಯಿಲ್ಲ",
+      "emptyRequestsHint": "ರಜೆ, ಸಾಮಗ್ರಿ ಅಥವಾ ಖರೀದಿ ಇಲ್ಲಿ ಕೇಳಿ.",
+      "todayLinkTitle": "ವೆಚ್ಚ ಮತ್ತು ವಿನಂತಿ",
+      "todayLinkHint": "ವೆಚ್ಚ ಸಲ್ಲಿಸಿ ಅಥವಾ ಅನುಮೋದನೆ ಕೇಳಿ.",
+      "todayLinkButton": "ಹಣಕಾಸು",
+      "presetOnlyHint": "ನಿಮ್ಮ ಫಾರ್ಮ್ ಆಡ್ಮಿನ್ ವೆಚ್ಚ ಪಟ್ಟಿಯಿಂದ ಮಾತ್ರ ಆಯ್ಕೆ ಮಾಡಲು ಬಿಡುತ್ತದೆ."
+    }
   },
   "proof": {
     "recorder": {
@@ -370,7 +480,8 @@
       "roleLabel": "ಪಾತ್ರ",
       "roleEmployee": "ಉದ್ಯೋಗಿ ಫೋನ್ ಆ್ಯಪ್",
       "roleSupervisor": "ಮೇಲ್ವಿಚಾರಕ ಕೆಲಸ ಮೇಲ್ವಿಚಾರ",
-      "submitAddEmployee": "ವ್ಯಕ್ತಿ ಸೇರಿಸಿ"
+      "submitAddEmployee": "ವ್ಯಕ್ತಿ ಸೇರಿಸಿ",
+      "phoneHint": "ಸೈನ್ ಇನ್‌ಗೆ ಈ ಸಂಖ್ಯೆಗೆ 6 ಅಂಕಿಯ OTP ಬರುತ್ತದೆ."
     },
     "tasks": {
       "categoryNameLabel": "ಕೆಲಸದ ಪ್ರಕಾರದ ಹೆಸರು",
@@ -409,6 +520,40 @@
       "horizonWeeksLabel": "ಮುಂದಿನ ವಾರಗಳು",
       "horizonWeeksPlaceholder": "e.g. 1",
       "horizonWeeksHint": "ಸಕ್ರಿಯವಾಗಿರುವಾಗ ಇಷ್ಟು ವಾರಗಳ ಕಾರ್ಯಗಳನ್ನು ಮುಂದಕ್ಕೆ ರಚಿಸಲಾಗುತ್ತದೆ (1–8)."
+    },
+    "milk": {
+      "shiftLabel": "ಶಿಫ್ಟ್",
+      "notesOptionalLabel": "ಟಿಪ್ಪಣಿ (ಐಚ್ಛಿಕ)",
+      "notesPlaceholder": "ಉದಾ. ಶೆಡ್ A ಮೊದಲು",
+      "submitOpenSession": "ಕರೆ ಪ್ರಾರಂಭಿಸಿ",
+      "litresLabel": "ಹಾಲು (ಲೀಟರ್)",
+      "litresPlaceholder": "ಉದಾ. 6.5",
+      "submitSaveEntry": "ಉಳಿಸಿ ಮತ್ತು ಮುಂದೆ"
+    },
+    "finance": {
+      "categoryLabel": "ವರ್ಗ",
+      "categoryPlaceholder": "ವರ್ಗ ಆಯ್ಕೆಮಾಡಿ…",
+      "categoryNamePlaceholder": "ಉದಾ. ಪಶುವೈದ್ಯ",
+      "presetLabel": "ವೆಚ್ಚ ಆಯ್ಕೆ",
+      "presetPlaceholder": "ಆಯ್ಕೆ ಮಾಡಿ…",
+      "presetOptionalLabel": "ಪ್ರಿಸೆಟ್ ಬಳಸಿ (ಐಚ್ಛಿಕ)",
+      "presetCustomOption": "ಕಸ್ಟಮ್ — ನಾನೇ ಭರ್ತಿ",
+      "presetNamePlaceholder": "ಉದಾ. ಮೇವು 2 ಚೀಲ",
+      "amountLabel": "ಮೊತ್ತ (₹)",
+      "amountOptionalLabel": "ಮೊತ್ತ (₹, ಐಚ್ಛಿಕ)",
+      "amountPlaceholder": "ಉದಾ. 500",
+      "dateLabel": "ದಿನಾಂಕ",
+      "descriptionLabel": "ವಿವರ",
+      "expenseDescPlaceholder": "ಉದಾ. ಜಾನುವಾರು ಮೇವು 2 ಚೀಲ",
+      "submitExpense": "ವೆಚ್ಚ ಸಲ್ಲಿಸಿ",
+      "requestTypeLabel": "ವಿನಂತಿ ಪ್ರಕಾರ",
+      "requestTypePlaceholder": "ಪ್ರಕಾರ ಆಯ್ಕೆಮಾಡಿ…",
+      "titleLabel": "ಶೀರ್ಷಿಕೆ",
+      "titlePlaceholder": "ಉದಾ. ಬೇಲಿ ತಂತಿ ಬೇಕು",
+      "requestDescPlaceholder": "ಅನುಮೋದಕರಿಗೆ ಸಣ್ಣ ವಿವರ",
+      "priorityLabel": "ಆದ್ಯತೆ",
+      "submitRequest": "ವಿನಂತಿ ಸಲ್ಲಿಸಿ",
+      "rejectNotePlaceholder": "ಕಾರಣ (ಐಚ್ಛಿಕ)"
     }
   },
   "success": {
@@ -421,7 +566,12 @@
     "categoryCreated": "ಕೆಲಸದ ಪ್ರಕಾರ ಸೇರಿಸಲಾಗಿದೆ.",
     "taskTemplateCreated": "ದಿನಚರಿ ಉಳಿಸಲಾಗಿದೆ.",
     "categoryUpdated": "ಕೆಲಸದ ಪ್ರಕಾರ ನವೀಕರಿಸಲಾಗಿದೆ.",
-    "taskTemplateUpdated": "ದಿನಚರಿ ನವೀಕರಿಸಲಾಗಿದೆ."
+    "taskTemplateUpdated": "ದಿನಚರಿ ನವೀಕರಿಸಲಾಗಿದೆ.",
+    "milkEntrySaved": "ಹಾಲು ಉಳಿಸಲಾಗಿದೆ.",
+    "expenseSubmitted": "ವೆಚ್ಚ ಸಲ್ಲಿಸಲಾಗಿದೆ.",
+    "requestSubmitted": "ವಿನಂತಿ ಸಲ್ಲಿಸಲಾಗಿದೆ.",
+    "expenseCategoryCreated": "ವರ್ಗ ಸೇರಿದೆ.",
+    "expensePresetCreated": "ವೆಚ್ಚ ಆಯ್ಕೆ ಸೇರಿದೆ."
   },
   "errors": {
     "page": {
@@ -442,7 +592,13 @@
       "loginFailed": "ಲಾಗಿನ್ ವಿಫಲ",
       "invalidEmailOrPassword": "ತಪ್ಪಾದ ಇಮೇಲ್ ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್",
       "invalidEmployeeCodeOrPin": "ತಪ್ಪಾದ ಉದ್ಯೋಗಿ ಕೋಡ್/ಫೋನ್ ಅಥವಾ PIN",
-      "tooManyLoginAttempts": "ಹಲವು ಬಾರಿ ಪ್ರಯತ್ನ. ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+      "tooManyLoginAttempts": "ಹಲವು ಬಾರಿ ಪ್ರಯತ್ನ. ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "unknownPhone": "ಆ ಸಂಖ್ಯೆಯಲ್ಲಿ ಯಾವುದೇ ಕೆಲಸಗಾರರಿಲ್ಲ.",
+      "otpInvalid": "ಕೋಡ್ ತಪ್ಪು. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "otpExpired": "ಕೋಡ್ ಅವಧಿ ಮುಗಿದಿದೆ. ಹೊಸದನ್ನು ಕೇಳಿ.",
+      "otpResendWait": "ಇನ್ನೊಂದು ಕೋಡ್ ಕೇಳುವ ಮೊದಲು ಸ್ವಲ್ಪ ನಿರೀಕ್ಷಿಸಿ.",
+      "smsFailed": "SMS ಕಳುಹಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "smsNotConfigured": "SMS ಇನ್ನೂ ಸೆಟ್ ಆಗಿಲ್ಲ. app.textbee.dev ನಿಂದ TEXTBEE_API_KEY ಸೇರಿಸಿ."
     },
     "cow": {
       "internalCodeAndNameRequired": "ಆಂತರಿಕ ಕೋಡ್ ಮತ್ತು ಹೆಸರು ಅಗತ್ಯ.",
@@ -456,7 +612,9 @@
       "codeNamePinRequired": "ಉದ್ಯೋಗಿ ಕೋಡ್, ಹೆಸರು ಮತ್ತು 4–6 ಅಂಕಿಯ PIN ತುಂಬಿ.",
       "pinDigits": "PIN 4–6 ಅಂಕಿಗಳಾಗಿರಬೇಕು.",
       "failedCreateEmployee": "ಉದ್ಯೋಗಿ ರಚಿಸಲು ವಿಫಲ",
-      "failedUpdatePin": "PIN ನವೀಕರಿಸಲು ವಿಫಲ"
+      "failedUpdatePin": "PIN ನವೀಕರಿಸಲು ವಿಫಲ",
+      "phoneRequired": "10 ಅಂಕಿಯ ಭಾರತೀಯ ಮೊಬೈಲ್ ಸೇರಿಸಿ. ಕೆಲಸಗಾರರು OTP ನಿಂದ ಸೈನ್ ಇನ್ ಮಾಡುತ್ತಾರೆ.",
+      "phoneTaken": "ಆ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಫಾರ್ಮ್‌ನಲ್ಲಿ ಈಗಾಗಲೇ ಇದೆ."
     },
     "location": {
       "nameRequired": "ಹೆಸರು ಅಗತ್ಯ.",
@@ -500,6 +658,48 @@
       "videoRequired": "ವೀಡಿಯೊ ರೆಕಾರ್ಡಿಂಗ್ ಅಗತ್ಯ.",
       "cameraFailed": "ಕ್ಯಾಮೆರಾ ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಅನುಮತಿಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
       "taskAlreadyDone": "ಈ ಕಾರ್ಯ ಈಗಾಗಲೇ ಪೂರ್ಣವಾಗಿದೆ ಪುರಾವೆಯನ್ನು ಬದಲಾಯಿಸಲಾಗುವುದಿಲ್ಲ."
+    },
+    "milk": {
+      "invalidLitres": "ಸರಿಯಾದ ಹಾಲು ಪ್ರಮಾಣ ಬರೆಯಿರಿ (0 ಕ್ಕಿಂತ ಹೆಚ್ಚು).",
+      "invalidSession": "ಸರಿಯಾದ ಕರೆ ಶಿಫ್ಟ್ ಆಯ್ಕೆಮಾಡಿ.",
+      "failedOpenSession": "ಹಾಲು ಸೆಷನ್ ಪ್ರಾರಂಭವಾಗಲಿಲ್ಲ.",
+      "failedCompleteSession": "ಹಾಲು ಸೆಷನ್ ಮುಗಿಯಲಿಲ್ಲ.",
+      "failedReopenSession": "ಹಾಲು ಸೆಷನ್ ಮತ್ತೆ ತೆರೆಯಲಿಲ್ಲ.",
+      "failedSaveEntry": "ಹಾಲು ನಮೂದು ಉಳಿಸಲಿಲ್ಲ.",
+      "sessionNotFound": "ಹಾಲು ಸೆಷನ್ ಸಿಗಲಿಲ್ಲ.",
+      "sessionClosed": "ಈ ಸೆಷನ್ ಮುಚ್ಚಿದೆ.",
+      "sessionAlreadyCompleted": "ಆ ಶಿಫ್ಟ್ ಇಂದು ಈಗಾಗಲೇ ಮುಗಿದಿದೆ.",
+      "cowNotFound": "ಹಸು ಸಿಗಲಿಲ್ಲ.",
+      "cowInactive": "ಈ ಹಸು ಸಕ್ರಿಯವಾಗಿಲ್ಲ."
+    },
+    "worker": {
+      "noteRequired": "ಮೊದಲು ಸಣ್ಣ ಟಿಪ್ಪಣಿ ಬರೆಯಿರಿ.",
+      "photoType": "JPG, PNG ಅಥವಾ WebP ಫೋಟೋ ಬಳಸಿ.",
+      "photoSize": "ಫೋಟೋ 4 MB ಕ್ಕಿಂತ ಕಡಿಮೆ ಇರಬೇಕು.",
+      "notFound": "ಆ ದಾಖಲೆ ಸಿಗಲಿಲ್ಲ."
+    },
+    "finance": {
+      "invalidAmount": "0 ಕ್ಕಿಂತ ಹೆಚ್ಚಿನ ಸರಿಯಾದ ಮೊತ್ತ ಬರೆಯಿರಿ.",
+      "invalidDate": "ಸರಿಯಾದ ದಿನಾಂಕ ಬರೆಯಿರಿ.",
+      "invalidExpense": "ವರ್ಗ, ಮೊತ್ತ, ದಿನಾಂಕ ಮತ್ತು ವಿವರ ಭರ್ತಿ ಮಾಡಿ.",
+      "invalidRequest": "ಪ್ರಕಾರ, ಶೀರ್ಷಿಕೆ ಮತ್ತು ವಿವರ ಭರ್ತಿ ಮಾಡಿ.",
+      "invalidCategory": "ಸರಿಯಾದ ವೆಚ್ಚ ವರ್ಗ ಆಯ್ಕೆಮಾಡಿ.",
+      "invalidPreset": "ಆಯ್ಕೆ ಹೆಸರು, ವಿವರ, ಮೊತ್ತ ಮತ್ತು ವರ್ಗ ಭರ್ತಿ ಮಾಡಿ.",
+      "invalidRequestType": "ಸರಿಯಾದ ವಿನಂತಿ ಪ್ರಕಾರ ಆಯ್ಕೆಮಾಡಿ.",
+      "invalidDecision": "ಅಮಾನ್ಯ ನಿರ್ಧಾರ.",
+      "descriptionRequired": "ಸಣ್ಣ ವಿವರ ಬರೆಯಿರಿ.",
+      "titleRequired": "ಶೀರ್ಷಿಕೆ ಬರೆಯಿರಿ.",
+      "presetNameRequired": "ಈ ವೆಚ್ಚ ಆಯ್ಕೆಗೆ ಹೆಸರು ಬರೆಯಿರಿ.",
+      "expenseNotFound": "ವೆಚ್ಚ ಸಿಗಲಿಲ್ಲ.",
+      "requestNotFound": "ವಿನಂತಿ ಸಿಗಲಿಲ್ಲ.",
+      "alreadyDecided": "ಇದರ ಬಗ್ಗೆ ಈಗಾಗಲೇ ನಿರ್ಧಾರವಾಗಿದೆ.",
+      "customExpensesDisabled": "ಕಸ್ಟಮ್ ವೆಚ್ಚ ಮುಚ್ಚಿದೆ — ಪ್ರಿಸೆಟ್ ಆಯ್ಕೆಮಾಡಿ.",
+      "noPresets": "ಇನ್ನೂ ವೆಚ್ಚ ಆಯ್ಕೆಯಿಲ್ಲ. ಆಡ್ಮಿನ್ ಸೇರಿಸಲು ಕೇಳಿ.",
+      "failedCreateExpense": "ವೆಚ್ಚ ಸಲ್ಲಿಸಲಾಗಲಿಲ್ಲ.",
+      "failedCreateRequest": "ವಿನಂತಿ ಸಲ್ಲಿಸಲಾಗಲಿಲ್ಲ.",
+      "failedCreateCategory": "ವರ್ಗ ಸೇರಲಿಲ್ಲ.",
+      "failedCreatePreset": "ವೆಚ್ಚ ಆಯ್ಕೆ ಸೇರಲಿಲ್ಲ.",
+      "failedDecide": "ನಿರ್ಧಾರ ಉಳಿಸಲಾಗಲಿಲ್ಲ."
     }
   },
   "status": {
@@ -516,5 +716,456 @@
     "REJECTED": "ತಿರಸ್ಕರಿಸಲಾಗಿದೆ",
     "SKIPPED": "ಬಿಟ್ಟುಬಿಡಲಾಗಿದೆ",
     "CANCELLED": "ರದ್ದು"
+  },
+  "worker": {
+    "tagline": "ಸ್ವಲ್ಪ ಕಾಳಜಿ. ಪ್ರತಿದಿನ.",
+    "nav": {
+      "today": "ಇಂದು",
+      "tasks": "ಕೆಲಸ",
+      "scan": "ಸ್ಕ್ಯಾನ್",
+      "cows": "ಹಸುಗಳು",
+      "problems": "ಸಮಸ್ಯೆ"
+    },
+    "settings": {
+      "title": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+      "worker": "ಲಾಗಿನ್ ಆಗಿದ್ದೀರಿ",
+      "qrSheet": "ಹಸುವಿನ QR ಮುದ್ರಿಸಿ",
+      "about": "ಬಗ್ಗೆ",
+      "aboutBody": "ದಿನನಿತ್ಯದ ಗೋಶಾಲೆ ಕೆಲಸ, ಹಸು ದಾಖಲೆಗಳು ಮತ್ತು ಸಮಸ್ಯೆಗಳು.",
+      "logout": "ಲಾಗ್ ಔಟ್"
+    },
+    "today": {
+      "morning": "ಶುಭೋದಯ",
+      "afternoon": "ನಮಸ್ಕಾರ",
+      "evening": "ಶುಭ ಸಂಜೆ",
+      "sub": "ಇಂದಿನ ನಿಮ್ಮ ಕೆಲಸ.",
+      "tasksDone": "ಕೆಲಸ ಮುಗಿದಿವೆ",
+      "current": "ಈಗಿನ ಕೆಲಸ",
+      "remaining": "ಉಳಿದ ಕೆಲಸ",
+      "remainingHint": "ಯಾವುದಾದರೂ ಕೆಲಸ ಮೊದಲು ಮಾಡಬಹುದು.",
+      "allDone": "ಎಲ್ಲಾ ಕೆಲಸ ಮುಗಿಯಿತು!",
+      "thanks": "ಸ್ವಲ್ಪ ಕಾಳಜಿ ದೊಡ್ಡದು. ಬಂದಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದ.",
+      "scanCow": "ಹಸು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ"
+    },
+    "task": {
+      "before": "ಮೊದಲ ವೀಡಿಯೊ",
+      "after": "ನಂತರದ ವೀಡಿಯೊ",
+      "listen": "ಕೇಳಿ",
+      "reportProblem": "ಸಮಸ್ಯೆ ತಿಳಿಸಿ",
+      "markDone": "ಮುಗಿಯಿತು ಎಂದು ಗುರುತಿಸಿ",
+      "recordBefore": "ಮೊದಲ ವೀಡಿಯೊ ರೆಕಾರ್ಡ್ ಮಾಡಿ",
+      "recordAfter": "ನಂತರದ ವೀಡಿಯೊ ರೆಕಾರ್ಡ್ ಮಾಡಿ",
+      "steps": "ಹಂತಗಳು",
+      "addNote": "ಧ್ವನಿ ಟಿಪ್ಪಣಿ ಸೇರಿಸಿ",
+      "enterData": "ಸಂಖ್ಯೆಗಳನ್ನು ಬರೆಯಿರಿ",
+      "done": "ಕೆಲಸ ಪೂರ್ಣ",
+      "late": "ತಡವಾಗಿದೆ",
+      "needBoth": "ಮೊದಲು ಎರಡೂ ವೀಡಿಯೊ ರೆಕಾರ್ಡ್ ಮಾಡಿ",
+      "speakLead": "ಕೆಲಸ: {{name}}.",
+      "speakPlace": "ಸ್ಥಳ: {{place}}."
+    },
+    "freq": {
+      "daily": "ಪ್ರತಿದಿನ",
+      "weekly": "ವಾರಕ್ಕೊಮ್ಮೆ",
+      "monthly": "ತಿಂಗಳಿಗೊಮ್ಮೆ",
+      "event": "ಬೇಕಾದಾಗ"
+    },
+    "tasks": {
+      "schedule": "ಕೆಲಸದ ಪಟ್ಟಿ",
+      "empty": "ಈ ಪಟ್ಟಿಯಲ್ಲಿ ಇನ್ನೂ ಏನೂ ಇಲ್ಲ."
+    },
+    "video": {
+      "hint": "ಫೋನ್ ಸ್ಥಿರವಾಗಿ ಹಿಡಿಯಿರಿ. {{min}}–{{max}} ಸೆಕೆಂಡು."
+    },
+    "voice": {
+      "tap": "ಮಾತನಾಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ",
+      "listening": "ಕೇಳುತ್ತಿದ್ದೇನೆ…"
+    },
+    "scan": {
+      "title": "ಹಸುವಿನ QR ಸ್ಕ್ಯಾನ್",
+      "hint": "ಕ್ಯಾಮೆರಾವನ್ನು ಹಸುವಿನ ಟ್ಯಾಗ್‌ಗೆ ತೋರಿಸಿ.",
+      "enterTag": "ಅಥವಾ ಟ್ಯಾಗ್ ಸಂಖ್ಯೆ ಬರೆಯಿರಿ",
+      "go": "ಹಸು ತೆರೆಯಿರಿ",
+      "notFound": "ಆ ಟ್ಯಾಗ್‌ನ ಹಸು ಇಲ್ಲ",
+      "allow": "ಸ್ಕ್ಯಾನ್‌ಗೆ ಕ್ಯಾಮೆರಾ ಆನ್ ಮಾಡಿ"
+    },
+    "cow": {
+      "milking": "ಹಾಲು ಕರೆಯುವ",
+      "dry": "ಒಣ",
+      "calf": "ಕರು",
+      "bull": "ಹೋರಿ",
+      "all": "ಎಲ್ಲಾ",
+      "logMilk": "ಹಾಲು ಬರೆಯಿರಿ",
+      "history": "ಇತಿಹಾಸ",
+      "milkTrend": "ಹಾಲು — ಕಳೆದ 7 ದಿನ",
+      "todaysMilk": "ಇಂದಿನ ಹಾಲು",
+      "avg": "ಸರಾಸರಿ",
+      "health": "ಆರೋಗ್ಯ ಮತ್ತು ಚಿಕಿತ್ಸೆ",
+      "lastCheckup": "ಕೊನೆಯ ತಪಾಸಣೆ",
+      "noCheckup": "ಇನ್ನೂ ತಪಾಸಣೆ ಇಲ್ಲ",
+      "monthlyHint": "ತಪಾಸಣೆ ತಿಂಗಳಿಗೊಮ್ಮೆ.",
+      "reportEmergency": "ತುರ್ತು ತಿಳಿಸಿ",
+      "emergencyWhat": "ಏನಾಯಿತು?",
+      "addReport": "ರಿಪೋರ್ಟ್ ಸೇರಿಸಿ",
+      "addCheckup": "ತಪಾಸಣೆ ಸೇರಿಸಿ",
+      "medicalHistory": "ಚಿಕಿತ್ಸೆಯ ಇತಿಹಾಸ",
+      "noMedical": "ಇನ್ನೂ ದಾಖಲೆ ಇಲ್ಲ.",
+      "pending": "ಬಾಕಿ",
+      "markResolved": "ಸರಿಪಡಿಸಲಾಗಿದೆ",
+      "list": "ಎಲ್ಲಾ ಹಸುಗಳು",
+      "search": "ಹೆಸರು ಅಥವಾ ಟ್ಯಾಗ್ ಹುಡುಕಿ"
+    },
+    "common": {
+      "litres": "ಲೀಟರ್"
+    },
+    "saved": {
+      "milk": "ಹಾಲು ದಾಖಲಾಯಿತು",
+      "health": "ಆರೋಗ್ಯ ದಾಖಲಾಯಿತು",
+      "emergency": "ತುರ್ತು ಮೇಲ್ವಿಚಾರಕರಿಗೆ ಕಳುಹಿಸಲಾಗಿದೆ"
+    },
+    "med": {
+      "checkup": "ತಪಾಸಣೆ",
+      "treatment": "ಚಿಕಿತ್ಸೆ",
+      "issue": "ಸಮಸ್ಯೆ",
+      "vaccination": "ಲಸಿಕೆ",
+      "report": "ರಿಪೋರ್ಟ್",
+      "emergency": "ತುರ್ತು"
+    },
+    "problem": {
+      "title": "ಸಮಸ್ಯೆಗಳು",
+      "openCount": "ತೆರೆದ ಸಮಸ್ಯೆಗಳು",
+      "none": "ಇನ್ನೂ ಸಮಸ್ಯೆ ಇಲ್ಲ.",
+      "mine": "ನನ್ನ ರಿಪೋರ್ಟ್",
+      "report": "ಸಮಸ್ಯೆ ತಿಳಿಸಿ",
+      "pick": "ಸಮಸ್ಯೆ ಏನು?",
+      "location": "ಎಲ್ಲಿ?",
+      "locationPlaceholder": "ಉದಾ. ಶೆಡ್ C",
+      "note": "ವಿವರಿಸಿ",
+      "submit": "ಮೇಲ್ವಿಚಾರಕರಿಗೆ ಕಳುಹಿಸಿ",
+      "sent": "ಮೇಲ್ವಿಚಾರಕರಿಗೆ ತಿಳಿಸಲಾಗಿದೆ",
+      "attachCow": "ಯಾವ ಹಸು? (ಐಚ್ಛಿಕ)",
+      "resolved": "ಸರಿ",
+      "markResolved": "ಸರಿಪಡಿಸಲಾಗಿದೆ",
+      "detailHint": "ಮಾತನಾಡಿ, ಬರೆಯಿರಿ, ಅಥವಾ ಫೋಟೋ ಸೇರಿಸಿ."
+    },
+    "media": {
+      "photo": "ಫೋಟೋ ತೆಗೆಯಿರಿ",
+      "typeOrSpeak": "ಬರೆಯಿರಿ ಅಥವಾ ಮಾತನಾಡಿ"
+    },
+    "ptype": {
+      "health": "ಪ್ರಾಣಿ ಸಮಸ್ಯೆ",
+      "water": "ನೀರು",
+      "fodder": "ಮೇವು",
+      "clean": "ಸ್ವಚ್ಛತೆ",
+      "equipment": "ಸಾಧನ",
+      "electricity": "ವಿದ್ಯುತ್",
+      "material": "ಸಾಮಗ್ರಿ ಇಲ್ಲ",
+      "other": "ಬೇರೆ ಏನಾದರೂ"
+    },
+    "ptypeDesc": {
+      "health": "ಪ್ರಾಣಿ ಅನಾರೋಗ್ಯ, ಗಾಯ ಅಥವಾ ತಿನ್ನುತ್ತಿಲ್ಲ.",
+      "water": "ನೀರು ಇಲ್ಲ, ನಲ್ಲಿ ಸೋರಿಕೆ ಅಥವಾ ಪಂಪ್ ಕೆಟ್ಟಿದೆ.",
+      "fodder": "ಸಾಕಷ್ಟು ಮೇವು ಇಲ್ಲ ಅಥವಾ ಕೆಟ್ಟ ಮೇವು.",
+      "clean": "ಶೆಡ್ ಕೊಳಕು, ಚರಂಡಿ ಮುಚ್ಚಿದೆ ಅಥವಾ ಕಸ ಜಮಾ.",
+      "equipment": "ಒಂದು ಸಾಧನ ಅಥವಾ ಯಂತ್ರ ಕೆಟ್ಟಿದೆ.",
+      "electricity": "ವಿದ್ಯುತ್ ಇಲ್ಲ ಅಥವಾ ದೀಪ ಚಾಲನೆಯಲ್ಲಿಲ್ಲ.",
+      "material": "ಸಾಮಗ್ರಿ ಅಥವಾ ಔಷಧ ಇಲ್ಲ.",
+      "other": "ಬೇರೆ ಏನಾದರೂ ಗಮನ ಬೇಕು."
+    },
+    "history": {
+      "title": "ಇಂದು ಮುಗಿದವು",
+      "none": "ಇಂದು ಇನ್ನೂ ಏನೂ ಮುಗಿದಿಲ್ಲ."
+    },
+    "qr": {
+      "title": "ಹಸುವಿನ QR ಕೋಡ್",
+      "hint": "ಈ ಶೀಟ್ ಮುದ್ರಿಸಿ ಪ್ರತಿ ಹಸುವಿಗೆ ಒಂದು ಟ್ಯಾಗ್ ಅಂಟಿಸಿ.",
+      "print": "ಶೀಟ್ ಮುದ್ರಿಸಿ",
+      "download": "ಶೀಟ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+      "downloading": "ಶೀಟ್ ತಯಾರಾಗುತ್ತಿದೆ…",
+      "empty": "ಇನ್ನೂ ಹಸುಗಳಿಲ್ಲ. ಮೊದಲು ಹಸು ಸೇರಿಸಿ, ನಂತರ ಟ್ಯಾಗ್ ಮುದ್ರಿಸಿ."
+    },
+    "inboxHint": "ಹೊಲದ ಜನರ ರಿಪೋರ್ಟ್.",
+    "login": {
+      "title": "ಸ್ವಾಗತ",
+      "sub": "ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಬರೆಯಿರಿ",
+      "mobile": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ",
+      "sendOtp": "ಕೋಡ್ ಕಳುಹಿಸಿ",
+      "sending": "ಕೋಡ್ ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ…",
+      "otpHint": "ಈ ಸಂಖ್ಯೆಗೆ 6 ಅಂಕಿಯ ಕೋಡ್ ಬರುತ್ತದೆ.",
+      "otpTitle": "ಕೋಡ್ ನಮೂದಿಸಿ",
+      "otpSub": "+91 {{phone}} ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ",
+      "verify": "ಪರಿಶೀಲಿಸಿ ಒಳಗೆ ಹೋಗಿ",
+      "resend": "ಕೋಡ್ ಮತ್ತೆ ಕಳುಹಿಸಿ",
+      "changeNumber": "ಬೇರೆ ಸಂಖ್ಯೆ ಬಳಸಿ",
+      "pickLang": "ನಿಮ್ಮ ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ",
+      "wrongPhone": "10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಅಥವಾ ಉದ್ಯೋಗಿ ಕೋಡ್ ಬರೆಯಿರಿ.",
+      "management": "ನಿರ್ವಹಣೆ"
+    }
+  },
+  "owner": {
+    "tagline": "ಮಾಲೀಕ",
+    "nav": {
+      "home": "ಮುಖಪುಟ",
+      "tasks": "ಕೆಲಸ",
+      "cows": "ಹಸುಗಳು",
+      "problems": "ಸಮಸ್ಯೆಗಳು"
+    },
+    "home": {
+      "morning": "ಶುಭೋದಯ",
+      "afternoon": "ನಮಸ್ಕಾರ",
+      "evening": "ಶುಭ ಸಂಜೆ",
+      "subtitle": "ನಿಮ್ಮ ಗೋಶಾಲೆ, ನೀವು ಎಲ್ಲಿದ್ದರೂ.",
+      "details": "ವಿವರ"
+    },
+    "common": {
+      "viewAll": "ಎಲ್ಲಾ ನೋಡಿ"
+    },
+    "stat": {
+      "tasksDone": "ಕೆಲಸ ಮುಗಿದಿವೆ",
+      "workers": "ಕೆಲಸಗಾರರು",
+      "attention": "ಗಮನ ಬೇಕು",
+      "photos": "ಇಂದಿನ ಫೋಟೋ"
+    },
+    "progress": {
+      "title": "ಇಂದಿನ ಪ್ರಗತಿ",
+      "onTrack": "ಸರಿಯಾಗಿದೆ",
+      "of": "ರಲ್ಲಿ",
+      "tasksCompleted": "ಕೆಲಸ ಮುಗಿದಿವೆ",
+      "done": "ಮುಗಿಯಿತು",
+      "pending": "ಬಾಕಿ"
+    },
+    "attention": {
+      "title": "ಗಮನ ಬೇಕು",
+      "viewIssue": "ಸಮಸ್ಯೆ ನೋಡಿ",
+      "none": "ಈಗ ಗಮನ ಬೇಕಿಲ್ಲ.",
+      "overdue": "ತಡವಾಗಿದೆ"
+    },
+    "numbers": {
+      "title": "ಇಂದಿನ ಅಂಕಿ",
+      "milk": "ಹಾಲು",
+      "income": "ಆದಾಯ",
+      "expenses": "ಖರ್ಚು",
+      "balance": "ಬಾಕಿ"
+    },
+    "finance": {
+      "rate": "ಹಾಲಿನ ದರ",
+      "perLitre": "ಪ್ರತಿ ಲೀಟರ್",
+      "milkByCow": "ಹಸುವಿನ ಪ್ರಕಾರ ಹಾಲು",
+      "note": "ಆದಾಯ = ಹಾಲು × ದರ. ಖರ್ಚು ಗೋಶಾಲೆಯಲ್ಲಿ ಬರೆಯಲಾಗುತ್ತದೆ.",
+      "addExpense": "ಖರ್ಚು ಸೇರಿಸಿ",
+      "expenseName": "ಯಾವುದಕ್ಕೆ?"
+    },
+    "cattle": {
+      "title": "ಪಶುಗಳು",
+      "total": "ಪಶುಗಳು",
+      "view": "ಹಿಂಡು ನೋಡಿ",
+      "milking": "ಹಾಲು ಕರೆಯುವ",
+      "calves": "ಕರುಗಳು",
+      "medical": "ಚಿಕಿತ್ಸೆ"
+    },
+    "livestock": {
+      "title": "ಪಶುಸಂಗೋಪನೆ"
+    },
+    "cow": {
+      "noMilkYet": "ಇಂದು ಇನ್ನೂ ಹಾಲು ಬರೆದಿಲ್ಲ."
+    },
+    "stories": {
+      "title": "ಇಂದಿನ ಗೋಶಾಲೆ",
+      "subtitle": "ಸಣ್ಣ ಕ್ಷಣಗಳು. ಒಂದು ದಿನದ ಕಾಳಜಿ.",
+      "updates": "ಅಪ್‌ಡೇಟ್",
+      "before": "ಮೊದಲು",
+      "after": "ನಂತರ"
+    },
+    "recap": {
+      "eyebrow": "ಪ್ರತಿ ಕ್ಷಣ ಮುಖ್ಯ",
+      "title": "ಇಂದು ಗೋಶಾಲೆಯಲ್ಲಿ",
+      "subtitle": "ನಿಮ್ಮ ದಿನದ ಕಾಳಜಿ, ಒಂದು ಕಥೆಯಲ್ಲಿ.",
+      "watch": "ಇಂದಿನ ಸಾರಾಂಶ ನೋಡಿ",
+      "moments": "ಕ್ಷಣಗಳು",
+      "seconds": "ಸೆಕೆಂಡು"
+    },
+    "activity": {
+      "title": "ಇತ್ತೀಚಿನ ಚಟುವಟಿಕೆ",
+      "viewTasks": "ಕೆಲಸ ನೋಡಿ",
+      "empty": "ಇಂದು ಇನ್ನೂ ಚಟುವಟಿಕೆ ಇಲ್ಲ.",
+      "problem": "ಸಮಸ್ಯೆ ತಿಳಿಸಲಾಗಿದೆ"
+    },
+    "tasks": {
+      "title": "ಕೆಲಸ",
+      "done": "ಮುಗಿದವು",
+      "missed": "ತಪ್ಪಿಹೋದವು",
+      "upcoming": "ಮುಂದಿನವು",
+      "none": "ತೋರಿಸಲು ಕೆಲಸ ಇಲ್ಲ."
+    },
+    "task": {
+      "about": "ಈ ಕೆಲಸದ ಬಗ್ಗೆ",
+      "doneBy": "ಮಾಡಿದವರು",
+      "notDone": "ಇನ್ನೂ ಮುಗಿದಿಲ್ಲ",
+      "beforeAfter": "ಮೊದಲು / ನಂತರ"
+    },
+    "problems": {
+      "title": "ಸಮಸ್ಯೆಗಳು",
+      "openProblems": "ತೆರೆದ ಸಮಸ್ಯೆಗಳು",
+      "resolved": "ಸರಿ",
+      "none": "ತೆರೆದ ಸಮಸ್ಯೆ ಇಲ್ಲ.",
+      "reportedBy": "ತಿಳಿಸಿದವರು"
+    },
+    "problem": {
+      "open": "ತೆರೆದ",
+      "aboutCow": "ಹಸು"
+    },
+    "assign": {
+      "cta": "ಕೆಲಸ ನೀಡಿ",
+      "ctaSub": "ಕೆಲಸಗಾರನಿಗೆ ಸಮಯದೊಂದಿಗೆ ಕೆಲಸ ನೀಡಿ",
+      "title": "ಕೆಲಸ ನೀಡಿ",
+      "taskName": "ಕೆಲಸ ಏನು?",
+      "taskPlaceholder": "ಉದಾ. ನೀರಿನ ಟ್ಯಾಂಕ್ ಸ್ವಚ್ಛಗೊಳಿಸಿ",
+      "category": "ಬಗೆ",
+      "worker": "ಕೆಲಸಗಾರ",
+      "anyWorker": "ಯಾವುದೇ ಕೆಲಸಗಾರ",
+      "cow": "ಹಸು",
+      "noCow": "ಹಸು ಇಲ್ಲ",
+      "date": "ದಿನಾಂಕ",
+      "time": "ಸಮಯ",
+      "note": "ಟಿಪ್ಪಣಿ",
+      "optional": "ಐಚ್ಛಿಕ",
+      "submit": "ಕೆಲಸ ನೀಡಿ",
+      "sent": "ಕೆಲಸ ನೀಡಲಾಗಿದೆ",
+      "recent": "ಇಂದು ನೀಡಿದವು",
+      "waiting": "ಕಾಯುತ್ತಿದೆ",
+      "doneByWorker": "ಕೆಲಸಗಾರ ಮುಗಿಸಿದ್ದಾರೆ",
+      "none": "ಇಂದು ಇನ್ನೂ ಕೆಲಸ ನೀಡಿಲ್ಲ."
+    },
+    "ledger": {
+      "title": "ಹಾಲು ಖರೀದಿದಾರರು",
+      "cta": "ಹಾಲು ಮಾರಾಟ ಮತ್ತು ಉಧಾರ",
+      "ctaSub": "ಯಾರು ಹಾಲು ತೆಗೆದರು, ಯಾರ ಬಾಕಿ",
+      "outstanding": "ಉಧಾರ ಬಾಕಿ",
+      "recordSale": "ಮಾರಾಟ ಬರೆಯಿರಿ",
+      "recordPayment": "ಪಾವತಿ ಬರೆಯಿರಿ",
+      "buyer": "ಖರೀದಿದಾರ",
+      "buyerPlaceholder": "ಉದಾ. ಅಮೂಲ್ ಡೈರಿ",
+      "litres": "ಲೀಟರ್",
+      "rate": "ದರ ₹/ಲೀ",
+      "amount": "ಮೊತ್ತ ₹",
+      "sold": "ಮಾರಾಟ",
+      "received": "ಸಿಕ್ಕಿದೆ",
+      "balance": "ಬಾಕಿ",
+      "sale": "ಮಾರಾಟ",
+      "payment": "ಪಾವತಿ",
+      "none": "ಇನ್ನೂ ಖರೀದಿದಾರರಿಲ್ಲ. ಮಾರಾಟ ಬರೆದು ಪ್ರಾರಂಭಿಸಿ.",
+      "history": "ಇತಿಹಾಸ",
+      "allPaid": "ಎಲ್ಲಾ ತೀರಿತು",
+      "save": "ಉಳಿಸಿ"
+    },
+    "fodder": {
+      "title": "ಮೇವು",
+      "manage": "ಮೇವು ನಿರ್ವಹಿಸಿ",
+      "viewStock": "ಸ್ಟಾಕ್ ನೋಡಿ",
+      "subtitle": "ಗೋಶಾಲೆಯಾದ್ಯಂತ ಮೇವು ಸ್ಟಾಕ್.",
+      "inStock": "ಸ್ಟಾಕ್‌ನಲ್ಲಿ",
+      "low": "ಕಡಿಮೆಯಾಗುತ್ತಿದೆ",
+      "days": "ದಿನ ಬಾಕಿ"
+    },
+    "settings": {
+      "title": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+      "milkRate": "ಹಾಲಿನ ದರ (₹/ಲೀ)",
+      "about": "ಬಗ್ಗೆ",
+      "aboutText": "ಈ ಆಪ್ ಕೆಲಸಗಾರರು ಪ್ರತಿದಿನ ಗೋಶಾಲೆಯಲ್ಲಿ ಬರೆಯುವುದನ್ನು ತೋರಿಸುತ್ತದೆ.",
+      "save": "ಉಳಿಸಿ",
+      "saved": "ಉಳಿಸಲಾಗಿದೆ"
+    },
+    "cat": {
+      "milk": "ಹಾಲು",
+      "fodder": "ಮೇವು",
+      "water": "ನೀರು",
+      "clean": "ಸ್ವಚ್ಛತೆ",
+      "health": "ಆರೋಗ್ಯ",
+      "general": "ಸಾಮಾನ್ಯ"
+    }
+  },
+  "audit": {
+    "events": {
+      "employee": {
+        "created": "ಕೆಲಸಗಾರರನ್ನು ಸೇರಿಸಲಾಗಿದೆ",
+        "deactivated": "ಕೆಲಸಗಾರರನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ"
+      },
+      "cow": {
+        "created": "ಹಸು ಸೇರಿಸಲಾಗಿದೆ",
+        "tag_changed": "ಹಸುವಿನ ಟ್ಯಾಗ್ ಬದಲಾಗಿದೆ"
+      },
+      "task": {
+        "completed": "ಕೆಲಸ ಮುಗಿದಿದೆ",
+        "verified": "ಕೆಲಸ ಪರಿಶೀಲಿಸಲಾಗಿದೆ"
+      },
+      "milk": {
+        "entry_created": "ಹಾಲು ನಮೂದು ಬರೆಯಲಾಗಿದೆ",
+        "entry_corrected": "ಹಾಲು ನಮೂದು ಸರಿಪಡಿಸಲಾಗಿದೆ",
+        "session_reopened": "ಹಾಲು ಸೆಷನ್ ಮತ್ತೆ ತೆರೆಯಲಾಗಿದೆ"
+      },
+      "expense": {
+        "submitted": "ವೆಚ್ಚ ಸಲ್ಲಿಸಲಾಗಿದೆ",
+        "approved": "ವೆಚ್ಚ ಅನುಮೋದಿತ",
+        "rejected": "ವೆಚ್ಚ ತಿರಸ್ಕೃತ"
+      },
+      "request": {
+        "submitted": "ವಿನಂತಿ ಸಲ್ಲಿಸಲಾಗಿದೆ",
+        "approved": "ವಿನಂತಿ ಅನುಮೋದಿತ",
+        "rejected": "ವಿನಂತಿ ತಿರಸ್ಕೃತ"
+      },
+      "problem": {
+        "reported": "ಸಮಸ್ಯೆ ವರದಿಯಾಗಿದೆ",
+        "resolved": "ಸಮಸ್ಯೆ ಪರಿಹಾರವಾಗಿದೆ"
+      },
+      "medical": {
+        "logged": "ಆರೋಗ್ಯ ಟಿಪ್ಪಣಿ ಸೇರಿಸಲಾಗಿದೆ",
+        "resolved": "ಆರೋಗ್ಯ ಟಿಪ್ಪಣಿ ಪರಿಹಾರವಾಗಿದೆ"
+      }
+    }
+  },
+  "guest": {
+    "eyebrow": "ಅತಿಥಿ",
+    "title": "ಫಾರ್ಮ್ ನೋಟ",
+    "description": "{{farmDate}} ರ ಓದಲು-ಮಾತ್ರ ನೋಟ",
+    "statHerd": "ಸಕ್ರಿಯ ಹಿಂಡು",
+    "statMilk": "ಇಂದು ಹಾಲು",
+    "privacyNote": "ಅತಿಥಿ ನೋಟದಲ್ಲಿ ಹಿಂಡಿನ ಸಂಖ್ಯೆ ಮತ್ತು ಇಂದಿನ ಹಾಲು ಮಾತ್ರ — ಸಿಬ್ಬಂದಿ, ಕೆಲಸ, ಪುರಾವೆ ಅಥವಾ ಹಣವಿಲ್ಲ.",
+    "backHome": "ಮುಖಪುಟ"
+  },
+  "finance": {
+    "newExpense": "ಹೊಸ ವೆಚ್ಚ",
+    "newRequest": "ಹೊಸ ವಿನಂತಿ",
+    "approve": "ಅನುಮೋದಿಸಿ",
+    "reject": "ತಿರಸ್ಕರಿಸಿ",
+    "kindExpense": "ವೆಚ್ಚ",
+    "kindRequest": "ವಿನಂತಿ",
+    "status": {
+      "SUBMITTED": "ಬಾಕಿ",
+      "APPROVED": "ಅನುಮೋದಿತ",
+      "REJECTED": "ತಿರಸ್ಕೃತ"
+    },
+    "priority": {
+      "LOW": "ಕಡಿಮೆ",
+      "NORMAL": "ಸಾಮಾನ್ಯ",
+      "HIGH": "ಹೆಚ್ಚು"
+    }
+  },
+  "milk": {
+    "shift": {
+      "MORNING": "ಬೆಳಿಗ್ಗೆ ಕರೆ",
+      "EVENING": "ಸಂಜೆ ಕರೆ",
+      "CUSTOM": "ಕಸ್ಟಮ್ ಸೆಷನ್"
+    },
+    "status": {
+      "OPEN": "ತೆರೆದಿದೆ",
+      "COMPLETED": "ಮುಗಿದಿದೆ"
+    },
+    "boardProgress": "{{recorded}} / {{total}} ಬರೆದಿದೆ · {{litres}} ಲೀ",
+    "notRecorded": " ",
+    "sessionClosedHint": "ಈ ಸೆಷನ್ ಮುಚ್ಚಿದೆ. ನಮೂದು ಬದಲಾಯಿಸಲು ಮತ್ತೆ ತೆರೆಯಿರಿ."
+  },
+  "speech": {
+    "available": "ಈ ಫೋನ್‌ನಲ್ಲಿ ಧ್ವನಿ ಸಿದ್ಧವಿದೆ",
+    "missing": "ಈ ಫೋನ್‌ನಲ್ಲಿ {{language}} ಧ್ವನಿ ಇಲ್ಲ. ಸೆಟ್ಟಿಂಗ್‌ನಲ್ಲಿ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ, ಇಲ್ಲದಿದ್ದರೆ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಮಾತನಾಡಬಹುದು."
   }
 }

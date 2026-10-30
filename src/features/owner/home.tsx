@@ -3,21 +3,21 @@
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import {
-  AlertTriangle,
-  Calendar,
-  Check,
-  ChevronDown,
-  ChevronRight,
-  Clock,
-  Droplets,
-  ImageIcon,
-  IndianRupee,
-  Leaf,
-  Package,
-  Play,
-  TrendingUp,
-  Users,
-} from "lucide-react";
+  IconAlert,
+  IconCalendar,
+  IconCamera,
+  IconCheck,
+  IconChevronDown,
+  IconChevronRight,
+  IconClock,
+  IconLeaf,
+  IconMilk,
+  IconPackage,
+  IconPeople,
+  IconPlay,
+  IconRupee,
+  IconTrend,
+} from "@/components/icons";
 
 import { categoryImage, farmTimeLabel } from "@/features/worker/format";
 import { useT } from "@/i18n/locale-provider";
@@ -55,26 +55,26 @@ export function OwnerHome({ data }: { data: OwnerDashboard }) {
           href="/admin/board"
           value={`${data.done}/${data.total}`}
           label={t("owner.stat.tasksDone")}
-          icon={<Check className="size-5" />}
+          icon={<IconCheck className="size-5" />}
         />
         <StatChip
           href="/admin/activity"
           value={String(data.workersAssigned)}
           label={t("owner.stat.workers")}
-          icon={<Users className="size-5" />}
+          icon={<IconPeople className="size-5" />}
         />
         <StatChip
           href="/admin/problems"
           value={String(attention)}
           label={t("owner.stat.attention")}
-          icon={<AlertTriangle className="size-5" />}
+          icon={<IconAlert className="size-5" />}
           tone="warn"
         />
         <StatChip
           href="/admin/stories"
           value={String(data.photosToday)}
           label={t("owner.stat.photos")}
-          icon={<ImageIcon className="size-5" />}
+          icon={<IconCamera className="size-5" />}
         />
       </div>
 
@@ -125,7 +125,7 @@ export function OwnerHome({ data }: { data: OwnerDashboard }) {
             <div className="text-sm text-white/85">{t("owner.recap.subtitle")}</div>
             <div className="mt-3 flex items-center gap-3">
               <span className="grid h-11 w-11 place-items-center rounded-full bg-white text-[#214b3a]">
-                <Play className="size-5 fill-current" />
+                <IconPlay className="size-5" />
               </span>
               <span className="text-sm font-medium">
                 {data.stories.length} {t("owner.recap.moments")} · {recapSeconds} {t("owner.recap.seconds")}
@@ -143,7 +143,7 @@ export function OwnerHome({ data }: { data: OwnerDashboard }) {
               data.overdue > 0 ? "bg-[#f3e6cd] text-[#b98427]" : "bg-[#3f7a4f]/15 text-[#3f7a4f]"
             }`}
           >
-            <Check className="size-3.5" strokeWidth={2.4} />
+            <IconCheck className="size-3.5" />
             {data.overdue > 0 ? t("owner.attention.overdue") : t("owner.progress.onTrack")}
           </span>
         </div>
@@ -184,7 +184,7 @@ export function OwnerHome({ data }: { data: OwnerDashboard }) {
                   <span className="block truncate font-semibold text-[#214b3a]">{activityTitle(item, t)}</span>
                   <span className="block truncate text-sm text-[#3d5e4f]">{item.subtitle}</span>
                 </span>
-                <ChevronRight className="size-5 shrink-0 text-[#78796a]" />
+                <IconChevronRight className="size-5 shrink-0 text-[#78796a]" />
               </Link>
             ))}
           </div>
@@ -205,7 +205,7 @@ export function OwnerHome({ data }: { data: OwnerDashboard }) {
               </span>
             ) : null}
           </div>
-          <ChevronDown className={`size-5 text-[#78796a] transition-transform ${attnOpen ? "rotate-180" : ""}`} />
+          <IconChevronDown className={`size-5 text-[#78796a] transition-transform ${attnOpen ? "rotate-180" : ""}`} />
         </button>
         {attnOpen ? (
           <div className="space-y-2.5 px-4 pb-4">
@@ -229,7 +229,7 @@ export function OwnerHome({ data }: { data: OwnerDashboard }) {
                         isProblem ? "bg-[#fffdf7] text-[#c0432f]" : "bg-[#fffdf7] text-[#b98427]"
                       }`}
                     >
-                      {isProblem ? <AlertTriangle className="size-5" /> : <Clock className="size-5" />}
+                      {isProblem ? <IconAlert className="size-5" /> : <IconClock className="size-5" />}
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-semibold text-[#214b3a]">{attentionTitle(item.title, t)}</span>
@@ -237,7 +237,7 @@ export function OwnerHome({ data }: { data: OwnerDashboard }) {
                         {isProblem ? item.subtitle : `${t("owner.attention.overdue")} · ${item.subtitle}`}
                       </span>
                     </span>
-                    <ChevronRight className="size-5 shrink-0 text-[#78796a]" />
+                    <IconChevronRight className="size-5 shrink-0 text-[#78796a]" />
                   </Link>
                 );
               })
@@ -254,10 +254,10 @@ export function OwnerHome({ data }: { data: OwnerDashboard }) {
           </Link>
         </div>
         <div className="-my-1 divide-y divide-[#e0dccc]/70">
-          <NumberRow icon={<Droplets className="size-4" />} label={t("owner.numbers.milk")} value={`${data.litres.toFixed(1)} L`} />
-          <NumberRow icon={<IndianRupee className="size-4" />} label={t("owner.numbers.income")} value={rupees(data.income)} />
-          <NumberRow icon={<Package className="size-4" />} label={t("owner.numbers.expenses")} value={`− ${rupees(data.expenses)}`} />
-          <NumberRow icon={<TrendingUp className="size-4" />} label={t("owner.numbers.balance")} value={rupees(data.balance)} strong />
+          <NumberRow icon={<IconMilk className="size-4" />} label={t("owner.numbers.milk")} value={`${data.litres.toFixed(1)} L`} />
+          <NumberRow icon={<IconRupee className="size-4" />} label={t("owner.numbers.income")} value={rupees(data.income)} />
+          <NumberRow icon={<IconPackage className="size-4" />} label={t("owner.numbers.expenses")} value={`− ${rupees(data.expenses)}`} />
+          <NumberRow icon={<IconTrend className="size-4" />} label={t("owner.numbers.balance")} value={rupees(data.balance)} strong />
         </div>
       </section>
 
@@ -266,7 +266,7 @@ export function OwnerHome({ data }: { data: OwnerDashboard }) {
         className="flex w-full items-center gap-3 rounded-[1.25rem] border border-[#e0dccc] bg-[#fffdf7] p-4 text-left"
       >
         <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#eee9df] text-[#3d5e4f]">
-          <IndianRupee className="size-5" />
+          <IconRupee className="size-5" />
         </span>
         <span className="min-w-0 flex-1">
           <span className="block font-semibold text-[#214b3a]">{t("owner.ledger.cta")}</span>
@@ -278,7 +278,7 @@ export function OwnerHome({ data }: { data: OwnerDashboard }) {
             <span className="block text-[11px] text-[#78796a]">{t("owner.ledger.outstanding")}</span>
           </span>
         ) : null}
-        <ChevronRight className="size-5 shrink-0 text-[#78796a]" />
+        <IconChevronRight className="size-5 shrink-0 text-[#78796a]" />
       </Link>
 
       <section className="rounded-[1.25rem] border border-[#e0dccc] bg-[#fffdf7] p-4">
@@ -301,13 +301,13 @@ export function OwnerHome({ data }: { data: OwnerDashboard }) {
         className="flex w-full items-center gap-3 rounded-[1.25rem] bg-[#214b3a] p-4 text-left text-[#fffdf7]"
       >
         <span className="grid h-11 w-11 place-items-center rounded-xl bg-white/15">
-          <Calendar className="size-5" />
+          <IconCalendar className="size-5" />
         </span>
         <span className="flex-1">
           <span className="block font-semibold">{t("owner.assign.cta")}</span>
           <span className="block text-sm text-[#fffdf7]/75">{t("owner.assign.ctaSub")}</span>
         </span>
-        <ChevronRight className="size-5 text-[#fffdf7]/70" />
+        <IconChevronRight className="size-5 text-[#fffdf7]/70" />
       </Link>
 
       <section className="rounded-[1.25rem] border border-[#e0dccc] bg-[#fffdf7] p-4">
@@ -325,7 +325,7 @@ export function OwnerHome({ data }: { data: OwnerDashboard }) {
             }`}
           >
             <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#fffdf7] text-[#5d7d37]">
-              <Leaf className="size-5" />
+              <IconLeaf className="size-5" />
             </span>
             <div className="min-w-0 flex-1">
               <div className="truncate font-semibold text-[#214b3a]">{lowFodder.name}</div>

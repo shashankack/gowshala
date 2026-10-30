@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Plus } from "lucide-react";
+import { IconPlus } from "@/components/icons";
 
 import { SpeakButton } from "@/features/worker/speak-button";
 import { reportProblemAction, resolveProblemAction } from "@/features/worker/actions";
@@ -43,7 +43,7 @@ export function ProblemsBoard({
         onClick={() => setType(type ? null : "water")}
         className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-[#c44732] text-base font-semibold text-white"
       >
-        <Plus className="size-5" /> {t("worker.problem.report")}
+        <IconPlus className="size-5" /> {t("worker.problem.report")}
       </button>
 
       <section className="space-y-2">

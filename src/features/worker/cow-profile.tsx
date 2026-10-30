@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Calendar, Droplets, TriangleAlert } from "lucide-react";
+import { IconAlert, IconCalendar, IconMilk } from "@/components/icons";
 
 import { CowFace } from "@/components/worker/mark";
 import { addMedicalAction, logCowMilkAction, reportEmergencyAction, resolveMedicalAction } from "@/features/worker/actions";
@@ -75,7 +75,7 @@ export function CowProfileView({
           onClick={() => setSheet("milk")}
           className="mt-3 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#214b3a] font-semibold text-[#fffdf7]"
         >
-          <Droplets className="size-4" /> {t("worker.cow.logMilk")}
+          <IconMilk className="size-4" /> {t("worker.cow.logMilk")}
         </button>
       </section>
 
@@ -88,7 +88,7 @@ export function CowProfileView({
               {profile.lastCheckup ? shortDate(profile.lastCheckup) : t("worker.cow.noCheckup")}
             </p>
           </div>
-          <Calendar className="size-5 text-[#7c8775]" />
+          <IconCalendar className="size-5 text-[#7c8775]" />
         </div>
         <p className="text-sm text-[#7c8775]">{t("worker.cow.monthlyHint")}</p>
         <button
@@ -96,7 +96,7 @@ export function CowProfileView({
           onClick={() => setSheet("emergency")}
           className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#c44732] font-semibold text-white"
         >
-          <TriangleAlert className="size-4" /> {t("worker.cow.reportEmergency")}
+          <IconAlert className="size-4" /> {t("worker.cow.reportEmergency")}
         </button>
         <div className="grid grid-cols-2 gap-2">
           <button type="button" onClick={() => setSheet("report")} className="rounded-2xl border border-[#214b3a]/10 px-3 py-4 text-sm font-semibold text-[#214b3a]">

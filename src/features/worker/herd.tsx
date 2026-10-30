@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ScanLine, Search } from "lucide-react";
+import { IconChevronRight, IconScan, IconSearch } from "@/components/icons";
 
 import { CowFace } from "@/components/worker/mark";
 import { useT } from "@/i18n/locale-provider";
@@ -45,13 +45,13 @@ export function HerdGrid({
           className="flex items-center justify-between rounded-full bg-[#214b3a] px-4 py-3 font-semibold text-[#fffdf7]"
         >
           <span className="inline-flex items-center gap-2">
-            <ScanLine className="size-5" /> {t("worker.today.scanCow")}
+            <IconScan className="size-5" /> {t("worker.today.scanCow")}
           </span>
-          <span>›</span>
+          <IconChevronRight className="size-5" />
         </Link>
       ) : null}
       <label className="flex items-center gap-2 rounded-full bg-[#fffdf7] px-4 py-3 text-[#5c675c]">
-        <Search className="size-4" />
+        <IconSearch className="size-4" />
         <input
           value={query}
           onChange={(event) => setQuery(event.target.value)}

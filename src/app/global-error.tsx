@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle } from "lucide-react";
+import { IconAlert } from "@/components/icons";
 
 import { StatusScreen } from "@/components/layout/status-screen";
 import { Button } from "@/components/ui/button";
@@ -19,7 +19,7 @@ export default function GlobalError({ reset }: { error: Error & { digest?: strin
           eyebrow="Gowshala"
           title="Something went wrong"
           description="The page hit a snag. Try again, or go back to the home screen."
-          icon={<AlertTriangle className="size-6" />}
+          icon={<IconAlert className="size-6" />}
           actions={
             <>
               <Button type="button" onClick={reset}>

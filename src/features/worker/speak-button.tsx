@@ -1,35 +1,26 @@
 "use client";
 
-import { Volume2 } from "lucide-react";
+import { useEffect } from "react";
 
+import { IconSpeak } from "@/components/icons";
 import { useLocale } from "@/i18n/locale-provider";
-
-const SPEECH_LANG: Record<string, string> = {
-  en: "en-IN",
-  hi: "hi-IN",
-  kn: "kn-IN",
-  mwr: "hi-IN",
-};
+import { preloadSpeechVoices, speakInLocale } from "@/i18n/speech";
 
 export function SpeakButton({ text, label }: { text: string; label: string }) {
   const { locale } = useLocale();
+
+  useEffect(() => {
+    preloadSpeechVoices();
+  }, []);
 
   return (
     <button
       type="button"
       aria-label={label}
       className="grid size-11 shrink-0 place-items-center rounded-full bg-[#f3eee4] text-[#214b3a]"
-      onClick={() => {
-        const synth = window.speechSynthesis;
-        if (!synth || !text.trim()) return;
-        synth.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = SPEECH_LANG[locale] ?? "en-IN";
-        utterance.rate = 0.95;
-        synth.speak(utterance);
-      }}
+      onClick={() => speakInLocale(text, locale)}
     >
-      <Volume2 className="size-5" />
+      <IconSpeak className="size-5" />
     </button>
   );
 }

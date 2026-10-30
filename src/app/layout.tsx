@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter, Mukta } from "next/font/google";
+import { Fraunces, Inter, Mukta, Noto_Sans_Kannada } from "next/font/google";
 
 import { ThemeProvider, themeBootScript } from "@/components/theme/theme-provider";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -28,6 +28,13 @@ const mukta = Mukta({
   display: "swap",
 });
 
+const kannada = Noto_Sans_Kannada({
+  subsets: ["kannada"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-kannada",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "Gowshala — Your gaushala, every day",
   description: "Daily gaushala work, cow-wise records, every day.",
@@ -45,14 +52,16 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const dictionary = await getDictionary(locale);
 
   const fontVars = {
-    "--font-display": "var(--font-fraunces), var(--font-mukta), Georgia, serif",
-    "--font-body": "var(--font-inter), var(--font-mukta), system-ui, sans-serif",
+    "--font-display":
+      "var(--font-fraunces), var(--font-mukta), var(--font-kannada), Georgia, serif",
+    "--font-body":
+      "var(--font-inter), var(--font-mukta), var(--font-kannada), system-ui, sans-serif",
   } as CSSProperties;
 
   return (
     <html
       lang={locale}
-      className={`${fraunces.variable} ${inter.variable} ${mukta.variable}`}
+      className={`${fraunces.variable} ${inter.variable} ${mukta.variable} ${kannada.variable}`}
       suppressHydrationWarning
     >
       <head>

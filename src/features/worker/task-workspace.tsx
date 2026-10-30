@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { MapPin } from "lucide-react";
+import { IconChevronRight, IconPin } from "@/components/icons";
 
 import { LiveProofRecorder } from "@/features/proof/live-recorder";
 import { SpeakButton } from "@/features/worker/speak-button";
+import { spokenTask } from "@/i18n/spoken-task";
 import { categoryImage, farmTimeLabel, instructionSteps, isTaskDone } from "@/features/worker/format";
 import {
   completeWorkerTaskAction,
@@ -71,13 +72,13 @@ export function TaskWorkspace({ task, error }: { task: WorkerTask; error?: strin
           <p className="mt-2 flex flex-wrap gap-3 text-sm text-[#5c675c]">
             {task.locationName ? (
               <span className="inline-flex items-center gap-1">
-                <MapPin className="size-4" /> {task.locationName}
+                <IconPin className="size-4" /> {task.locationName}
               </span>
             ) : null}
             <span>{farmTimeLabel(task.dueStartAt)}</span>
           </p>
         </div>
-        <SpeakButton label={t("worker.task.listen")} text={`${task.name}. ${task.instructions ?? ""}`} />
+        <SpeakButton label={t("worker.task.listen")} text={spokenTask(t, task)} />
       </div>
 
       {error ? <p className="rounded-2xl bg-[#fde8e4] px-4 py-3 text-sm text-[#8a2e1b]">{t(error)}</p> : null}
@@ -206,7 +207,7 @@ function ProofSlot({
         <span className="block text-sm text-[#7c8775]">{title}</span>
         <span className="block font-semibold text-[#214b3a]">{ready ? "✓" : actionLabel}</span>
       </span>
-      <span>›</span>
+      <IconChevronRight className="size-5 text-[#7c8775]" />
     </button>
   );
 }

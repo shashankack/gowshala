@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle } from "lucide-react";
+import { IconAlert } from "@/components/icons";
 
 import { HomeLink, StatusScreen } from "@/components/layout/status-screen";
 import { Button } from "@/components/ui/button";
@@ -19,7 +19,7 @@ export default function AppError({
       eyebrow={t("errors.page.eyebrow")}
       title={t("errors.page.title")}
       description={t("errors.page.description")}
-      icon={<AlertTriangle className="size-6" />}
+      icon={<IconAlert className="size-6" />}
       actions={
         <>
           <Button type="button" onClick={reset}>

@@ -1,4 +1,4 @@
-import { MapPinOff } from "lucide-react";
+import { IconPin } from "@/components/icons";
 
 import { HomeLink, StatusScreen } from "@/components/layout/status-screen";
 import { getTranslator } from "@/i18n/server";
@@ -11,7 +11,7 @@ export default async function NotFound() {
       eyebrow={t("errors.notFound.eyebrow")}
       title={t("errors.notFound.title")}
       description={t("errors.notFound.description")}
-      icon={<MapPinOff className="size-6" />}
+      icon={<IconPin className="size-6" />}
       actions={<HomeLink label={t("errors.page.home")} />}
     />
   );

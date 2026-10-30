@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, useTransition } from "react";
-import { Check, ChevronDown, Languages } from "lucide-react";
 
+import { IconCheck, IconChevronDown, IconLanguage } from "@/components/icons";
 import { setLocaleAction } from "@/i18n/actions";
-import { locales, type Locale } from "@/i18n/config";
+import { localeMeta, locales, type Locale } from "@/i18n/config";
 import { useLocale, useT } from "@/i18n/locale-provider";
 import { cn } from "@/lib/utils";
 
@@ -22,6 +22,7 @@ export function LocaleSwitcher({
   const rootRef = useRef<HTMLDivElement>(null);
   const listId = useId();
   const compact = size === "sm";
+  const current = localeMeta[locale];
 
   useEffect(() => {
     if (!open) return;
@@ -67,9 +68,9 @@ export function LocaleSwitcher({
           compact ? "h-9 gap-1.5 px-2.5 text-xs" : "h-10 gap-2 px-3.5 text-sm",
         )}
       >
-        <Languages className={cn("shrink-0 opacity-80", compact ? "size-3.5" : "size-4")} />
-        <span className="max-w-[7rem] truncate">{t(`locale.${locale}`)}</span>
-        <ChevronDown
+        <IconLanguage className={cn("shrink-0 opacity-80", compact ? "size-3.5" : "size-4")} />
+        <span className="max-w-[8rem] truncate">{current.native}</span>
+        <IconChevronDown
           className={cn(
             "shrink-0 opacity-60 transition-transform",
             compact ? "size-3.5" : "size-4",
@@ -84,11 +85,12 @@ export function LocaleSwitcher({
           role="listbox"
           aria-label={t("common.language")}
           className={cn(
-            "absolute right-0 z-50 mt-2 min-w-full overflow-hidden rounded-xl border border-border bg-card p-1 text-foreground shadow-lg",
+            "absolute right-0 z-50 mt-2 min-w-[13.5rem] overflow-hidden rounded-2xl border border-border bg-card p-1 text-foreground shadow-lg",
             "ring-1 ring-black/5 dark:ring-white/10",
           )}
         >
           {locales.map((code) => {
+            const meta = localeMeta[code];
             const selected = code === locale;
             return (
               <li key={code} role="option" aria-selected={selected}>
@@ -96,14 +98,23 @@ export function LocaleSwitcher({
                   type="button"
                   onClick={() => pick(code)}
                   className={cn(
-                    "flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors",
-                    selected
-                      ? "bg-primary-soft text-foreground"
-                      : "text-foreground hover:bg-secondary",
+                    "flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left transition-colors",
+                    selected ? "bg-primary-soft text-foreground" : "text-foreground hover:bg-secondary",
                   )}
                 >
-                  <span className="flex-1">{t(`locale.${code}`)}</span>
-                  {selected ? <Check className="size-4 text-primary" /> : null}
+                  <span
+                    className={cn(
+                      "grid size-8 shrink-0 place-items-center rounded-full text-sm font-semibold",
+                      selected ? "bg-primary text-primary-foreground" : "bg-secondary",
+                    )}
+                  >
+                    {meta.badge}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold leading-tight">{meta.native}</span>
+                    <span className="block text-xs text-muted-foreground">{meta.english}</span>
+                  </span>
+                  {selected ? <IconCheck className="size-4 text-primary" /> : null}
                 </button>
               </li>
             );
