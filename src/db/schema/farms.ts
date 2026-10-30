@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { integer, real, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 export const farms = sqliteTable("farms", {
   id: text("id").primaryKey(),
@@ -9,6 +9,7 @@ export const farms = sqliteTable("farms", {
   expenseCustomAllowed: integer("expense_custom_allowed", { mode: "boolean" })
     .notNull()
     .default(true),
+  milkRatePerLitre: real("milk_rate_per_litre").notNull().default(50),
   createdAt: text("created_at")
     .notNull()
     .default(sql`(datetime('now'))`),

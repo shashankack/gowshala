@@ -1,8 +1,8 @@
 import { redirect } from "next/navigation";
 
-import { BrandMark } from "@/components/layout/brand-header";
 import { EmptyState } from "@/components/layout/empty-state";
-import { PageHeader, PageShell, Panel } from "@/components/layout/page-shell";
+import { PageHeader, Panel } from "@/components/layout/page-shell";
+import { BackBar, WorkerMain } from "@/components/worker/shell";
 import { FinanceSubmitButtons } from "@/features/finance/forms";
 import { farmDateKey } from "@/lib/formatting/farm-time";
 import { getTranslator } from "@/i18n/server";
@@ -47,8 +47,9 @@ export default async function EmployeeFinancePage() {
   ]);
 
   return (
-    <PageShell width="narrow">
-      <BrandMark />
+    <>
+      <BackBar title={t("nav.finance")} href="/employee/settings" />
+      <WorkerMain>
       <PageHeader
         eyebrow={t("employee.finance.eyebrow")}
         title={t("employee.finance.title")}
@@ -132,6 +133,7 @@ export default async function EmployeeFinancePage() {
           </ul>
         )}
       </Panel>
-    </PageShell>
+      </WorkerMain>
+    </>
   );
 }

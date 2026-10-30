@@ -6,6 +6,7 @@ import { getTranslator } from "@/i18n/server";
 
 const bodySchema = z.object({
   taskId: z.string().uuid(),
+  phase: z.enum(["PRIMARY", "BEFORE", "AFTER"]).optional(),
 });
 
 export async function POST(request: Request) {
@@ -30,7 +31,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const result = await resetProofForRetake(parsed.data.taskId, user.id);
+    const result = await resetProofForRetake(parsed.data.taskId, user.id, parsed.data.phase);
     return Response.json({ ok: true, ...result });
   } catch (error) {
     const message = error instanceof Error ? error.message : "errors.proof.failedUpload";

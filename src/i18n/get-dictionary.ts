@@ -8,6 +8,7 @@ const dictionaries: Record<Locale, () => Promise<Dictionary>> = {
   en: async () => en,
   hi: async () => (await import("@/i18n/locales/hi.json")).default as Dictionary,
   kn: async () => (await import("@/i18n/locales/kn.json")).default as Dictionary,
+  mwr: async () => (await import("@/i18n/locales/mwr.json")).default as Dictionary,
 };
 
 export async function getDictionary(locale: Locale): Promise<Dictionary> {

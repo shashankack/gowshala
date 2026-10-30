@@ -186,6 +186,8 @@ export const taskProofs = sqliteTable(
     sizeBytes: integer("size_bytes"),
     contentHash: text("content_hash"),
     r2ObjectKey: text("r2_object_key"),
+    /** PRIMARY keeps older single-video tasks working. BEFORE and AFTER are the worker pair. */
+    phase: text("phase").notNull().default("PRIMARY"),
     userAgent: text("user_agent"),
     createdAt: text("created_at")
       .notNull()

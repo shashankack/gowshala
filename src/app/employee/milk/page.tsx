@@ -1,10 +1,10 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
 
-import { BrandMark } from "@/components/layout/brand-header";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/layout/empty-state";
-import { PageHeader, PageShell, Panel } from "@/components/layout/page-shell";
+import { PageHeader, Panel } from "@/components/layout/page-shell";
+import { BackBar, WorkerMain } from "@/components/worker/shell";
 import { MilkStartSessionButton } from "@/features/milk/start-session-button";
 import { farmDateKey, toFarmParts } from "@/lib/formatting/farm-time";
 import { suggestMilkShift } from "@/lib/constants/milk";
@@ -35,8 +35,9 @@ export default async function EmployeeMilkPage() {
   const defaultShift = suggestMilkShift(toFarmParts().hour);
 
   return (
-    <PageShell width="narrow">
-      <BrandMark />
+    <>
+      <BackBar title={t("nav.milk")} href="/employee/settings" />
+      <WorkerMain>
       <PageHeader
         eyebrow={t("employee.milk.eyebrow")}
         title={t("employee.milk.title")}
@@ -88,6 +89,7 @@ export default async function EmployeeMilkPage() {
           </ul>
         )}
       </Panel>
-    </PageShell>
+      </WorkerMain>
+    </>
   );
 }

@@ -2,12 +2,10 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
-import { PageHeader, PageShell, Panel } from "@/components/layout/page-shell";
-import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { PageHeader, Panel } from "@/components/layout/page-shell";
+import { BackBar, WorkerMain } from "@/components/worker/shell";
 import { MilkCowBoard } from "@/features/milk/forms";
 import { completeMilkSessionAction } from "@/features/milk/actions";
-import { logoutAction } from "@/features/auth/actions";
-import { LocaleSwitcher } from "@/i18n/locale-switcher";
 import { getTranslator } from "@/i18n/server";
 import { requirePermission } from "@/server/permissions/check";
 import { listSessionCowBoard } from "@/server/milk/service";
@@ -42,22 +40,12 @@ export default async function EmployeeMilkSessionPage({
   const sessionOpen = board.session.status === "OPEN";
 
   return (
-    <PageShell width="narrow">
+    <>
+      <BackBar title={shiftLabel(t, board.session.shift)} href="/employee/milk" />
+      <WorkerMain>
       <PageHeader
-        eyebrow={t("employee.milk.eyebrow")}
         title={shiftLabel(t, board.session.shift)}
         description={board.session.farmDate}
-        actions={
-          <div className="flex items-center gap-2">
-            <LocaleSwitcher size="sm" />
-            <ThemeToggle size="sm" className="border border-border/70" />
-            <form action={logoutAction}>
-              <Button type="submit" variant="outline" size="sm">
-                {t("common.logOut")}
-              </Button>
-            </form>
-          </div>
-        }
       />
 
       <div className="flex flex-wrap gap-2">
@@ -85,6 +73,7 @@ export default async function EmployeeMilkSessionPage({
           board={board.board}
         />
       </Panel>
-    </PageShell>
+      </WorkerMain>
+    </>
   );
 }

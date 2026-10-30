@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { Metadata } from "next";
-import { DM_Sans, Syne } from "next/font/google";
+import { Fraunces, Inter, Mukta } from "next/font/google";
 
 import { ThemeProvider, themeBootScript } from "@/components/theme/theme-provider";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -9,21 +9,28 @@ import { getLocale } from "@/i18n/server";
 
 import "./globals.css";
 
-const syne = Syne({
+const fraunces = Fraunces({
   subsets: ["latin"],
-  variable: "--font-syne",
+  variable: "--font-fraunces",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-dm-sans",
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const mukta = Mukta({
+  subsets: ["latin", "devanagari"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-mukta",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Gowshala",
-  description: "Farm operations platform",
+  title: "Gowshala — Your gaushala, every day",
+  description: "Daily gaushala work, cow-wise records, every day.",
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
@@ -31,17 +38,18 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const dictionary = await getDictionary(locale);
 
   const fontVars = {
-    "--font-display": "var(--font-syne), ui-sans-serif, system-ui, sans-serif",
-    "--font-body": "var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif",
+    "--font-display": "var(--font-fraunces), var(--font-mukta), Georgia, serif",
+    "--font-body": "var(--font-inter), var(--font-mukta), system-ui, sans-serif",
   } as CSSProperties;
 
   return (
     <html
       lang={locale}
-      className={`${syne.variable} ${dmSans.variable}`}
+      className={`${fraunces.variable} ${inter.variable} ${mukta.variable}`}
       suppressHydrationWarning
     >
       <head>
+        <meta name="theme-color" content="#214b3a" />
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>
       <body className="min-h-dvh antialiased" style={fontVars}>

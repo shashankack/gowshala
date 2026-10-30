@@ -344,9 +344,13 @@ export async function verifyTaskAction(formData: FormData) {
   } catch (error) {
     const message = error instanceof Error ? error.message : "errors.tasks.cannotVerifyTaskStatus";
     const key = message.startsWith("errors.") ? message : "errors.tasks.cannotVerifyTaskStatus";
-    redirect(`/supervisor?error=${encodeURIComponent(key)}`);
+    const returnTo = String(formData.get("returnTo") ?? "/admin/board");
+    redirect(`${returnTo.startsWith("/") ? returnTo.split("?")[0] : "/admin/board"}?error=${encodeURIComponent(key)}`);
   }
   revalidatePath("/supervisor");
+  revalidatePath("/admin");
+  revalidatePath("/admin/board");
   revalidatePath("/admin/tasks");
-  redirect("/supervisor");
+  const returnTo = String(formData.get("returnTo") ?? "/admin/board");
+  redirect(returnTo.startsWith("/") ? returnTo : "/admin/board");
 }

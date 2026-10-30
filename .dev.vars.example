@@ -7,9 +7,19 @@ SESSION_SECRET=replace-with-a-long-random-string
 # Keep false (or unset) for real farm use / production.
 EMPLOYEE_UI_DEV_BYPASS=true
 
+# SMS OTP via textbee.dev (your Android phone sends the SMS).
+# Dashboard: https://app.textbee.dev/
+# Create an API key, keep a device online, then set:
+TEXTBEE_API_KEY=
+# Optional: pin sends to one registered phone.
+# TEXTBEE_DEVICE_ID=
+#
+# Local only: skip the carrier and return the code in the API JSON.
+# SMS_DEV_ECHO=false
+
 # Local demo accounts (pnpm db:seed:local → scripts/seed-users.sql):
 #   Admin: admin@gowshala.local / Admin123!
-#   Employee: EMP001 / 123456
+#   Worker: 9876543210 (OTP to that number)
 #
 # Production admin:
 #   pnpm db:seed:foundation:remote

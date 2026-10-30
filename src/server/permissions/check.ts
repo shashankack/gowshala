@@ -44,6 +44,26 @@ export async function requirePermission(permission: PermissionCode): Promise<Ses
   return user;
 }
 
+export async function requireAnyPermission(
+  required: readonly PermissionCode[],
+): Promise<SessionUser> {
+  const user = await requireUser();
+  const perms = await getUserPermissions(user.id);
+  if (!required.some((permission) => perms.includes(permission))) {
+    throw new Error("Forbidden");
+  }
+  return user;
+}
+
+export async function requireOwner(): Promise<SessionUser> {
+  const user = await requireUser();
+  const rolesForUser = await getUserRoles(user.id);
+  if (!rolesForUser.includes("ADMIN") && !rolesForUser.includes("SUPERVISOR")) {
+    throw new Error("Forbidden");
+  }
+  return user;
+}
+
 export async function requireRole(role: RoleCode): Promise<SessionUser> {
   const user = await requireUser();
   const rolesForUser = await getUserRoles(user.id);

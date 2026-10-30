@@ -48,8 +48,8 @@
   --glass-strong-to: 40 50% 98% / 0.98;
   --glass-strong-border: 153 25% 28% / 0.16;
   --hero-band: 153 39% 21%;
-  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", "Mukta", Georgia, serif;
+  --font-body: "Inter", "Mukta", system-ui, sans-serif;
 }
 
 /* Dark same forest CTAs; cream text on primary (never green-on-green) */
@@ -324,6 +324,34 @@ select.field-control option:hover {
 
 select.field-control option:disabled {
   color: hsl(var(--muted-foreground));
+}
+
+.worker-app,
+.owner-app {
+  background: #f6f0e4;
+  color: #214b3a;
+}
+
+.owner-app .app-scene {
+  background: transparent;
+  min-height: auto;
+  padding-bottom: 7rem;
+}
+
+.worker-app input,
+.worker-app textarea,
+.worker-app select,
+.owner-app input,
+.owner-app textarea,
+.owner-app select {
+  color: #214b3a;
+}
+
+@media print {
+  .worker-app nav,
+  .worker-app header {
+    display: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

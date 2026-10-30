@@ -22,7 +22,11 @@ import {
   listFarmDateKeys,
   weekdayOfFarmDate,
 } from "@/lib/formatting/farm-time";
-import { getConfirmedProofForTask, listConfirmedProofIdsByTaskIds } from "@/server/proof/service";
+import {
+  getConfirmedProofForTask,
+  listConfirmedProofIdsByTaskIds,
+  listConfirmedProofsForTask,
+} from "@/server/proof/service";
 import { writeAuditLog } from "@/server/audit/service";
 import { getR2 } from "@/server/storage/r2";
 
@@ -825,8 +829,11 @@ export async function completeTask(taskId: string, userId: string) {
     if (!["IN_PROGRESS", "OVERDUE"].includes(task.status)) {
       throw new Error("errors.proof.requiredBeforeComplete");
     }
-    const proof = await getConfirmedProofForTask(taskId, userId);
-    if (!proof || proof.status !== "CONFIRMED" || !proof.r2ObjectKey) {
+    const proofs = await listConfirmedProofsForTask(taskId, userId);
+    const phases = new Set(proofs.filter((proof) => proof.r2ObjectKey).map((proof) => proof.phase));
+    const legacy = phases.has("PRIMARY");
+    const pair = phases.has("BEFORE") && phases.has("AFTER");
+    if (!legacy && !pair) {
       throw new Error("errors.proof.requiredBeforeComplete");
     }
   }

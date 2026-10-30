@@ -14,6 +14,10 @@ export const AUDIT_EVENTS = [
   "request.submitted",
   "request.approved",
   "request.rejected",
+  "problem.reported",
+  "problem.resolved",
+  "medical.logged",
+  "medical.resolved",
 ] as const;
 
 export type AuditEvent = (typeof AUDIT_EVENTS)[number];
@@ -26,6 +30,8 @@ export const AUDIT_ENTITY_TYPES = [
   "milk_session",
   "expense",
   "request",
+  "problem",
+  "medical",
 ] as const;
 
 export type AuditEntityType = (typeof AUDIT_ENTITY_TYPES)[number];

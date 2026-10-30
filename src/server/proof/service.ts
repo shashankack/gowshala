@@ -88,7 +88,14 @@ async function assertAssigned(taskId: string, userId: string) {
   if (!assignment) throw new Error("errors.proof.notAssigned");
 }
 
-export async function createProofSession(taskId: string, userId: string, userAgent?: string | null) {
+export type ProofPhase = "PRIMARY" | "BEFORE" | "AFTER";
+
+export async function createProofSession(
+  taskId: string,
+  userId: string,
+  userAgent?: string | null,
+  phase: ProofPhase = "PRIMARY",
+) {
   const db = getDb();
   await assertAssigned(taskId, userId);
 
@@ -107,6 +114,7 @@ export async function createProofSession(taskId: string, userId: string, userAge
         eq(taskProofs.taskInstanceId, taskId),
         eq(taskProofs.userId, userId),
         eq(taskProofs.status, "CONFIRMED"),
+        eq(taskProofs.phase, phase),
       ),
     )
     .get();
@@ -128,6 +136,7 @@ export async function createProofSession(taskId: string, userId: string, userAge
         eq(taskProofs.taskInstanceId, taskId),
         eq(taskProofs.userId, userId),
         eq(taskProofs.status, "PENDING"),
+        eq(taskProofs.phase, phase),
       ),
     )
     .get();
@@ -150,6 +159,7 @@ export async function createProofSession(taskId: string, userId: string, userAge
     taskInstanceId: taskId,
     userId,
     status: "PENDING",
+    phase,
     serverStartedAt: now,
     userAgent: userAgent ?? null,
     createdAt: now,
@@ -381,6 +391,22 @@ export async function uploadAndConfirmProof(
   return db.select().from(taskProofs).where(eq(taskProofs.id, proofId)).get();
 }
 
+export async function listConfirmedProofsForTask(taskId: string, userId?: string) {
+  const db = getDb();
+  const conditions = [
+    eq(taskProofs.taskInstanceId, taskId),
+    eq(taskProofs.status, "CONFIRMED"),
+  ];
+  if (userId) conditions.push(eq(taskProofs.userId, userId));
+
+  return db
+    .select()
+    .from(taskProofs)
+    .where(and(...conditions))
+    .orderBy(asc(taskProofs.createdAt))
+    .all();
+}
+
 export async function getConfirmedProofForTask(taskId: string, userId?: string) {
   const db = getDb();
   const conditions = [
@@ -398,7 +424,7 @@ export async function getConfirmedProofForTask(taskId: string, userId?: string) 
 }
 
 /** Clear a confirmed proof so the employee can record again before completing. */
-export async function resetProofForRetake(taskId: string, userId: string) {
+export async function resetProofForRetake(taskId: string, userId: string, phase?: ProofPhase) {
   await assertAssigned(taskId, userId);
 
   const task = await loadTaskForProof(taskId);
@@ -409,7 +435,8 @@ export async function resetProofForRetake(taskId: string, userId: string) {
     throw new Error("errors.proof.taskNotStarted");
   }
 
-  const proof = await getConfirmedProofForTask(taskId, userId);
+  const proofs = await listConfirmedProofsForTask(taskId, userId);
+  const proof = phase ? proofs.find((row) => row.phase === phase) : proofs[0];
   if (!proof) throw new Error("errors.proof.notFound");
 
   if (proof.r2ObjectKey) {

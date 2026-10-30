@@ -5,7 +5,7 @@
   },
   "common": {
     "brand": "Gowshala",
-    "tagline": "Care, every day.",
+    "tagline": "A little care. Every day.",
     "admin": "Farm",
     "employee": "Employee",
     "supervisor": "Supervisor",
@@ -34,12 +34,14 @@
     "theme": "Theme",
     "language": "Language",
     "completed": "Done",
-    "problems": "More"
+    "problems": "More",
+    "save": "Save"
   },
   "locale": {
     "en": "English",
     "hi": "हिन्दी",
-    "kn": "ಕನ್ನಡ"
+    "kn": "ಕನ್ನಡ",
+    "mwr": "मारवाड़ी"
   },
   "nav": {
     "ariaLabelAdmin": "Farm menu",
@@ -60,7 +62,8 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "more": "More",
-    "ariaLabelEmployee": "Employee menu"
+    "ariaLabelEmployee": "Employee menu",
+    "problems": "Problems"
   },
   "home": {
     "tagline": "Your gaushala. Visible every day.",
@@ -346,7 +349,11 @@
       "expense.rejected": "Expense rejected",
       "request.submitted": "Request submitted",
       "request.approved": "Request approved",
-      "request.rejected": "Request rejected"
+      "request.rejected": "Request rejected",
+      "problem.reported": "Problem reported",
+      "problem.resolved": "Problem resolved",
+      "medical.logged": "Health note added",
+      "medical.resolved": "Health note resolved"
     }
   },
   "employee": {
@@ -528,11 +535,12 @@
       "staffCodePlaceholder": "e.g. EMP002",
       "fullNameLabel": "Full name",
       "fullNamePlaceholder": "e.g. Ramesh Kumar",
-      "phoneOptionalLabel": "Phone (optional)",
+      "phoneOptionalLabel": "Mobile number",
       "phonePlaceholder": "e.g. 9876543210",
+      "phoneHint": "They’ll get a 6-digit OTP on this number to sign in.",
       "teamOptionalLabel": "Team (optional)",
       "teamPlaceholder": "e.g. Morning milking",
-      "pinLabel": "Login PIN",
+      "pinLabel": "Login PIN (optional)",
       "pinPlaceholder": "e.g. 123456",
       "roleLabel": "Role",
       "roleEmployee": "Employee phone app",
@@ -648,7 +656,13 @@
       "loginFailed": "Login failed",
       "invalidEmailOrPassword": "Invalid email or password",
       "invalidEmployeeCodeOrPin": "Invalid employee code/phone or PIN",
-      "tooManyLoginAttempts": "Too many login attempts. Try again later."
+      "tooManyLoginAttempts": "Too many login attempts. Try again later.",
+      "unknownPhone": "No worker is registered with that number.",
+      "otpInvalid": "That code is incorrect. Try again.",
+      "otpExpired": "That code has expired. Request a new one.",
+      "otpResendWait": "Wait a moment before requesting another code.",
+      "smsFailed": "Could not send the SMS. Try again.",
+      "smsNotConfigured": "SMS is not set up yet. Add TEXTBEE_API_KEY from app.textbee.dev."
     },
     "cow": {
       "internalCodeAndNameRequired": "Internal code and name are required.",
@@ -659,7 +673,9 @@
       "failedCreateGroup": "Failed to create group"
     },
     "employee": {
-      "codeNamePinRequired": "Fill employee code, name, and a 4–6 digit PIN.",
+      "codeNamePinRequired": "Fill staff code, name, and a 10-digit mobile number.",
+      "phoneRequired": "Add a 10-digit Indian mobile number. Workers sign in with OTP.",
+      "phoneTaken": "That mobile number is already on the farm.",
       "pinDigits": "PIN must be 4–6 digits.",
       "failedCreateEmployee": "Failed to create employee",
       "failedUpdatePin": "Failed to update PIN"
@@ -720,6 +736,12 @@
       "cowNotFound": "Cow not found.",
       "cowInactive": "This cow is not active."
     },
+    "worker": {
+      "noteRequired": "Add a short note first.",
+      "photoType": "Use a JPG, PNG, or WebP photo.",
+      "photoSize": "Photo must be under 4 MB.",
+      "notFound": "That record was not found."
+    },
     "finance": {
       "invalidAmount": "Enter a valid amount greater than 0.",
       "invalidDate": "Enter a valid date.",
@@ -758,5 +780,366 @@
     "REJECTED": "Rejected",
     "SKIPPED": "Skipped",
     "CANCELLED": "Cancelled"
+  },
+  "worker": {
+    "tagline": "A little care. Every day.",
+    "nav": {
+      "today": "Today",
+      "tasks": "Tasks",
+      "scan": "Scan",
+      "cows": "Cows",
+      "problems": "Problems"
+    },
+    "settings": {
+      "title": "Settings",
+      "worker": "Signed in as",
+      "qrSheet": "Print cow QR codes",
+      "about": "About",
+      "aboutBody": "Daily gaushala work, cow records, and problems for the people who look after the herd.",
+      "logout": "Log out"
+    },
+    "today": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening",
+      "sub": "Here’s your work for today.",
+      "tasksDone": "tasks done",
+      "current": "Current task",
+      "remaining": "Remaining tasks",
+      "remainingHint": "You can do any task first.",
+      "allDone": "All tasks done!",
+      "thanks": "A little care goes a long way. Thank you for showing up.",
+      "scanCow": "Scan a cow"
+    },
+    "task": {
+      "before": "Before video",
+      "after": "After video",
+      "listen": "Listen",
+      "reportProblem": "Report a problem",
+      "markDone": "Mark as done",
+      "recordBefore": "Record before video",
+      "recordAfter": "Record after video",
+      "steps": "Steps",
+      "addNote": "Add a voice note",
+      "enterData": "Enter the numbers",
+      "done": "Task completed",
+      "late": "Overdue",
+      "needBoth": "Record both videos first"
+    },
+    "freq": {
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "monthly": "Monthly",
+      "event": "When needed"
+    },
+    "tasks": {
+      "schedule": "Task schedule",
+      "empty": "Nothing in this schedule yet."
+    },
+    "video": {
+      "hint": "Hold the phone steady. {{min}}–{{max}} seconds."
+    },
+    "voice": {
+      "tap": "Tap and speak",
+      "listening": "Listening…"
+    },
+    "scan": {
+      "title": "Scan cow QR",
+      "hint": "Point the camera at the cow’s tag.",
+      "enterTag": "Or enter the tag number",
+      "go": "Open cow",
+      "notFound": "No cow with that tag",
+      "allow": "Turn on camera to scan"
+    },
+    "cow": {
+      "milking": "Milking",
+      "dry": "Dry",
+      "calf": "Calf",
+      "bull": "Bull",
+      "all": "All",
+      "logMilk": "Log milk",
+      "history": "History",
+      "milkTrend": "Milk — last 7 days",
+      "todaysMilk": "Today’s milk",
+      "avg": "average",
+      "health": "Health & medical",
+      "lastCheckup": "Last checkup",
+      "noCheckup": "No checkup yet",
+      "monthlyHint": "Checkups are done monthly.",
+      "reportEmergency": "Report emergency",
+      "emergencyWhat": "What happened?",
+      "addReport": "Upload report",
+      "addCheckup": "Add checkup",
+      "medicalHistory": "Medical history",
+      "noMedical": "No medical records yet.",
+      "pending": "Pending",
+      "markResolved": "Mark resolved",
+      "list": "All cows",
+      "search": "Search name or tag"
+    },
+    "common": {
+      "litres": "litres"
+    },
+    "saved": {
+      "milk": "Milk recorded",
+      "health": "Health noted",
+      "emergency": "Emergency sent to supervisor"
+    },
+    "med": {
+      "checkup": "Checkup",
+      "treatment": "Treatment",
+      "issue": "Issue",
+      "vaccination": "Vaccination",
+      "report": "Report",
+      "emergency": "Emergency"
+    },
+    "problem": {
+      "title": "Problems",
+      "openCount": "open problems",
+      "none": "No problems reported yet.",
+      "mine": "My reports",
+      "report": "Report a problem",
+      "pick": "What is the problem?",
+      "location": "Where?",
+      "locationPlaceholder": "e.g. Shed C",
+      "note": "Describe it",
+      "submit": "Send to supervisor",
+      "sent": "Reported to supervisor",
+      "attachCow": "Which cow? (optional)",
+      "resolved": "Resolved",
+      "markResolved": "Mark resolved",
+      "detailHint": "Speak, type, or add a photo."
+    },
+    "media": {
+      "photo": "Take a photo",
+      "typeOrSpeak": "Type or speak"
+    },
+    "ptype": {
+      "health": "Animal issue",
+      "water": "Water",
+      "fodder": "Fodder",
+      "clean": "Cleaning",
+      "equipment": "Equipment",
+      "electricity": "Electricity",
+      "material": "Material unavailable",
+      "other": "Something else"
+    },
+    "ptypeDesc": {
+      "health": "An animal is sick, injured or not eating.",
+      "water": "No water, leaking tap or broken pump.",
+      "fodder": "Not enough feed or poor-quality fodder.",
+      "clean": "Dirty shed, blocked drain or waste buildup.",
+      "equipment": "A tool or machine is broken.",
+      "electricity": "No power or a light is not working.",
+      "material": "Supplies or medicines are missing.",
+      "other": "Something else needs attention."
+    },
+    "history": {
+      "title": "Done today",
+      "none": "Nothing completed yet today."
+    },
+    "qr": {
+      "title": "Cow QR codes",
+      "hint": "Print this sheet and stick one tag on each cow to scan it."
+    },
+    "inboxHint": "Reports from the people on the farm.",
+    "login": {
+      "title": "A good day starts with a little care.",
+      "sub": "Log in to see today’s work",
+      "mobile": "Mobile number",
+      "sendOtp": "Send code",
+      "sending": "Sending code…",
+      "otpHint": "We’ll send a 6-digit code to this number.",
+      "otpTitle": "Enter the code",
+      "otpSub": "Sent to +91 {{phone}}",
+      "verify": "Verify & enter",
+      "resend": "Resend code",
+      "changeNumber": "Use a different number",
+      "pickLang": "Choose your language",
+      "wrongPhone": "Enter a 10-digit mobile number, or your employee code.",
+      "management": "Management sign in"
+    }
+  },
+  "owner": {
+    "tagline": "Owner",
+    "nav": {
+      "home": "Home",
+      "tasks": "Tasks",
+      "cows": "Cows",
+      "problems": "Problems"
+    },
+    "home": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening",
+      "subtitle": "A little closer to your gaushala, wherever you are.",
+      "details": "Details"
+    },
+    "common": {
+      "viewAll": "View all"
+    },
+    "stat": {
+      "tasksDone": "Tasks completed",
+      "workers": "Workers assigned",
+      "attention": "Needs attention",
+      "photos": "Photos today"
+    },
+    "progress": {
+      "title": "Today's progress",
+      "onTrack": "On track",
+      "of": "of",
+      "tasksCompleted": "tasks completed",
+      "done": "Done",
+      "pending": "Pending"
+    },
+    "attention": {
+      "title": "Needs attention",
+      "viewIssue": "View issue",
+      "none": "Nothing needs attention.",
+      "overdue": "Overdue"
+    },
+    "numbers": {
+      "title": "Today's numbers",
+      "milk": "Milk collected",
+      "income": "Income",
+      "expenses": "Expenses",
+      "balance": "Balance"
+    },
+    "finance": {
+      "rate": "Milk rate",
+      "perLitre": "per litre",
+      "milkByCow": "Milk by cow",
+      "note": "Income is milk × rate. Expenses are logged at the gaushala.",
+      "addExpense": "Add expense",
+      "expenseName": "What for?"
+    },
+    "cattle": {
+      "title": "Cattle overview",
+      "total": "Cattle",
+      "view": "View livestock",
+      "milking": "Milking",
+      "calves": "Calves",
+      "medical": "Medical care"
+    },
+    "livestock": {
+      "title": "Livestock"
+    },
+    "cow": {
+      "noMilkYet": "No milk logged yet today."
+    },
+    "stories": {
+      "title": "Today's Gowshala",
+      "subtitle": "Little moments. A whole day of care.",
+      "updates": "updates",
+      "before": "Before",
+      "after": "After"
+    },
+    "recap": {
+      "eyebrow": "Every moment counts",
+      "title": "Today at Gowshala",
+      "subtitle": "Your day of care, in one simple story.",
+      "watch": "Watch today's recap",
+      "moments": "moments",
+      "seconds": "seconds"
+    },
+    "activity": {
+      "title": "Latest activity",
+      "viewTasks": "View tasks",
+      "empty": "No activity yet today.",
+      "problem": "Problem reported"
+    },
+    "tasks": {
+      "title": "Tasks",
+      "done": "Completed",
+      "missed": "Missed",
+      "upcoming": "Upcoming",
+      "none": "No tasks to show."
+    },
+    "task": {
+      "about": "About this task",
+      "doneBy": "Done by",
+      "notDone": "Not done yet",
+      "beforeAfter": "Before / after"
+    },
+    "problems": {
+      "title": "Problems",
+      "openProblems": "open problems",
+      "resolved": "Resolved",
+      "none": "No open problems.",
+      "reportedBy": "Reported by"
+    },
+    "problem": {
+      "open": "Open",
+      "aboutCow": "The cow"
+    },
+    "assign": {
+      "cta": "Assign a task",
+      "ctaSub": "Give a worker something to do, with a time",
+      "title": "Assign a task",
+      "taskName": "What is the task?",
+      "taskPlaceholder": "e.g. Clean the water tank",
+      "category": "Type",
+      "worker": "Worker",
+      "anyWorker": "Any worker",
+      "cow": "Cow",
+      "noCow": "No cow",
+      "date": "Date",
+      "time": "Time",
+      "note": "Note",
+      "optional": "optional",
+      "submit": "Assign task",
+      "sent": "Task assigned",
+      "recent": "Assigned today",
+      "waiting": "Waiting",
+      "doneByWorker": "Done by worker",
+      "none": "No tasks assigned today yet."
+    },
+    "ledger": {
+      "title": "Milk buyers",
+      "cta": "Milk sales & udhaar",
+      "ctaSub": "Who bought milk, who still owes",
+      "outstanding": "To receive (udhaar)",
+      "recordSale": "Record sale",
+      "recordPayment": "Record payment",
+      "buyer": "Buyer",
+      "buyerPlaceholder": "e.g. Amul dairy",
+      "litres": "Litres",
+      "rate": "Rate ₹/L",
+      "amount": "Amount ₹",
+      "sold": "Sold",
+      "received": "Received",
+      "balance": "Balance",
+      "sale": "Sale",
+      "payment": "Payment",
+      "none": "No buyers yet. Record a sale to start.",
+      "history": "History",
+      "allPaid": "All settled",
+      "save": "Save"
+    },
+    "fodder": {
+      "title": "Fodder",
+      "manage": "Manage fodder",
+      "viewStock": "View stock",
+      "subtitle": "Feed stock across the gaushala.",
+      "inStock": "In stock",
+      "low": "Running low",
+      "days": "days left"
+    },
+    "settings": {
+      "title": "Settings",
+      "milkRate": "Milk rate (₹/L)",
+      "about": "About",
+      "aboutText": "This owner app shows what your workers record each day at the gaushala.",
+      "save": "Save",
+      "saved": "Saved"
+    },
+    "cat": {
+      "milk": "Milk",
+      "fodder": "Fodder",
+      "water": "Water",
+      "clean": "Cleaning",
+      "health": "Health",
+      "general": "General"
+    }
   }
 }

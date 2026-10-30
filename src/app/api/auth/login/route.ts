@@ -1,8 +1,7 @@
 import { z } from "zod";
 
-import { loginWithEmailPassword, loginWithEmployeePin } from "@/server/auth/login";
-import { isEmployeeUiDevBypass } from "@/lib/env/runtime";
-import { isMobileUserAgent } from "@/lib/utils/mobile";
+import { loginWithEmailPassword } from "@/server/auth/login";
+import { verifyLoginOtp } from "@/server/auth/otp";
 import { getTranslator } from "@/i18n/server";
 import { getUserRoles } from "@/server/permissions/check";
 
@@ -13,9 +12,9 @@ const bodySchema = z.discriminatedUnion("mode", [
     password: z.string().min(8),
   }),
   z.object({
-    mode: z.literal("employee"),
-    identifier: z.string().min(1),
-    pin: z.string().regex(/^\d{4,6}$/),
+    mode: z.literal("otp"),
+    identifier: z.string().min(3),
+    otp: z.string().regex(/^\d{6}$/),
   }),
 ]);
 
@@ -31,27 +30,18 @@ export async function POST(request: Request) {
 
   const parsed = bodySchema.safeParse(json);
   if (!parsed.success) {
-    return Response.json({ error: "Invalid credentials payload" }, { status: 400 });
-  }
-
-  if (
-    parsed.data.mode === "employee" &&
-    !isEmployeeUiDevBypass() &&
-    !isMobileUserAgent(request.headers.get("user-agent"))
-  ) {
-    return Response.json({ error: t("errors.auth.employeeMobileOnly") }, { status: 403 });
+    return Response.json({ error: t("errors.auth.loginFailed") }, { status: 400 });
   }
 
   try {
     const result =
       parsed.data.mode === "admin"
         ? await loginWithEmailPassword(parsed.data.email, parsed.data.password)
-        : await loginWithEmployeePin(parsed.data.identifier, parsed.data.pin);
+        : await verifyLoginOtp(parsed.data.identifier, parsed.data.otp);
 
     const roles = await getUserRoles(result.userId);
     let redirectTo = "/employee/today";
-    if (roles.includes("ADMIN")) redirectTo = "/admin";
-    else if (roles.includes("SUPERVISOR")) redirectTo = "/supervisor";
+    if (roles.includes("ADMIN") || roles.includes("SUPERVISOR")) redirectTo = "/admin";
 
     return Response.json({
       ok: true,

@@ -6,7 +6,7 @@ export function getR2() {
 
 export function buildFarmObjectKey(
   farmId: string,
-  category: "proofs" | "cows" | "expenses" | "requests",
+  category: "proofs" | "cows" | "expenses" | "requests" | "problems" | "medical",
   ...parts: string[]
 ) {
   return ["farm", farmId, category, ...parts].join("/");

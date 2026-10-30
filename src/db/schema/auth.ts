@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import { index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
 import { users } from "./users";
 
@@ -30,3 +30,22 @@ export const authRateLimits = sqliteTable("auth_rate_limits", {
   windowStartedAt: text("window_started_at").notNull(),
   lockedUntil: text("locked_until"),
 });
+
+export const authOtps = sqliteTable(
+  "auth_otps",
+  {
+    id: text("id").primaryKey(),
+    phone: text("phone").notNull(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id),
+    codeHash: text("code_hash").notNull(),
+    expiresAt: text("expires_at").notNull(),
+    attemptCount: integer("attempt_count").notNull().default(0),
+    consumedAt: text("consumed_at"),
+    createdAt: text("created_at")
+      .notNull()
+      .default(sql`(datetime('now'))`),
+  },
+  (table) => [index("auth_otps_phone_idx").on(table.phone)],
+);

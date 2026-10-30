@@ -57,8 +57,7 @@ export async function adminLoginAction(
   try {
     const result = await loginWithEmailPassword(parsed.data.email, parsed.data.password);
     const roles = await getUserRoles(result.userId);
-    if (roles.includes("ADMIN")) redirect("/admin");
-    if (roles.includes("SUPERVISOR")) redirect("/supervisor");
+    if (roles.includes("ADMIN") || roles.includes("SUPERVISOR")) redirect("/admin");
     redirect("/employee/today");
   } catch (error) {
     const message = error instanceof Error ? error.message : "";
@@ -88,8 +87,7 @@ export async function employeeLoginAction(
   try {
     const result = await loginWithEmployeePin(parsed.data.identifier, parsed.data.pin);
     const roles = await getUserRoles(result.userId);
-    if (roles.includes("ADMIN")) redirect("/admin");
-    if (roles.includes("SUPERVISOR")) redirect("/supervisor");
+    if (roles.includes("ADMIN") || roles.includes("SUPERVISOR")) redirect("/admin");
     redirect("/employee/today");
   } catch (error) {
     const message = error instanceof Error ? error.message : "";

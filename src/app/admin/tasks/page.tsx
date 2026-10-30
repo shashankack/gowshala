@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 
+import { OwnerBackBar } from "@/components/owner/shell";
 import { PageHeader, PageShell, Panel } from "@/components/layout/page-shell";
 import {
   AdminTasksWorkspace,
@@ -100,6 +101,8 @@ export default async function TasksAdminPage({
         : t("admin.tasks.emptyTemplatePrereqEmployee");
 
   return (
+    <>
+    <OwnerBackBar title={t("admin.tasks.title")} href="/admin/settings" />
     <PageShell width="wide">
       <PageHeader
         eyebrow={t("admin.tasks.eyebrow")}
@@ -136,5 +139,6 @@ export default async function TasksAdminPage({
         />
       </div>
     </PageShell>
+    </>
   );
 }

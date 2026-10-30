@@ -7,6 +7,7 @@ import {
   BarChart3,
   ClipboardList,
   Droplets,
+  AlertTriangle,
   Eye,
   FileClock,
   IndianRupee,
@@ -46,6 +47,13 @@ const links = [
     labelKey: "nav.tasks",
     icon: ClipboardList,
     match: (path: string) => path.startsWith("/admin/tasks"),
+    essential: true,
+  },
+  {
+    href: "/admin/problems",
+    labelKey: "nav.problems",
+    icon: AlertTriangle,
+    match: (path: string) => path.startsWith("/admin/problems"),
     essential: true,
   },
   {

@@ -35,9 +35,9 @@ export async function createEmployeeAction(
     .object({
       employeeCode: z.string().min(1),
       displayName: z.string().min(1),
-      phone: z.string().optional(),
+      phone: z.string().min(10),
       team: z.string().optional(),
-      pin: z.string().regex(/^\d{4,6}$/),
+      pin: z.string().optional(),
       role: z.enum(["EMPLOYEE", "SUPERVISOR"]).default("EMPLOYEE"),
     })
     .safeParse({
@@ -45,7 +45,7 @@ export async function createEmployeeAction(
       displayName: formData.get("displayName"),
       phone: formData.get("phone") || undefined,
       team: formData.get("team") || undefined,
-      pin: formData.get("pin"),
+      pin: String(formData.get("pin") ?? "") || undefined,
       role: formData.get("role") || "EMPLOYEE",
     });
 

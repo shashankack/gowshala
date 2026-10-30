@@ -4,6 +4,7 @@ import { getDb } from "@/db/client";
 import { employeeProfiles, roles, userRoles, users } from "@/db/schema";
 import { DEFAULT_FARM_ID } from "@/lib/constants/farm";
 import type { RoleCode } from "@/lib/constants/permissions";
+import { isIndianMobile, normalizeIndianMobile } from "@/lib/formatting/phone";
 import { hashSecret } from "@/server/auth/crypto";
 import { writeAuditLog } from "@/server/audit/service";
 
@@ -42,26 +43,33 @@ export async function createEmployee(input: {
   phone?: string;
   email?: string;
   team?: string;
-  pin: string;
+  pin?: string;
   role?: Extract<RoleCode, "EMPLOYEE" | "SUPERVISOR">;
   farmId?: string;
   actorId?: string;
 }) {
-  if (!/^\d{4,6}$/.test(input.pin)) {
-    throw new Error("PIN must be 4–6 digits");
+  const phone = input.phone ? normalizeIndianMobile(input.phone) : null;
+  if (!phone || !isIndianMobile(phone)) {
+    throw new Error("errors.employee.phoneRequired");
+  }
+  if (input.pin && !/^\d{4,6}$/.test(input.pin)) {
+    throw new Error("errors.employee.pinDigits");
   }
 
   const db = getDb();
+  const taken = await db.select().from(users).where(eq(users.phone, phone)).get();
+  if (taken) throw new Error("errors.employee.phoneTaken");
+
   const userId = crypto.randomUUID();
   const profileId = crypto.randomUUID();
-  const pinHash = await hashSecret(input.pin);
+  const pinHash = input.pin ? await hashSecret(input.pin) : null;
   const role = input.role ?? "EMPLOYEE";
   const farmId = input.farmId ?? DEFAULT_FARM_ID;
 
   await db.insert(users).values({
     id: userId,
     displayName: input.displayName.trim(),
-    phone: input.phone?.trim() || null,
+    phone,
     email: input.email?.trim().toLowerCase() || null,
     pinHash,
     isActive: true,
@@ -121,7 +129,18 @@ export async function updateEmployee(
       .update(users)
       .set({
         ...(input.displayName !== undefined ? { displayName: input.displayName.trim() } : {}),
-        ...(input.phone !== undefined ? { phone: input.phone.trim() || null } : {}),
+        ...(input.phone !== undefined
+          ? {
+              phone: (() => {
+                if (!input.phone.trim()) return null;
+                const normalized = normalizeIndianMobile(input.phone);
+                if (!normalized || !isIndianMobile(normalized)) {
+                  throw new Error("errors.employee.phoneRequired");
+                }
+                return normalized;
+              })(),
+            }
+          : {}),
         ...(input.pin ? { pinHash: await hashSecret(input.pin) } : {}),
         ...(input.employmentStatus === "INACTIVE" ? { isActive: false } : {}),
         ...(input.employmentStatus === "ACTIVE" ? { isActive: true } : {}),

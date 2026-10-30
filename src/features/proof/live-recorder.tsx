@@ -28,6 +28,7 @@ export function LiveProofRecorder({
   onConfirmed,
   autoOpenCamera = false,
   variant = "card",
+  proofPhase = "PRIMARY",
 }: {
   taskId: string;
   minSeconds: number;
@@ -35,6 +36,7 @@ export function LiveProofRecorder({
   onConfirmed?: (proofId?: string) => void;
   autoOpenCamera?: boolean;
   variant?: "card" | "plain";
+  proofPhase?: "PRIMARY" | "BEFORE" | "AFTER";
 }) {
   const t = useT();
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -87,7 +89,7 @@ export function LiveProofRecorder({
     const res = await fetch("/api/proofs/session", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ taskId }),
+      body: JSON.stringify({ taskId, phase: proofPhase }),
     });
     if (!res.ok) {
       throw new Error(await readErrorMessage(res, t("errors.proof.failedSession")));

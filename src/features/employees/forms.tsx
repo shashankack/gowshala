@@ -44,9 +44,14 @@ export function CreateEmployeeForm() {
           name="phone"
           type="tel"
           inputMode="numeric"
+          required
+          pattern="[6-9]\d{9}"
+          minLength={10}
+          maxLength={10}
           placeholder={t("forms.employee.phonePlaceholder")}
           autoComplete="tel"
         />
+        <p className="text-xs text-muted-foreground">{t("forms.employee.phoneHint")}</p>
       </div>
       <div className="space-y-2">
         <Label htmlFor="team">{t("forms.employee.teamOptionalLabel")}</Label>
@@ -57,7 +62,6 @@ export function CreateEmployeeForm() {
         <Input
           id="pin"
           name="pin"
-          required
           pattern="\d{4,6}"
           minLength={4}
           maxLength={6}

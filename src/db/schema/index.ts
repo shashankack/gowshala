@@ -1,7 +1,7 @@
 export { farms } from "./farms";
 export { employeeProfiles, users } from "./users";
 export { permissions, rolePermissions, roles, userRoles } from "./rbac";
-export { authRateLimits, sessions } from "./auth";
+export { authOtps, authRateLimits, sessions } from "./auth";
 export { farmLocations } from "./locations";
 export { cowGroupMembers, cowGroups, cows, cowTagHistory } from "./cows";
 export {
@@ -22,3 +22,5 @@ export {
   requestTypes,
 } from "./finance";
 export { auditLogs } from "./audit";
+export { cowMedicalRecords, problems, taskWorkerNotes } from "./operations";
+export { fodderItems, milkBuyers, milkLedgerEntries } from "./owner";

@@ -6,6 +6,7 @@ import { getTranslator } from "@/i18n/server";
 
 const bodySchema = z.object({
   taskId: z.string().min(1),
+  phase: z.enum(["PRIMARY", "BEFORE", "AFTER"]).optional(),
 });
 
 export async function POST(request: Request) {
@@ -34,6 +35,7 @@ export async function POST(request: Request) {
       parsed.data.taskId,
       user.id,
       request.headers.get("user-agent"),
+      parsed.data.phase ?? "PRIMARY",
     );
     return Response.json({
       ok: true,

@@ -8,12 +8,8 @@ import { Label } from "@/components/ui/label";
 import { useT } from "@/i18n/locale-provider";
 
 function redirectForRoles(roles: string[]) {
-  if (roles.includes("ADMIN")) {
+  if (roles.includes("ADMIN") || roles.includes("SUPERVISOR")) {
     window.location.assign("/admin");
-    return;
-  }
-  if (roles.includes("SUPERVISOR")) {
-    window.location.assign("/supervisor");
     return;
   }
   window.location.assign("/employee/today");
