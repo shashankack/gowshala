@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Modal } from "@/components/ui/modal";
 import { Select } from "@/components/ui/select";
+import { StatusAlert } from "@/components/ui/status-alert";
 import {
   createExpenseAction,
   createExpenseCategoryAction,
@@ -84,10 +85,10 @@ export function CreateExpenseForm({
           <Input id="expense-date" name="expenseDate" type="date" required defaultValue={defaultDate} />
         </div>
         {presets.length === 0 ? (
-          <p className="text-sm text-destructive">{t("errors.finance.noPresets")}</p>
+          <StatusAlert tone="error">{t("errors.finance.noPresets")}</StatusAlert>
         ) : null}
-        {state.error ? <p className="text-sm text-destructive">{state.error}</p> : null}
-        {state.success ? <p className="text-sm text-primary">{state.success}</p> : null}
+        {state.error ? <StatusAlert tone="error">{state.error}</StatusAlert> : null}
+        {state.success ? <StatusAlert tone="success">{state.success}</StatusAlert> : null}
         <Button type="submit" disabled={pending || presets.length === 0}>
           {pending ? t("common.saving") : t("forms.finance.submitExpense")}
         </Button>
@@ -187,8 +188,8 @@ export function CreateExpenseForm({
         </>
       )}
 
-      {state.error ? <p className="text-sm text-destructive">{state.error}</p> : null}
-      {state.success ? <p className="text-sm text-primary">{state.success}</p> : null}
+      {state.error ? <StatusAlert tone="error">{state.error}</StatusAlert> : null}
+      {state.success ? <StatusAlert tone="success">{state.success}</StatusAlert> : null}
       <Button type="submit" disabled={pending}>
         {pending ? t("common.saving") : t("forms.finance.submitExpense")}
       </Button>
@@ -261,8 +262,8 @@ export function CreateRequestForm({
           </Select>
         </div>
       </div>
-      {state.error ? <p className="text-sm text-destructive">{state.error}</p> : null}
-      {state.success ? <p className="text-sm text-primary">{state.success}</p> : null}
+      {state.error ? <StatusAlert tone="error">{state.error}</StatusAlert> : null}
+      {state.success ? <StatusAlert tone="success">{state.success}</StatusAlert> : null}
       <Button type="submit" disabled={pending}>
         {pending ? t("common.saving") : t("forms.finance.submitRequest")}
       </Button>
@@ -423,8 +424,8 @@ export function AdminExpenseSetup({
               {catPending ? t("common.saving") : t("admin.finance.addCategory")}
             </Button>
           </form>
-          {catState.error ? <p className="text-sm text-destructive">{catState.error}</p> : null}
-          {catState.success ? <p className="text-sm text-primary">{catState.success}</p> : null}
+          {catState.error ? <StatusAlert tone="error">{catState.error}</StatusAlert> : null}
+          {catState.success ? <StatusAlert tone="success">{catState.success}</StatusAlert> : null}
           <ul className="divide-y divide-border/60 rounded-xl border border-border/70">
             {categories.map((c) => (
               <li key={c.id} className="flex items-center justify-between gap-2 px-3 py-2.5">
@@ -486,12 +487,8 @@ export function AdminExpenseSetup({
               {presetPending ? t("common.saving") : t("admin.finance.addPreset")}
             </Button>
           </form>
-          {presetState.error ? (
-            <p className="text-sm text-destructive">{presetState.error}</p>
-          ) : null}
-          {presetState.success ? (
-            <p className="text-sm text-primary">{presetState.success}</p>
-          ) : null}
+          {presetState.error ? <StatusAlert tone="error">{presetState.error}</StatusAlert> : null}
+          {presetState.success ? <StatusAlert tone="success">{presetState.success}</StatusAlert> : null}
           <ul className="divide-y divide-border/60 rounded-xl border border-border/70">
             {presets.length === 0 ? (
               <li className="px-3 py-3 text-sm text-muted-foreground">

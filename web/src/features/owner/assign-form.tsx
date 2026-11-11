@@ -5,7 +5,12 @@ import { useState } from "react";
 import { assignTaskAction } from "@/features/owner/actions";
 import { farmDateKey } from "@/lib/formatting/farm-time";
 import { useT } from "@/i18n/locale-provider";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select } from "@/components/ui/select";
+import { StatusAlert } from "@/components/ui/status-alert";
+import { Textarea } from "@/components/ui/textarea";
 import type { HerdCow } from "@/types/domain";
 
 const CATEGORIES = ["milk", "fodder", "water", "clean", "health", "general"] as const;
@@ -26,78 +31,74 @@ export function AssignForm({
 
   return (
     <form action={assignTaskAction} className="space-y-4">
-      {saved ? <p className="rounded-2xl bg-[#e7f0ea] px-4 py-3 text-sm font-semibold text-[#214b3a]">{t("owner.assign.sent")}</p> : null}
-      {error ? <p className="rounded-2xl bg-[#fde8e4] px-4 py-3 text-sm text-[#8a2e1b]">{t(error)}</p> : null}
+      {saved ? <StatusAlert tone="success">{t("owner.assign.sent")}</StatusAlert> : null}
+      {error ? <StatusAlert tone="error">{t(error)}</StatusAlert> : null}
       <input type="hidden" name="category" value={category} />
-      <label className="block text-sm font-semibold text-[#214b3a]" htmlFor="assign-name">
-        {t("owner.assign.taskName")}
-      </label>
-      <input
-        id="assign-name"
-        name="name"
-        required
-        placeholder={t("owner.assign.taskPlaceholder")}
-        className="h-12 w-full rounded-2xl border border-[#214b3a]/10 bg-white px-3"
-      />
-      <p className="text-sm font-semibold text-[#214b3a]">{t("owner.assign.category")}</p>
+      <div className="space-y-2">
+        <Label htmlFor="assign-name">{t("owner.assign.taskName")}</Label>
+        <Input
+          id="assign-name"
+          name="name"
+          required
+          placeholder={t("owner.assign.taskPlaceholder")}
+        />
+      </div>
+      <p className="text-sm font-semibold text-primary">{t("owner.assign.category")}</p>
       <div className="flex flex-wrap gap-2">
         {CATEGORIES.map((key) => (
-          <button
+          <Button
             key={key}
             type="button"
+            size="sm"
+            variant={category === key ? "default" : "outline"}
+            className="rounded-full"
             onClick={() => setCategory(key)}
-            className={cn(
-              "rounded-full px-3 py-1.5 text-sm font-semibold",
-              category === key ? "bg-[#214b3a] text-[#fffdf7]" : "bg-white text-[#214b3a]",
-            )}
           >
             {t(`owner.cat.${key}`)}
-          </button>
+          </Button>
         ))}
       </div>
-      <label className="block text-sm font-semibold text-[#214b3a]" htmlFor="assign-worker">
-        {t("owner.assign.worker")}
-      </label>
-      <select id="assign-worker" name="workerId" className="h-12 w-full rounded-2xl border border-[#214b3a]/10 bg-white px-3" defaultValue="">
+      <div className="space-y-2">
+      <Label htmlFor="assign-worker">{t("owner.assign.worker")}</Label>
+      <Select id="assign-worker" name="workerId" defaultValue="">
         <option value="">{t("owner.assign.anyWorker")}</option>
         {workers.map((worker) => (
           <option key={worker.userId} value={worker.userId}>
             {worker.employeeCode ? `${worker.employeeCode} · ${worker.displayName}` : worker.displayName}
           </option>
         ))}
-      </select>
-      <label className="block text-sm font-semibold text-[#214b3a]" htmlFor="assign-cow">
-        {t("owner.assign.cow")}
-      </label>
-      <select id="assign-cow" name="cowId" className="h-12 w-full rounded-2xl border border-[#214b3a]/10 bg-white px-3" defaultValue="">
+      </Select>
+      </div>
+      <div className="space-y-2">
+      <Label htmlFor="assign-cow">{t("owner.assign.cow")}</Label>
+      <Select id="assign-cow" name="cowId" defaultValue="">
         <option value="">{t("owner.assign.noCow")}</option>
         {cows.map((cow) => (
           <option key={cow.id} value={cow.id}>
             {cow.name} · {cow.tag ?? cow.internalCode}
           </option>
         ))}
-      </select>
+      </Select>
+      </div>
       <div className="grid grid-cols-2 gap-3">
-        <div>
-          <label className="block text-sm font-semibold text-[#214b3a]" htmlFor="assign-date">
-            {t("owner.assign.date")}
-          </label>
-          <input id="assign-date" name="date" type="date" required defaultValue={farmDateKey()} className="mt-1 h-12 w-full rounded-2xl border border-[#214b3a]/10 bg-white px-3" />
+        <div className="space-y-2">
+          <Label htmlFor="assign-date">{t("owner.assign.date")}</Label>
+          <Input id="assign-date" name="date" type="date" required defaultValue={farmDateKey()} />
         </div>
-        <div>
-          <label className="block text-sm font-semibold text-[#214b3a]" htmlFor="assign-time">
-            {t("owner.assign.time")}
-          </label>
-          <input id="assign-time" name="time" type="time" required defaultValue="09:00" className="mt-1 h-12 w-full rounded-2xl border border-[#214b3a]/10 bg-white px-3" />
+        <div className="space-y-2">
+          <Label htmlFor="assign-time">{t("owner.assign.time")}</Label>
+          <Input id="assign-time" name="time" type="time" required defaultValue="09:00" />
         </div>
       </div>
-      <label className="block text-sm font-semibold text-[#214b3a]" htmlFor="assign-note">
-        {t("owner.assign.note")} <span className="font-normal text-[#7c8775]">({t("owner.assign.optional")})</span>
-      </label>
-      <textarea id="assign-note" name="note" rows={3} className="w-full rounded-2xl border border-[#214b3a]/10 bg-white px-3 py-2" />
-      <button type="submit" className="h-12 w-full rounded-full bg-[#214b3a] font-semibold text-[#fffdf7]">
+      <div className="space-y-2">
+        <Label htmlFor="assign-note">
+          {t("owner.assign.note")} <span className="font-normal text-muted-foreground">({t("owner.assign.optional")})</span>
+        </Label>
+        <Textarea id="assign-note" name="note" rows={3} />
+      </div>
+      <Button type="submit" size="lg" className="w-full">
         {t("owner.assign.submit")}
-      </button>
+      </Button>
     </form>
   );
 }

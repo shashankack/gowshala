@@ -19,6 +19,9 @@ import {
   IconTrend,
 } from "@/components/icons";
 
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { categoryImage, farmTimeLabel } from "@/features/worker/format";
 import { useT } from "@/i18n/locale-provider";
 import { rupees } from "@/lib/formatting/money";
@@ -43,11 +46,11 @@ export function OwnerHome({ data }: { data: OwnerDashboard }) {
   return (
     <div className="space-y-5">
       <div>
-        <div className="text-xs uppercase tracking-[0.16em] text-[#78796a]">{data.dateLabel}</div>
-        <h1 className="mt-1 font-display text-[2rem] font-medium leading-tight text-[#214b3a]">
+        <div className="text-xs uppercase tracking-[0.16em] text-muted-foreground">{data.dateLabel}</div>
+        <h1 className="mt-1 font-display text-[2rem] font-medium leading-tight text-primary">
           {greeting}, {name}.
         </h1>
-        <p className="mt-1.5 text-[#3d5e4f]">{t("owner.home.subtitle")}</p>
+        <p className="mt-1.5 text-muted-foreground">{t("owner.home.subtitle")}</p>
       </div>
 
       <div className="grid grid-cols-2 gap-3">
@@ -78,18 +81,18 @@ export function OwnerHome({ data }: { data: OwnerDashboard }) {
         />
       </div>
 
-      <section className="rounded-[1.25rem] border border-[#e0dccc] bg-[#fffdf7] p-4">
+      <Card className="gap-0 rounded-[1.25rem] p-4 shadow-none">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 className="text-lg font-semibold text-[#214b3a]">{t("owner.stories.title")}</h2>
-            <p className="-mt-0.5 mb-3 text-sm text-[#78796a]">{t("owner.stories.subtitle")}</p>
+            <h2 className="text-lg font-semibold text-primary">{t("owner.stories.title")}</h2>
+            <p className="-mt-0.5 mb-3 text-sm text-muted-foreground">{t("owner.stories.subtitle")}</p>
           </div>
-          <Link href="/admin/stories" className="shrink-0 text-sm font-semibold text-[#214b3a]">
+          <Link href="/admin/stories" className="shrink-0 text-sm font-semibold text-primary">
             {t("owner.common.viewAll")}
           </Link>
         </div>
         {storyAreas.length === 0 ? (
-          <p className="py-3 text-center text-sm text-[#78796a]">{t("owner.activity.empty")}</p>
+          <p className="py-3 text-center text-sm text-muted-foreground">{t("owner.activity.empty")}</p>
         ) : (
           <div className="-mx-1 flex gap-4 overflow-x-auto px-1 pb-1">
             {storyAreas.map((area) => (
@@ -98,21 +101,21 @@ export function OwnerHome({ data }: { data: OwnerDashboard }) {
                 href="/admin/stories"
                 className="flex w-[72px] shrink-0 flex-col items-center gap-1.5"
               >
-                <span className="rounded-full bg-gradient-to-tr from-[#b98427] via-[#8a567a] to-[#3a7a8c] p-[2.5px]">
-                  <span className="block rounded-full bg-[#fffdf7] p-[2px]">
+                <span className="rounded-full bg-gradient-to-tr from-accent via-primary/60 to-primary p-[2.5px]">
+                  <span className="block rounded-full bg-card p-[2px]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={area.cover} alt="" className="h-16 w-16 rounded-full object-cover" />
                   </span>
                 </span>
-                <span className="w-full truncate text-center text-xs font-medium text-[#214b3a]">{area.name}</span>
-                <span className="text-[11px] text-[#78796a]">
+                <span className="w-full truncate text-center text-xs font-medium text-primary">{area.name}</span>
+                <span className="text-[11px] text-muted-foreground">
                   {area.count} {t("owner.stories.updates")}
                 </span>
               </Link>
             ))}
           </div>
         )}
-      </section>
+      </Card>
 
       {data.stories.length > 0 ? (
         <Link href="/admin/stories" className="relative block h-52 w-full overflow-hidden rounded-[1.25rem] text-left">
@@ -124,7 +127,7 @@ export function OwnerHome({ data }: { data: OwnerDashboard }) {
             <div className="mt-1 font-display text-2xl font-semibold">{t("owner.recap.title")}</div>
             <div className="text-sm text-white/85">{t("owner.recap.subtitle")}</div>
             <div className="mt-3 flex items-center gap-3">
-              <span className="grid h-11 w-11 place-items-center rounded-full bg-white text-[#214b3a]">
+              <span className="grid h-11 w-11 place-items-center rounded-full bg-card text-primary">
                 <IconPlay className="size-5" />
               </span>
               <span className="text-sm font-medium">
@@ -135,82 +138,87 @@ export function OwnerHome({ data }: { data: OwnerDashboard }) {
         </Link>
       ) : null}
 
-      <Link href="/admin/board" className="block w-full rounded-[1.25rem] border border-[#e0dccc] bg-[#fffdf7] p-4 text-left">
+      <Link href="/admin/board" className="block w-full text-left">
+      <Card className="gap-0 rounded-[1.25rem] p-4 shadow-none">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-[#214b3a]">{t("owner.progress.title")}</h2>
-          <span
-            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${
-              data.overdue > 0 ? "bg-[#f3e6cd] text-[#b98427]" : "bg-[#3f7a4f]/15 text-[#3f7a4f]"
-            }`}
+          <h2 className="text-lg font-semibold text-primary">{t("owner.progress.title")}</h2>
+          <Badge
+            className={
+              data.overdue > 0
+                ? "bg-accent/20 px-2.5 py-1 font-semibold text-accent-foreground dark:text-accent"
+                : "bg-primary/15 px-2.5 py-1 font-semibold text-primary"
+            }
           >
             <IconCheck className="size-3.5" />
             {data.overdue > 0 ? t("owner.attention.overdue") : t("owner.progress.onTrack")}
-          </span>
+          </Badge>
         </div>
         <div className="mt-3 flex items-end gap-3">
-          <div className="font-display text-5xl font-semibold leading-none text-[#214b3a]">{pct}%</div>
-          <div className="pb-1 text-sm text-[#78796a]">
+          <div className="font-display text-5xl font-semibold leading-none text-primary">{pct}%</div>
+          <div className="pb-1 text-sm text-muted-foreground">
             {data.done} {t("owner.progress.of")} {data.total} {t("owner.progress.tasksCompleted")}
           </div>
         </div>
-        <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#eee9df]">
-          <div className="h-full rounded-full bg-[#214b3a]" style={{ width: `${pct}%` }} />
+        <div className="mt-3 h-2 overflow-hidden rounded-full bg-secondary">
+          <div className="h-full rounded-full bg-primary" style={{ width: `${pct}%` }} />
         </div>
         <div className="mt-3 flex gap-5 text-sm">
-          <span className="flex items-center gap-1.5 text-[#3d5e4f]">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#214b3a]" /> {t("owner.progress.done")} {data.done}
+          <span className="flex items-center gap-1.5 text-muted-foreground">
+            <span className="h-2.5 w-2.5 rounded-full bg-primary" /> {t("owner.progress.done")} {data.done}
           </span>
-          <span className="flex items-center gap-1.5 text-[#78796a]">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#78796a]/40" /> {t("owner.progress.pending")} {data.pending}
+          <span className="flex items-center gap-1.5 text-muted-foreground">
+            <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/40" /> {t("owner.progress.pending")} {data.pending}
           </span>
         </div>
+      </Card>
       </Link>
 
-      <section className="rounded-[1.25rem] border border-[#e0dccc] bg-[#fffdf7] p-4">
+      <Card className="gap-0 rounded-[1.25rem] p-4 shadow-none">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-[#214b3a]">{t("owner.activity.title")}</h2>
-          <Link href="/admin/activity" className="text-sm font-semibold text-[#214b3a]">
+          <h2 className="text-lg font-semibold text-primary">{t("owner.activity.title")}</h2>
+          <Link href="/admin/activity" className="text-sm font-semibold text-primary">
             {t("owner.activity.viewTasks")}
           </Link>
         </div>
         {data.activity.length === 0 ? (
-          <p className="py-3 text-center text-sm text-[#78796a]">{t("owner.activity.empty")}</p>
+          <p className="py-3 text-center text-sm text-muted-foreground">{t("owner.activity.empty")}</p>
         ) : (
-          <div className="-my-2 divide-y divide-[#e0dccc]/70">
+          <div className="-my-2 divide-y divide-border/70">
             {data.activity.slice(0, 4).map((item) => (
               <Link key={item.id} href={item.href} className="flex items-center justify-between gap-3 py-3">
                 <span className="min-w-0">
-                  <span className="block text-xs text-[#78796a]">{farmTimeLabel(item.at)}</span>
-                  <span className="block truncate font-semibold text-[#214b3a]">{activityTitle(item, t)}</span>
-                  <span className="block truncate text-sm text-[#3d5e4f]">{item.subtitle}</span>
+                  <span className="block text-xs text-muted-foreground">{farmTimeLabel(item.at)}</span>
+                  <span className="block truncate font-semibold text-primary">{activityTitle(item, t)}</span>
+                  <span className="block truncate text-sm text-muted-foreground">{item.subtitle}</span>
                 </span>
-                <IconChevronRight className="size-5 shrink-0 text-[#78796a]" />
+                <IconChevronRight className="size-5 shrink-0 text-muted-foreground" />
               </Link>
             ))}
           </div>
         )}
-      </section>
+      </Card>
 
-      <section className="rounded-[1.25rem] border border-[#e0dccc] bg-[#fffdf7]">
-        <button
+      <Card className="gap-0 rounded-[1.25rem] py-0 shadow-none">
+        <Button
           type="button"
+          variant="ghost"
           onClick={() => setAttnOpen((open) => !open)}
-          className="flex w-full items-center justify-between px-4 py-4 text-left"
+          className="h-auto w-full justify-between whitespace-normal rounded-[1.25rem] px-4 py-4 text-left font-normal"
         >
           <div className="flex items-center gap-2">
-            <h2 className="text-lg font-semibold text-[#214b3a]">{t("owner.attention.title")}</h2>
+            <h2 className="text-lg font-semibold text-primary">{t("owner.attention.title")}</h2>
             {attention > 0 ? (
-              <span className="rounded-full bg-[#f6e3dd] px-2.5 py-0.5 text-sm font-semibold text-[#c0432f]">
+              <Badge variant="secondary" className="bg-destructive/10 px-2.5 py-0.5 text-sm font-semibold text-destructive">
                 {attention}
-              </span>
+              </Badge>
             ) : null}
           </div>
-          <IconChevronDown className={`size-5 text-[#78796a] transition-transform ${attnOpen ? "rotate-180" : ""}`} />
-        </button>
+          <IconChevronDown className={`size-5 text-muted-foreground transition-transform ${attnOpen ? "rotate-180" : ""}`} />
+        </Button>
         {attnOpen ? (
           <div className="space-y-2.5 px-4 pb-4">
             {data.attention.length === 0 ? (
-              <p className="py-2 text-center text-sm text-[#78796a]">{t("owner.attention.none")}</p>
+              <p className="py-2 text-center text-sm text-muted-foreground">{t("owner.attention.none")}</p>
             ) : (
               data.attention.map((item) => {
                 const isProblem = item.href.startsWith("/admin/problems");
@@ -220,71 +228,70 @@ export function OwnerHome({ data }: { data: OwnerDashboard }) {
                     href={item.href}
                     className={`flex w-full items-center gap-3 rounded-2xl border p-2.5 ${
                       isProblem
-                        ? "border-[#e0dccc] bg-[#f6f0e4]"
-                        : "border-[#f3e6cd] bg-[#f3e6cd]/40"
+                        ? "border-border bg-secondary"
+                        : "border-accent/40 bg-accent/20"
                     }`}
                   >
                     <span
                       className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl ${
-                        isProblem ? "bg-[#fffdf7] text-[#c0432f]" : "bg-[#fffdf7] text-[#b98427]"
+                        isProblem ? "bg-card text-destructive" : "bg-card text-accent-foreground dark:text-accent"
                       }`}
                     >
                       {isProblem ? <IconAlert className="size-5" /> : <IconClock className="size-5" />}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate font-semibold text-[#214b3a]">{attentionTitle(item.title, t)}</span>
-                      <span className={`block truncate text-sm ${isProblem ? "text-[#78796a]" : "text-[#b98427]"}`}>
+                      <span className="block truncate font-semibold text-primary">{attentionTitle(item.title, t)}</span>
+                      <span className={`block truncate text-sm ${isProblem ? "text-muted-foreground" : "text-accent-foreground dark:text-accent"}`}>
                         {isProblem ? item.subtitle : `${t("owner.attention.overdue")} · ${item.subtitle}`}
                       </span>
                     </span>
-                    <IconChevronRight className="size-5 shrink-0 text-[#78796a]" />
+                    <IconChevronRight className="size-5 shrink-0 text-muted-foreground" />
                   </Link>
                 );
               })
             )}
           </div>
         ) : null}
-      </section>
+      </Card>
 
-      <section className="rounded-[1.25rem] border border-[#e0dccc] bg-[#fffdf7] p-4">
+      <Card className="gap-0 rounded-[1.25rem] p-4 shadow-none">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-[#214b3a]">{t("owner.numbers.title")}</h2>
-          <Link href="/admin/numbers" className="text-sm font-semibold text-[#214b3a]">
+          <h2 className="text-lg font-semibold text-primary">{t("owner.numbers.title")}</h2>
+          <Link href="/admin/numbers" className="text-sm font-semibold text-primary">
             {t("owner.home.details")}
           </Link>
         </div>
-        <div className="-my-1 divide-y divide-[#e0dccc]/70">
+        <div className="-my-1 divide-y divide-border/70">
           <NumberRow icon={<IconMilk className="size-4" />} label={t("owner.numbers.milk")} value={`${data.litres.toFixed(1)} L`} />
           <NumberRow icon={<IconRupee className="size-4" />} label={t("owner.numbers.income")} value={rupees(data.income)} />
           <NumberRow icon={<IconPackage className="size-4" />} label={t("owner.numbers.expenses")} value={`− ${rupees(data.expenses)}`} />
           <NumberRow icon={<IconTrend className="size-4" />} label={t("owner.numbers.balance")} value={rupees(data.balance)} strong />
         </div>
-      </section>
+      </Card>
 
-      <Link
-        href="/admin/ledger"
-        className="flex w-full items-center gap-3 rounded-[1.25rem] border border-[#e0dccc] bg-[#fffdf7] p-4 text-left"
-      >
-        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#eee9df] text-[#3d5e4f]">
+      <Link href="/admin/ledger" className="block w-full text-left">
+      <Card className="flex-row items-center gap-3 rounded-[1.25rem] p-4 shadow-none">
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-secondary text-muted-foreground">
           <IconRupee className="size-5" />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block font-semibold text-[#214b3a]">{t("owner.ledger.cta")}</span>
-          <span className="block truncate text-sm text-[#78796a]">{t("owner.ledger.ctaSub")}</span>
+          <span className="block font-semibold text-primary">{t("owner.ledger.cta")}</span>
+          <span className="block truncate text-sm text-muted-foreground">{t("owner.ledger.ctaSub")}</span>
         </span>
         {data.ledgerOutstanding > 0 ? (
           <span className="shrink-0 text-right">
-            <span className="block font-semibold text-[#c0432f]">{rupees(data.ledgerOutstanding)}</span>
-            <span className="block text-[11px] text-[#78796a]">{t("owner.ledger.outstanding")}</span>
+            <span className="block font-semibold text-destructive">{rupees(data.ledgerOutstanding)}</span>
+            <span className="block text-[11px] text-muted-foreground">{t("owner.ledger.outstanding")}</span>
           </span>
         ) : null}
-        <IconChevronRight className="size-5 shrink-0 text-[#78796a]" />
+        <IconChevronRight className="size-5 shrink-0 text-muted-foreground" />
+      </Card>
       </Link>
 
-      <section className="rounded-[1.25rem] border border-[#e0dccc] bg-[#fffdf7] p-4">
+      <Card className="gap-0 rounded-[1.25rem] p-4 shadow-none">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-[#214b3a]">{t("owner.cattle.title")}</h2>
-          <Link href="/admin/herd" className="text-sm font-semibold text-[#214b3a]">
+          <h2 className="text-lg font-semibold text-primary">{t("owner.cattle.title")}</h2>
+          <Link href="/admin/herd" className="text-sm font-semibold text-primary">
             {t("owner.cattle.view")}
           </Link>
         </div>
@@ -294,59 +301,56 @@ export function OwnerHome({ data }: { data: OwnerDashboard }) {
           <Count value={data.herd.calves} label={t("owner.cattle.calves")} />
           <Count value={data.medicalCare} label={t("owner.cattle.medical")} warn={data.medicalCare > 0} />
         </div>
-      </section>
+      </Card>
 
       <Link
         href="/admin/assign"
-        className="flex w-full items-center gap-3 rounded-[1.25rem] bg-[#214b3a] p-4 text-left text-[#fffdf7]"
+        className="flex w-full items-center gap-3 rounded-[1.25rem] bg-primary p-4 text-left text-primary-foreground"
       >
         <span className="grid h-11 w-11 place-items-center rounded-xl bg-white/15">
           <IconCalendar className="size-5" />
         </span>
         <span className="flex-1">
           <span className="block font-semibold">{t("owner.assign.cta")}</span>
-          <span className="block text-sm text-[#fffdf7]/75">{t("owner.assign.ctaSub")}</span>
+          <span className="block text-sm text-primary-foreground/75">{t("owner.assign.ctaSub")}</span>
         </span>
-        <IconChevronRight className="size-5 text-[#fffdf7]/70" />
+        <IconChevronRight className="size-5 text-primary-foreground/70" />
       </Link>
 
-      <section className="rounded-[1.25rem] border border-[#e0dccc] bg-[#fffdf7] p-4">
+      <Card className="gap-0 rounded-[1.25rem] p-4 shadow-none">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-[#214b3a]">{t("owner.fodder.title")}</h2>
-          <Link href="/admin/fodder" className="text-sm font-semibold text-[#214b3a]">
+          <h2 className="text-lg font-semibold text-primary">{t("owner.fodder.title")}</h2>
+          <Link href="/admin/fodder" className="text-sm font-semibold text-primary">
             {t("owner.fodder.viewStock")}
           </Link>
         </div>
-        <p className="mt-1 mb-3 text-sm text-[#78796a]">{t("owner.fodder.subtitle")}</p>
+        <p className="mt-1 mb-3 text-sm text-muted-foreground">{t("owner.fodder.subtitle")}</p>
         {lowFodder ? (
           <div
             className={`flex items-center gap-3 rounded-2xl border p-3 ${
-              lowFodder.daysLeft <= 3 ? "border-[#f3e6cd] bg-[#f3e6cd]/50" : "border-[#e0dccc] bg-[#f6f0e4]"
+              lowFodder.daysLeft <= 3 ? "border-accent/40 bg-accent/20" : "border-border bg-secondary"
             }`}
           >
-            <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#fffdf7] text-[#5d7d37]">
+            <span className="grid h-11 w-11 place-items-center rounded-xl bg-card text-primary">
               <IconLeaf className="size-5" />
             </span>
             <div className="min-w-0 flex-1">
-              <div className="truncate font-semibold text-[#214b3a]">{lowFodder.name}</div>
-              <div className={`text-sm ${lowFodder.daysLeft <= 3 ? "text-[#b98427]" : "text-[#78796a]"}`}>
+              <div className="truncate font-semibold text-primary">{lowFodder.name}</div>
+              <div className={`text-sm ${lowFodder.daysLeft <= 3 ? "text-accent-foreground dark:text-accent" : "text-muted-foreground"}`}>
                 {lowFodder.daysLeft <= 3 ? t("owner.fodder.low") : t("owner.fodder.inStock")} · {lowFodder.daysLeft}{" "}
                 {t("owner.fodder.days")}
               </div>
             </div>
           </div>
         ) : (
-          <p className="text-sm text-[#78796a]">{t("owner.activity.empty")}</p>
+          <p className="text-sm text-muted-foreground">{t("owner.activity.empty")}</p>
         )}
-        <Link
-          href="/admin/fodder"
-          className="mt-3 block w-full rounded-2xl bg-[#eee9df] py-3 text-center font-medium text-[#214b3a]"
-        >
-          {t("owner.fodder.manage")}
-        </Link>
-      </section>
+        <Button asChild variant="secondary" className="mt-3 h-12 w-full rounded-2xl">
+          <Link href="/admin/fodder">{t("owner.fodder.manage")}</Link>
+        </Button>
+      </Card>
 
-      <p className="pt-2 text-center font-display text-lg text-[#78796a]">{t("common.tagline")}</p>
+      <p className="pt-2 text-center font-display text-lg text-muted-foreground">{t("common.tagline")}</p>
     </div>
   );
 }
@@ -371,15 +375,14 @@ function StatChip({
   tone?: "warn";
 }) {
   return (
-    <Link
-      href={href}
-      className={`rounded-2xl border p-3.5 text-left ${
-        tone === "warn" ? "border-[#f3e6cd] bg-[#f3e6cd]/60" : "border-[#e0dccc] bg-[#fffdf7]"
-      }`}
-    >
-      <span className={tone === "warn" ? "text-[#b98427]" : "text-[#3d5e4f]"}>{icon}</span>
-      <div className="mt-2 font-display text-2xl font-semibold text-[#214b3a]">{value}</div>
-      <div className="text-xs text-[#78796a]">{label}</div>
+    <Link href={href} className="block text-left">
+      <Card
+        className={`gap-0 rounded-2xl p-3.5 shadow-none ${tone === "warn" ? "border-accent/40 bg-accent/20" : ""}`}
+      >
+        <span className={tone === "warn" ? "text-accent-foreground dark:text-accent" : "text-muted-foreground"}>{icon}</span>
+        <div className="mt-2 font-display text-2xl font-semibold text-primary">{value}</div>
+        <div className="text-xs text-muted-foreground">{label}</div>
+      </Card>
     </Link>
   );
 }
@@ -397,9 +400,9 @@ function NumberRow({
 }) {
   return (
     <div className="flex items-center gap-3 py-3">
-      <span className="grid h-9 w-9 place-items-center rounded-full bg-[#eee9df] text-[#3d5e4f]">{icon}</span>
-      <span className="flex-1 text-[#3d5e4f]">{label}</span>
-      <span className={strong ? "font-display text-xl font-semibold text-[#214b3a]" : "font-semibold text-[#214b3a]"}>
+      <span className="grid h-9 w-9 place-items-center rounded-full bg-secondary text-muted-foreground">{icon}</span>
+      <span className="flex-1 text-muted-foreground">{label}</span>
+      <span className={strong ? "font-display text-xl font-semibold text-primary" : "font-semibold text-primary"}>
         {value}
       </span>
     </div>
@@ -409,8 +412,8 @@ function NumberRow({
 function Count({ value, label, warn }: { value: number; label: string; warn?: boolean }) {
   return (
     <div>
-      <div className={`font-display text-3xl font-semibold ${warn ? "text-[#b98427]" : "text-[#214b3a]"}`}>{value}</div>
-      <div className="text-sm text-[#78796a]">{label}</div>
+      <div className={`font-display text-3xl font-semibold ${warn ? "text-accent-foreground dark:text-accent" : "text-primary"}`}>{value}</div>
+      <div className="text-sm text-muted-foreground">{label}</div>
     </div>
   );
 }

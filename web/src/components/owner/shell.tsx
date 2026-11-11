@@ -15,7 +15,6 @@ import {
   Menu,
   Milk,
   Users,
-  X,
 } from "lucide-react";
 
 import {
@@ -27,6 +26,8 @@ import {
   IconTasks,
   type IconProps,
 } from "@/components/icons";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { GowshalaMark } from "@/components/worker/mark";
 import { useT } from "@/i18n/locale-provider";
 import { cn } from "@/lib/utils";
@@ -108,62 +109,48 @@ export function OwnerChrome({
         </div>
       </aside>
 
-      {/* Mobile drawer */}
-      {open ? (
-        <div className="fixed inset-0 z-50 md:hidden">
-          <button
-            type="button"
-            className="absolute inset-0 bg-black/30"
-            aria-label="Close menu"
-            onClick={() => setOpen(false)}
-          />
-          <div className="absolute inset-y-0 left-0 flex w-[min(18rem,85vw)] flex-col bg-[hsl(var(--card))] shadow-xl animate-rise">
-            <div className="flex items-center justify-between border-b border-[hsl(var(--border))] px-4 py-3">
-              <span className="font-display text-lg font-semibold text-primary">{farmName}</span>
-              <button
-                type="button"
-                className="grid size-10 place-items-center rounded-full bg-secondary text-primary"
-                onClick={() => setOpen(false)}
-              >
-                <X className="size-5" />
-              </button>
-            </div>
-            <nav className="flex-1 space-y-0.5 overflow-y-auto p-3">
-              {SIDEBAR_LINKS.map((link) => {
-                const active = link.match(pathname);
-                return (
-                  <SidebarLink
-                    key={link.href}
-                    href={link.href}
-                    active={active}
-                    labelKey={link.labelKey}
-                    icon={link.icon}
-                    onNavigate={() => setOpen(false)}
-                  />
-                );
-              })}
-              <SidebarLink
-                href="/admin/settings"
-                active={pathname.startsWith("/admin/settings")}
-                labelKey="owner.settings.title"
-                icon={PersonNavIcon}
-                onNavigate={() => setOpen(false)}
-              />
-            </nav>
-          </div>
-        </div>
-      ) : null}
+      <Sheet open={open} onOpenChange={setOpen}>
+        <SheetContent side="left" className="w-[min(18rem,85vw)] p-0 md:hidden">
+          <SheetHeader className="border-b border-border px-4 py-3 text-left">
+            <SheetTitle className="font-display text-lg text-primary">{farmName}</SheetTitle>
+          </SheetHeader>
+          <nav className="flex-1 space-y-0.5 overflow-y-auto p-3">
+            {SIDEBAR_LINKS.map((link) => {
+              const active = link.match(pathname);
+              return (
+                <SidebarLink
+                  key={link.href}
+                  href={link.href}
+                  active={active}
+                  labelKey={link.labelKey}
+                  icon={link.icon}
+                  onNavigate={() => setOpen(false)}
+                />
+              );
+            })}
+            <SidebarLink
+              href="/admin/settings"
+              active={pathname.startsWith("/admin/settings")}
+              labelKey="owner.settings.title"
+              icon={PersonNavIcon}
+              onNavigate={() => setOpen(false)}
+            />
+          </nav>
+        </SheetContent>
+      </Sheet>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-[hsl(var(--border))] bg-[hsl(var(--background))]/92 px-4 py-3 pt-[max(0.75rem,env(safe-area-inset-top))] backdrop-blur md:px-6">
-          <button
+        <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-border bg-background/92 px-4 py-3 pt-[max(0.75rem,env(safe-area-inset-top))] backdrop-blur md:px-6">
+          <Button
             type="button"
-            className="grid size-10 place-items-center rounded-full bg-secondary text-primary md:hidden"
+            variant="secondary"
+            size="icon"
+            className="rounded-full md:hidden"
             aria-label="Open menu"
             onClick={() => setOpen(true)}
           >
             <Menu className="size-5" />
-          </button>
+          </Button>
           <div className="min-w-0 flex-1 md:hidden">
             <p className="truncate font-display text-lg font-semibold text-primary">{farmName}</p>
           </div>

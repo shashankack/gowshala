@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, useTransition } from "react";
 
+import { Button } from "@/components/ui/button";
 import { IconCheck, IconChevronDown, IconLanguage } from "@/components/icons";
 import { setLocaleAction } from "@/i18n/actions";
 import { localeMeta, locales, type Locale } from "@/i18n/config";
@@ -52,8 +53,9 @@ export function LocaleSwitcher({
 
   return (
     <div ref={rootRef} className={cn("relative inline-block", className)}>
-      <button
+      <Button
         type="button"
+        variant="outline"
         aria-label={t("common.language")}
         aria-haspopup="listbox"
         aria-expanded={open}
@@ -61,10 +63,7 @@ export function LocaleSwitcher({
         disabled={pending}
         onClick={() => setOpen((value) => !value)}
         className={cn(
-          "inline-flex items-center gap-2 rounded-full border border-border bg-card font-semibold text-card-foreground shadow-sm transition-colors",
-          "hover:border-primary/40 hover:bg-secondary hover:text-secondary-foreground",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
-          "disabled:cursor-not-allowed disabled:opacity-60",
+          "rounded-full shadow-sm hover:border-primary/40",
           compact ? "h-9 gap-1.5 px-2.5 text-xs" : "h-10 gap-2 px-3.5 text-sm",
         )}
       >
@@ -77,7 +76,7 @@ export function LocaleSwitcher({
             open && "rotate-180",
           )}
         />
-      </button>
+      </Button>
 
       {open ? (
         <ul
@@ -94,12 +93,13 @@ export function LocaleSwitcher({
             const selected = code === locale;
             return (
               <li key={code} role="option" aria-selected={selected}>
-                <button
+                <Button
                   type="button"
+                  variant="ghost"
                   onClick={() => pick(code)}
                   className={cn(
-                    "flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left transition-colors",
-                    selected ? "bg-primary-soft text-foreground" : "text-foreground hover:bg-secondary",
+                    "h-auto w-full justify-start gap-2.5 whitespace-normal rounded-xl px-2.5 py-2 text-left font-normal text-foreground",
+                    selected && "bg-primary-soft",
                   )}
                 >
                   <span
@@ -115,7 +115,7 @@ export function LocaleSwitcher({
                     <span className="block text-xs text-muted-foreground">{meta.english}</span>
                   </span>
                   {selected ? <IconCheck className="size-4 text-primary" /> : null}
-                </button>
+                </Button>
               </li>
             );
           })}

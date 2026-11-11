@@ -3,7 +3,9 @@ import { redirect } from "next/navigation";
 
 import { AppTopBar } from "@/components/layout/brand-header";
 import { Button } from "@/components/ui/button";
-import { PageShell, Panel } from "@/components/layout/page-shell";
+import { Card } from "@/components/ui/card";
+import { StatusAlert } from "@/components/ui/status-alert";
+import { PageShell } from "@/components/layout/page-shell";
 import { LanguageSettings } from "@/i18n/language-settings";
 import { farmDateKey } from "@/lib/formatting/farm-time";
 import { getTranslator } from "@/i18n/server";
@@ -60,25 +62,25 @@ export default async function GuestPage() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 animate-rise-delay-1">
-        <Panel>
+        <Card className="gap-0 p-4 sm:p-6">
           <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-muted-foreground">
             {t("guest.statHerd")}
           </p>
           <p className="mt-2 font-display text-3xl font-semibold tabular-nums">{activeHerd}</p>
-        </Panel>
-        <Panel>
+        </Card>
+        <Card className="gap-0 p-4 sm:p-6">
           <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-muted-foreground">
             {t("guest.statMilk")}
           </p>
           <p className="mt-2 font-display text-3xl font-semibold tabular-nums">
             {dailyTotal.toFixed(1)} L
           </p>
-        </Panel>
+        </Card>
       </div>
 
-      <Panel className="animate-rise-delay-1">
-        <p className="text-sm leading-relaxed text-muted-foreground">{t("guest.privacyNote")}</p>
-      </Panel>
+      <StatusAlert tone="info" className="animate-rise-delay-1">
+        {t("guest.privacyNote")}
+      </StatusAlert>
 
       <LanguageSettings />
     </PageShell>

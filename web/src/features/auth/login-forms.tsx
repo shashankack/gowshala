@@ -5,6 +5,7 @@ import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { StatusAlert } from "@/components/ui/status-alert";
 import { useT } from "@/i18n/locale-provider";
 
 function redirectForRoles(roles: string[]) {
@@ -83,7 +84,7 @@ export function AdminLoginForm() {
           placeholder={t("login.passwordPlaceholder")}
         />
       </div>
-      {error ? <p className="text-sm text-destructive">{error}</p> : null}
+      {error ? <StatusAlert tone="error">{error}</StatusAlert> : null}
       <Button type="submit" disabled={pending}>
         {pending ? t("common.signingIn") : t("login.submitAdmin")}
       </Button>
@@ -161,7 +162,7 @@ export function EmployeeLoginForm() {
           placeholder={t("login.pinPlaceholder")}
         />
       </div>
-      {error ? <p className="text-sm text-destructive">{error}</p> : null}
+      {error ? <StatusAlert tone="error">{error}</StatusAlert> : null}
       <Button type="submit" disabled={pending}>
         {pending ? t("common.signingIn") : t("login.submitEmployee")}
       </Button>

@@ -3,6 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { StatusAlert } from "@/components/ui/status-alert";
 import { useT } from "@/i18n/locale-provider";
 import { parseScannedTag } from "@/lib/constants/worker";
 
@@ -72,16 +76,21 @@ export function ScanPanel() {
 
   return (
     <div className="space-y-4">
-      <p className="text-[#5c675c]">{t("worker.scan.hint")}</p>
-      <div className="overflow-hidden rounded-[1.6rem] bg-[#1c2b24]">
+      <p className="text-muted-foreground">{t("worker.scan.hint")}</p>
+      <div className="overflow-hidden rounded-[1.6rem] bg-foreground">
         <video ref={videoRef} playsInline muted className={cameraOn ? "aspect-[3/4] w-full object-cover" : "hidden"} />
         {!cameraOn ? (
-          <button type="button" onClick={() => void startCamera()} className="aspect-[3/4] w-full text-[#fffdf7]">
+          <Button
+            type="button"
+            variant="ghost"
+            onClick={() => void startCamera()}
+            className="aspect-[3/4] h-auto w-full rounded-none text-background hover:bg-transparent hover:text-background"
+          >
             {t("worker.scan.allow")}
-          </button>
+          </Button>
         ) : null}
       </div>
-      {error ? <p className="text-sm text-[#a33b24]">{error}</p> : null}
+      {error ? <StatusAlert tone="error">{error}</StatusAlert> : null}
       <form
         className="space-y-3"
         onSubmit={(event) => {
@@ -89,18 +98,13 @@ export function ScanPanel() {
           openTag(tag);
         }}
       >
-        <label className="block text-sm font-semibold text-[#214b3a]" htmlFor="tag">
+        <Label htmlFor="tag" className="font-semibold text-primary">
           {t("worker.scan.enterTag")}
-        </label>
-        <input
-          id="tag"
-          value={tag}
-          onChange={(event) => setTag(event.target.value)}
-          className="h-12 w-full rounded-2xl border border-[#214b3a]/10 bg-[#fffdf7] px-3"
-        />
-        <button type="submit" className="h-12 w-full rounded-full bg-[#214b3a] font-semibold text-[#fffdf7]">
+        </Label>
+        <Input id="tag" value={tag} onChange={(event) => setTag(event.target.value)} />
+        <Button type="submit" size="lg" className="h-12 w-full md:h-12">
           {t("worker.scan.go")}
-        </button>
+        </Button>
       </form>
     </div>
   );

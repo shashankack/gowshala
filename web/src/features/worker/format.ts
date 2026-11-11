@@ -36,12 +36,12 @@ export function shortDate(iso: string) {
 
 export function categoryTone(name: string) {
   const value = name.toLowerCase();
-  if (value.includes("milk")) return "bg-[#f4e4c4] text-[#8a5a22]";
-  if (value.includes("feed") || value.includes("fodder") || value.includes("grass")) return "bg-[#e3efd4] text-[#3f6a32]";
-  if (value.includes("water")) return "bg-[#d9e8f2] text-[#2d5f86]";
-  if (value.includes("clean") || value.includes("gobar") || value.includes("shed")) return "bg-[#f0e0cc] text-[#7a4e2a]";
-  if (value.includes("health") || value.includes("vet") || value.includes("care")) return "bg-[#f3dbe6] text-[#8a3d62]";
-  return "bg-[#e5eee6] text-[#214b3a]";
+  if (value.includes("milk")) return "bg-accent/20 text-accent-foreground dark:text-accent";
+  if (value.includes("feed") || value.includes("fodder") || value.includes("grass")) return "bg-secondary text-primary";
+  if (value.includes("water")) return "bg-muted text-muted-foreground";
+  if (value.includes("clean") || value.includes("gobar") || value.includes("shed")) return "bg-secondary text-foreground/80";
+  if (value.includes("health") || value.includes("vet") || value.includes("care")) return "bg-destructive/10 text-destructive";
+  return "bg-secondary text-primary";
 }
 
 export function categoryImage(name: string) {

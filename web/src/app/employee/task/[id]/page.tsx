@@ -25,7 +25,7 @@ export default async function EmployeeTaskPage({
       <>
         <WorkerBackBar title={t("worker.nav.tasks")} href="/employee/tasks" />
         <WorkerMain>
-          <p className="text-sm text-[#5c675c]">{t("errors.tasks.taskNotFound")}</p>
+          <p className="text-sm text-muted-foreground">{t("errors.tasks.taskNotFound")}</p>
         </WorkerMain>
       </>
     );

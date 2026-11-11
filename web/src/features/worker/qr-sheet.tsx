@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { IconDownload, IconPrint } from "@/components/icons";
 import { useT } from "@/i18n/locale-provider";
 import { cowQrPayload, drawQr, qrSvg } from "@/lib/qr/svg";
@@ -47,45 +49,52 @@ export function QrSheet({ cows, origin }: { cows: QrCow[]; origin: string }) {
   }
 
   if (!cards.length) {
-    return <p className="rounded-[1.5rem] bg-[#fffdf7] px-4 py-8 text-center text-[#5c675c]">{t("worker.qr.empty")}</p>;
+    return (
+      <Card className="rounded-[1.5rem] py-0">
+        <CardContent className="px-4 py-8 text-center text-muted-foreground">{t("worker.qr.empty")}</CardContent>
+      </Card>
+    );
   }
 
   return (
     <>
-      <p className="no-print text-sm text-[#5c675c]">{t("worker.qr.hint")}</p>
+      <p className="no-print text-sm text-muted-foreground">{t("worker.qr.hint")}</p>
       <div className="no-print grid grid-cols-2 gap-2">
-        <button
+        <Button
           type="button"
+          size="lg"
+          className="h-12 px-3 text-sm md:h-12"
           onClick={() => void downloadSheet()}
           disabled={busy}
-          className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#214b3a] px-3 text-sm font-semibold text-[#fffdf7] disabled:opacity-60"
         >
           <IconDownload className="size-5" />
           {busy ? t("worker.qr.downloading") : t("worker.qr.download")}
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
+          size="lg"
+          variant="outline"
+          className="h-12 px-3 text-sm text-primary md:h-12"
           onClick={() => window.print()}
-          className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#fffdf7] px-3 text-sm font-semibold text-[#214b3a] ring-1 ring-[#214b3a]/15"
         >
           <IconPrint className="size-5" />
           {t("worker.qr.print")}
-        </button>
+        </Button>
       </div>
 
       <div className="qr-print-grid grid grid-cols-2 gap-3">
         {cards.map((cow) => (
-          <article
+          <Card
             key={cow.id}
-            className="qr-print-card flex flex-col items-center rounded-2xl bg-[#fffdf7] px-3 py-4 text-center"
+            className="qr-print-card items-center gap-0 px-3 py-4 text-center shadow-none"
           >
             <div
               className="mx-auto aspect-square w-[72%] max-w-[168px]"
               dangerouslySetInnerHTML={{ __html: cow.svg }}
             />
-            <p className="mt-3 font-semibold text-[#214b3a]">{cow.name}</p>
-            <p className="text-xs text-[#7c8775]">{cow.tag}</p>
-          </article>
+            <p className="mt-3 font-semibold text-primary">{cow.name}</p>
+            <p className="text-xs text-muted-foreground">{cow.tag}</p>
+          </Card>
         ))}
       </div>
     </>

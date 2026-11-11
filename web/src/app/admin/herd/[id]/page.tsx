@@ -24,7 +24,7 @@ export default async function OwnerCowPage({
       <>
         <OwnerBackBar title={t("owner.livestock.title")} href="/admin/herd" />
         <OwnerMain>
-          <p className="text-sm text-[#5c675c]">{t("worker.scan.notFound")}</p>
+          <p className="text-sm text-muted-foreground">{t("worker.scan.notFound")}</p>
         </OwnerMain>
       </>
     );

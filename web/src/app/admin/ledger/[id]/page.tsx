@@ -1,4 +1,5 @@
 import { OwnerBackBar, OwnerMain } from "@/components/owner/shell";
+import { Card } from "@/components/ui/card";
 import { shortDate } from "@/features/worker/format";
 import { getTranslator } from "@/i18n/server";
 import { rupees } from "@/lib/formatting/money";
@@ -34,7 +35,7 @@ export default async function LedgerBuyerPage({ params }: { params: Promise<{ id
       <>
         <OwnerBackBar title={t("owner.ledger.title")} href="/admin/ledger" />
         <OwnerMain>
-          <p className="text-sm text-[#5c675c]">{t("owner.ledger.none")}</p>
+          <p className="text-sm text-muted-foreground">{t("owner.ledger.none")}</p>
         </OwnerMain>
       </>
     );
@@ -43,29 +44,31 @@ export default async function LedgerBuyerPage({ params }: { params: Promise<{ id
     <>
       <OwnerBackBar title={buyer.name} href="/admin/ledger" />
       <OwnerMain>
-        <section className="rounded-[1.4rem] bg-[#fffdf7] p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[#7c8775]">{t("owner.ledger.balance")}</p>
-          <p className="mt-1 font-display text-4xl text-[#214b3a]">
+        <Card className="gap-0 p-4">
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("owner.ledger.balance")}</p>
+          <p className="mt-1 font-display text-4xl text-primary">
             {buyer.balance <= 0 ? t("owner.ledger.allPaid") : rupees(buyer.balance)}
           </p>
-          <p className="mt-2 text-sm text-[#5c675c]">
+          <p className="mt-2 text-sm text-muted-foreground">
             {t("owner.ledger.sold")} {rupees(buyer.sold)} · {t("owner.ledger.received")} {rupees(buyer.received)}
           </p>
-        </section>
-        <h2 className="font-display text-2xl text-[#214b3a]">{t("owner.ledger.history")}</h2>
+        </Card>
+        <h2 className="font-display text-2xl text-primary">{t("owner.ledger.history")}</h2>
         <ul className="space-y-2">
           {buyer.entries.map((entry) => (
-            <li key={entry.id} className="rounded-2xl bg-[#fffdf7] px-4 py-3">
-              <div className="flex items-center justify-between">
-                <p className="font-semibold text-[#214b3a]">
-                  {entry.kind === "SALE" ? t("owner.ledger.sale") : t("owner.ledger.payment")}
+            <li key={entry.id}>
+              <Card className="gap-0 px-4 py-3">
+                <div className="flex items-center justify-between">
+                  <p className="font-semibold text-primary">
+                    {entry.kind === "SALE" ? t("owner.ledger.sale") : t("owner.ledger.payment")}
+                  </p>
+                  <p className="font-semibold text-primary">{rupees(entry.amount)}</p>
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  {shortDate(entry.recordedAt)}
+                  {entry.kind === "SALE" ? ` · ${entry.litres} L × ₹${entry.rate}` : ""}
                 </p>
-                <p className="font-semibold text-[#214b3a]">{rupees(entry.amount)}</p>
-              </div>
-              <p className="text-sm text-[#5c675c]">
-                {shortDate(entry.recordedAt)}
-                {entry.kind === "SALE" ? ` · ${entry.litres} L × ₹${entry.rate}` : ""}
-              </p>
+              </Card>
             </li>
           ))}
         </ul>

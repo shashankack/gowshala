@@ -1,4 +1,5 @@
 import { OwnerBackBar, OwnerMain } from "@/components/owner/shell";
+import { Card } from "@/components/ui/card";
 import { AssignForm } from "@/features/owner/assign-form";
 import { farmTimeLabel, isTaskDone } from "@/features/worker/format";
 import { getTranslator } from "@/i18n/server";
@@ -36,18 +37,20 @@ export default async function AssignPage({
           error={query.error?.startsWith("errors.") ? query.error : null}
         />
         <section className="space-y-2">
-          <h2 className="font-display text-2xl text-[#214b3a]">{t("owner.assign.recent")}</h2>
+          <h2 className="font-display text-2xl text-primary">{t("owner.assign.recent")}</h2>
           {board.length === 0 ? (
-            <p className="text-sm text-[#7c8775]">{t("owner.assign.none")}</p>
+            <p className="text-sm text-muted-foreground">{t("owner.assign.none")}</p>
           ) : (
             <ul className="space-y-2">
               {board.slice(0, 8).map((task) => (
-                <li key={task.id} className="rounded-2xl bg-[#fffdf7] px-4 py-3">
-                  <p className="font-semibold text-[#214b3a]">{task.name}</p>
-                  <p className="text-sm text-[#5c675c]">
-                    {farmTimeLabel(task.dueStartAt)} ·{" "}
-                    {isTaskDone(task.status) ? t("owner.assign.doneByWorker") : t("owner.assign.waiting")}
-                  </p>
+                <li key={task.id}>
+                  <Card className="gap-0 px-4 py-3">
+                    <p className="font-semibold text-primary">{task.name}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {farmTimeLabel(task.dueStartAt)} ·{" "}
+                      {isTaskDone(task.status) ? t("owner.assign.doneByWorker") : t("owner.assign.waiting")}
+                    </p>
+                  </Card>
                 </li>
               ))}
             </ul>

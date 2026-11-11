@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import { EmptyState } from "@/components/layout/empty-state";
 import { Panel } from "@/components/layout/page-shell";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { Modal } from "@/components/ui/modal";
 import { EmployeeTaskActions } from "@/features/proof/employee-task-actions";
 import { useT } from "@/i18n/locale-provider";
@@ -75,19 +76,21 @@ function ActiveTaskItem({
   const [proofId, setProofId] = useState<string | null>(task.confirmedProofId);
 
   return (
-    <li
+    <li>
+    <Card
       className={cn(
-        "overflow-hidden rounded-2xl border",
+        "gap-0 overflow-hidden rounded-2xl py-0 shadow-none",
         open
           ? "border-accent/50 bg-accent/20"
           : "border-border/70 bg-card",
       )}
     >
-      <button
+      <Button
         type="button"
+        variant="ghost"
         onClick={onToggle}
         aria-expanded={open}
-        className="flex w-full items-start gap-3 px-4 py-3.5 text-left transition-colors hover:bg-secondary/40"
+        className="h-auto w-full items-start justify-start gap-3 whitespace-normal rounded-none px-4 py-3.5 text-left font-normal"
       >
         <div className="min-w-0 flex-1 space-y-1">
           {open ? (
@@ -118,7 +121,7 @@ function ActiveTaskItem({
           )}
           aria-hidden
         />
-      </button>
+      </Button>
 
       {open ? (
         <div className="space-y-3 border-t border-border/40 px-4 pb-4 pt-3">
@@ -140,6 +143,7 @@ function ActiveTaskItem({
           />
         </div>
       ) : null}
+    </Card>
     </li>
   );
 }
@@ -211,11 +215,12 @@ function CompletedSection({ tasks }: { tasks: EmployeeTodayTask[] }) {
 
   return (
     <Panel className="space-y-3">
-      <button
+      <Button
         type="button"
+        variant="ghost"
         onClick={() => setExpanded((v) => !v)}
         aria-expanded={expanded}
-        className="flex w-full items-center justify-between gap-3 text-left"
+        className="h-auto w-full justify-between gap-3 whitespace-normal rounded-none p-0 text-left font-normal hover:bg-transparent"
       >
         <div>
           <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-primary/80">
@@ -237,7 +242,7 @@ function CompletedSection({ tasks }: { tasks: EmployeeTodayTask[] }) {
           )}
           aria-hidden
         />
-      </button>
+      </Button>
 
       {expanded ? (
         tasks.length === 0 ? (

@@ -5,6 +5,7 @@ import { useActionState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { StatusAlert } from "@/components/ui/status-alert";
 import { createLocationAction, type FormState } from "@/app/admin/locations/actions";
 import { useT } from "@/i18n/locale-provider";
 
@@ -28,8 +29,8 @@ export function CreateLocationForm() {
         <Label htmlFor="description">{t("forms.location.noteOptionalLabel")}</Label>
         <Input id="description" name="description" placeholder={t("forms.location.notePlaceholder")} />
       </div>
-      {state.error ? <p className="text-sm text-destructive sm:col-span-2">{state.error}</p> : null}
-      {state.success ? <p className="text-sm text-muted-foreground sm:col-span-2">{state.success}</p> : null}
+      {state.error ? <StatusAlert tone="error" className="sm:col-span-2">{state.error}</StatusAlert> : null}
+      {state.success ? <StatusAlert tone="success" className="sm:col-span-2">{state.success}</StatusAlert> : null}
       <Button type="submit" disabled={pending} className="sm:col-span-2">
         {pending ? t("common.saving") : t("forms.location.submitAddLocation")}
       </Button>

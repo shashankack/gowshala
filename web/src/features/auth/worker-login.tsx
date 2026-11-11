@@ -4,6 +4,11 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 
 import { GowshalaMark } from "@/components/worker/mark";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Separator } from "@/components/ui/separator";
+import { StatusAlert } from "@/components/ui/status-alert";
 import { useT } from "@/i18n/locale-provider";
 
 function redirectForRoles(roles: string[]) {
@@ -109,114 +114,129 @@ export function WorkerLogin({ showEmployee }: { showEmployee: boolean }) {
   }
 
   return (
-    <div className="worker-app min-h-dvh">
-      <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col">
-        <div className="relative h-56 overflow-hidden sm:h-64">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/brand/login-hero.jpg"
-            alt=""
-            className="h-full w-full object-cover object-[50%_40%]"
-          />
-          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#f6f0e4]" />
+    <div className="min-h-dvh bg-background text-foreground md:grid md:grid-cols-2">
+      <div className="relative h-[42vw] min-h-48 max-h-72 overflow-hidden md:h-auto md:min-h-dvh md:max-h-none">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/brand/login-hero.jpg"
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover object-[50%_40%]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:via-transparent md:to-background/40" />
+        <div className="absolute bottom-4 left-5 right-5 hidden md:bottom-10 md:left-10 md:right-10 md:block">
+          <p className="font-display text-4xl font-semibold leading-tight tracking-tight text-primary-foreground drop-shadow-sm lg:text-5xl">
+            {t("home.heroLine1")}
+            <br />
+            {t("home.heroLine2")}
+          </p>
         </div>
+      </div>
 
-        <div className="flex flex-1 flex-col gap-5 px-5 pb-8 pt-3">
-          <div className="flex items-center gap-2">
-            <GowshalaMark className="size-9" />
-            <span className="font-display text-xl font-semibold text-[#214b3a]">{t("common.brand")}</span>
+      <div className="flex min-h-0 flex-1 flex-col justify-center px-5 pb-10 pt-4 sm:px-8 md:px-12 lg:px-16 xl:px-20">
+        <div className="mx-auto w-full max-w-md md:mx-0 md:max-w-lg">
+          <div className="flex items-center gap-3">
+            <GowshalaMark className="size-10 md:size-12" />
+            <span className="font-display text-2xl font-semibold tracking-tight text-primary md:text-3xl">
+              {t("common.brand")}
+            </span>
           </div>
 
-          <div>
-            <h1 className="font-display text-[1.75rem] font-semibold leading-tight text-[#214b3a]">
+          <div className="mt-6 md:mt-8">
+            <h1 className="font-display text-3xl font-semibold leading-tight text-primary md:text-4xl">
               {t("worker.login.title")}
             </h1>
-            <p className="mt-1.5 text-[#5c675c]">{t("worker.login.sub")}</p>
+            <p className="mt-2 text-base text-muted-foreground md:text-lg">{t("worker.login.sub")}</p>
           </div>
 
           {showEmployee ? (
-            <form onSubmit={submitEmployee} className="space-y-3">
-              <label className="sr-only" htmlFor="worker-id">
-                {t("worker.login.mobile")}
-              </label>
-              <div className="flex overflow-hidden rounded-2xl bg-[#fffdf7] ring-1 ring-[#214b3a]/10">
-                <span className="grid place-items-center border-r border-[#214b3a]/10 px-3 text-sm text-[#5c675c]">
-                  +91
-                </span>
-                <input
-                  id="worker-id"
-                  autoComplete="username"
-                  inputMode="tel"
-                  placeholder={t("login.identifierPlaceholder")}
-                  value={identifier}
-                  onChange={(event) => setIdentifier(event.target.value)}
-                  className="h-12 w-full bg-transparent px-3 outline-none"
+            <form onSubmit={submitEmployee} className="mt-6 space-y-4 md:mt-8">
+              <div className="space-y-2">
+                <Label htmlFor="worker-id">{t("worker.login.mobile")}</Label>
+                <div className="flex overflow-hidden rounded-xl bg-card ring-1 ring-border">
+                  <span className="grid place-items-center border-r border-border px-3 text-sm text-muted-foreground sm:px-4">
+                    +91
+                  </span>
+                  <Input
+                    id="worker-id"
+                    autoComplete="username"
+                    inputMode="tel"
+                    placeholder={t("login.identifierPlaceholder")}
+                    value={identifier}
+                    onChange={(event) => setIdentifier(event.target.value)}
+                    className="h-12 border-0 bg-transparent shadow-none focus-visible:ring-0 md:h-14"
+                  />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="worker-pin">{t("worker.login.pin")}</Label>
+                <Input
+                  id="worker-pin"
+                  type="password"
+                  inputMode="numeric"
+                  autoComplete="current-password"
+                  pattern="\d{4,6}"
+                  minLength={4}
+                  maxLength={6}
+                  required
+                  placeholder={t("worker.login.pinPlaceholder")}
+                  value={pin}
+                  onChange={(event) => setPin(event.target.value.replace(/\D/g, "").slice(0, 6))}
+                  className="h-12 tracking-[0.2em] md:h-14"
                 />
               </div>
-              <label className="sr-only" htmlFor="worker-pin">
-                {t("worker.login.pin")}
-              </label>
-              <input
-                id="worker-pin"
-                type="password"
-                inputMode="numeric"
-                autoComplete="current-password"
-                pattern="\d{4,6}"
-                minLength={4}
-                maxLength={6}
-                required
-                placeholder={t("worker.login.pinPlaceholder")}
-                value={pin}
-                onChange={(event) => setPin(event.target.value.replace(/\D/g, "").slice(0, 6))}
-                className="h-12 w-full rounded-2xl bg-[#fffdf7] px-3 tracking-[0.2em] outline-none ring-1 ring-[#214b3a]/10"
-              />
-              <button
-                type="submit"
-                disabled={pending}
-                className="h-12 w-full rounded-full bg-[#214b3a] font-semibold text-[#fffdf7]"
-              >
+              <Button type="submit" size="lg" className="w-full" disabled={pending}>
                 {pending ? t("common.signingIn") : t("worker.login.submit")}
-              </button>
+              </Button>
             </form>
           ) : (
-            <p className="text-sm text-[#5c675c]">{t("login.sectionEmployeeBlockedBody")}</p>
+            <p className="mt-6 text-sm text-muted-foreground">{t("login.sectionEmployeeBlockedBody")}</p>
           )}
 
-          {error ? <p className="text-sm text-[#a33b24]">{error}</p> : null}
+          {error ? <StatusAlert tone="error" className="mt-3">{error}</StatusAlert> : null}
 
-          <div className="mt-auto space-y-3 pt-6">
-            <button
+          <div className="mt-8 space-y-4 md:mt-10">
+            <div className="flex items-center gap-3">
+              <Separator className="flex-1" />
+              <span className="text-xs uppercase tracking-[0.14em] text-muted-foreground">
+                {t("worker.login.management")}
+              </span>
+              <Separator className="flex-1" />
+            </div>
+            <Button
               type="button"
+              variant="ghost"
+              className="w-full"
               onClick={() => setAdminOpen((open) => !open)}
-              className="mx-auto block text-sm text-[#78796a] underline-offset-4 hover:underline"
             >
-              {t("worker.login.management")}
-            </button>
+              {adminOpen ? t("common.cancel") : t("login.sectionAdminTitle")}
+            </Button>
             {adminOpen ? (
-              <form onSubmit={submitAdmin} className="space-y-2 rounded-2xl bg-[#fffdf7] p-4 ring-1 ring-[#214b3a]/10">
-                <input
-                  type="email"
-                  required
-                  value={adminEmail}
-                  onChange={(event) => setAdminEmail(event.target.value)}
-                  placeholder={t("login.emailLabel")}
-                  className="h-11 w-full rounded-xl border border-[#214b3a]/10 bg-white px-3"
-                />
-                <input
-                  type="password"
-                  required
-                  value={adminPassword}
-                  onChange={(event) => setAdminPassword(event.target.value)}
-                  placeholder={t("login.passwordLabel")}
-                  className="h-11 w-full rounded-xl border border-[#214b3a]/10 bg-white px-3"
-                />
-                <button
-                  type="submit"
-                  disabled={pending}
-                  className="h-11 w-full rounded-full bg-[#214b3a] font-semibold text-[#fffdf7]"
-                >
+              <form onSubmit={submitAdmin} className="space-y-3 rounded-2xl border border-border bg-card p-4 md:p-5">
+                <div className="space-y-2">
+                  <Label htmlFor="admin-email">{t("login.emailLabel")}</Label>
+                  <Input
+                    id="admin-email"
+                    type="email"
+                    required
+                    value={adminEmail}
+                    onChange={(event) => setAdminEmail(event.target.value)}
+                    placeholder={t("login.emailLabel")}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="admin-password">{t("login.passwordLabel")}</Label>
+                  <Input
+                    id="admin-password"
+                    type="password"
+                    required
+                    value={adminPassword}
+                    onChange={(event) => setAdminPassword(event.target.value)}
+                    placeholder={t("login.passwordLabel")}
+                  />
+                </div>
+                <Button type="submit" className="w-full" disabled={pending}>
                   {pending ? t("common.signingIn") : t("login.submitAdmin")}
-                </button>
+                </Button>
               </form>
             ) : null}
           </div>

@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 
 import { WorkerBackBar, WorkerMain } from "@/components/worker/shell";
+import { StatusAlert } from "@/components/ui/status-alert";
 import { getTranslator } from "@/i18n/server";
 import { requirePermissionMe } from "@/lib/api/auth";
 import { apiDataOr } from "@/lib/api/data";
@@ -24,7 +25,7 @@ export default async function CowTagPage({ params }: { params: Promise<{ tag: st
     <>
       <WorkerBackBar title={t("worker.nav.scan")} href="/employee/scan" />
       <WorkerMain>
-        <p className="rounded-2xl bg-[#fffdf7] px-4 py-6 text-[#5c675c]">{t("worker.scan.notFound")}</p>
+        <StatusAlert tone="info">{t("worker.scan.notFound")}</StatusAlert>
       </WorkerMain>
     </>
   );

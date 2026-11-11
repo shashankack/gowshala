@@ -3,6 +3,13 @@
 import { useMemo, useState } from "react";
 import { IconPlus } from "@/components/icons";
 
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select } from "@/components/ui/select";
+import { StatusAlert } from "@/components/ui/status-alert";
+import { Textarea } from "@/components/ui/textarea";
 import { SpeakButton } from "@/features/worker/speak-button";
 import { reportProblemAction, resolveProblemAction } from "@/features/worker/actions";
 import { problemImage, shortDate } from "@/features/worker/format";
@@ -32,91 +39,87 @@ export function ProblemsBoard({
 
   return (
     <div className="space-y-4">
-      <h1 className="font-display text-4xl font-semibold text-[#214b3a]">{t("worker.problem.title")}</h1>
-      {saved ? <p className="rounded-2xl bg-[#e7f0ea] px-4 py-3 text-sm font-semibold text-[#214b3a]">{t("worker.problem.sent")}</p> : null}
-      {error ? <p className="rounded-2xl bg-[#fde8e4] px-4 py-3 text-sm text-[#8a2e1b]">{t(error)}</p> : null}
-      <p className="text-sm text-[#5c675c]">
+      <h1 className="font-display text-4xl font-semibold text-primary">{t("worker.problem.title")}</h1>
+      {saved ? <StatusAlert tone="success">{t("worker.problem.sent")}</StatusAlert> : null}
+      {error ? <StatusAlert tone="error">{t(error)}</StatusAlert> : null}
+      <p className="text-sm text-muted-foreground">
         {open.length} {t("worker.problem.openCount")}
       </p>
-      <button
+      <Button
         type="button"
+        variant="destructive"
+        className="h-14 w-full rounded-2xl text-base"
         onClick={() => setType(type ? null : "water")}
-        className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-[#c44732] text-base font-semibold text-white"
       >
         <IconPlus className="size-5" /> {t("worker.problem.report")}
-      </button>
+      </Button>
 
       <section className="space-y-2">
-        <h2 className="font-semibold text-[#214b3a]">{t("worker.problem.pick")}</h2>
+        <h2 className="font-semibold text-primary">{t("worker.problem.pick")}</h2>
         {PROBLEM_TYPES.map((kind) => {
           const selected = type === kind;
           return (
-            <div key={kind} className="flex items-center gap-2 rounded-2xl bg-[#fffdf7] p-3">
-              <button
+            <Card key={kind} className={`flex-row items-center gap-2 p-3 shadow-none ${selected ? "border-primary" : ""}`}>
+              <Button
                 type="button"
+                variant="ghost"
                 onClick={() => setType(selected ? null : kind)}
-                className="flex min-w-0 flex-1 items-center gap-3 text-left"
+                className="h-auto min-w-0 flex-1 justify-start gap-3 whitespace-normal p-0 text-left font-normal hover:bg-transparent"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={problemImage(kind)} alt="" className="size-16 shrink-0 rounded-xl object-cover" />
                 <span className="min-w-0 flex-1">
-                  <span className="block font-semibold text-[#214b3a]">{t(`worker.ptype.${kind}`)}</span>
-                  <span className="block text-sm text-[#5c675c]">{t(`worker.ptypeDesc.${kind}`)}</span>
+                  <span className="block font-semibold text-primary">{t(`worker.ptype.${kind}`)}</span>
+                  <span className="block text-sm text-muted-foreground">{t(`worker.ptypeDesc.${kind}`)}</span>
                 </span>
-              </button>
+              </Button>
               <SpeakButton label={t("worker.task.listen")} text={`${t(`worker.ptype.${kind}`)}. ${t(`worker.ptypeDesc.${kind}`)}`} />
-            </div>
+            </Card>
           );
         })}
       </section>
 
       {type ? (
-        <form action={reportProblemAction} className="space-y-3 rounded-[1.4rem] bg-[#fffdf7] p-4">
+        <Card className="rounded-[1.4rem] p-4 shadow-none">
+        <form action={reportProblemAction} className="space-y-3">
           <input type="hidden" name="type" value={type} />
-          <h2 className="font-display text-2xl text-[#214b3a]">{t(`worker.ptype.${type}`)}</h2>
-          <label className="block text-sm font-semibold" htmlFor="problem-where">
-            {t("worker.problem.location")}
-          </label>
-          <input id="problem-where" name="location" placeholder={t("worker.problem.locationPlaceholder")} className="h-12 w-full rounded-2xl border border-[#214b3a]/10 px-3" />
-          <label className="block text-sm font-semibold" htmlFor="problem-cow">
-            {t("worker.problem.attachCow")}
-          </label>
-          <select id="problem-cow" name="cowId" className="h-12 w-full rounded-2xl border border-[#214b3a]/10 bg-white px-3" defaultValue="">
+          <h2 className="font-display text-2xl text-primary">{t(`worker.ptype.${type}`)}</h2>
+          <Label htmlFor="problem-where">{t("worker.problem.location")}</Label>
+          <Input id="problem-where" name="location" placeholder={t("worker.problem.locationPlaceholder")} />
+          <Label htmlFor="problem-cow">{t("worker.problem.attachCow")}</Label>
+          <Select id="problem-cow" name="cowId" defaultValue="">
             <option value=""> </option>
             {cows.map((cow) => (
               <option key={cow.id} value={cow.id}>
                 {cow.name} · {cow.tag ?? cow.internalCode}
               </option>
             ))}
-          </select>
-          <label className="block text-sm font-semibold" htmlFor="problem-note">
-            {t("worker.problem.note")}
-          </label>
-          <textarea id="problem-note" name="note" rows={3} className="w-full rounded-2xl border border-[#214b3a]/10 px-3 py-2" placeholder={t("worker.problem.detailHint")} />
-          <label className="block text-sm font-semibold">
-            {t("worker.media.photo")}
-            <input name="photo" type="file" accept="image/*" capture="environment" className="mt-1 block w-full text-sm" />
-          </label>
-          <button type="submit" className="h-12 w-full rounded-full bg-[#214b3a] font-semibold text-[#fffdf7]">
+          </Select>
+          <Label htmlFor="problem-note">{t("worker.problem.note")}</Label>
+          <Textarea id="problem-note" name="note" rows={3} placeholder={t("worker.problem.detailHint")} />
+          <Label htmlFor="problem-photo">{t("worker.media.photo")}</Label>
+          <Input id="problem-photo" name="photo" type="file" accept="image/*" capture="environment" className="h-auto text-sm" />
+          <Button type="submit" size="lg" className="h-12 w-full md:h-12">
             {t("worker.problem.submit")}
-          </button>
+          </Button>
         </form>
+        </Card>
       ) : null}
 
       <section className="space-y-2">
-        <h2 className="font-semibold text-[#214b3a]">{t("worker.problem.mine")}</h2>
-        {mine.length === 0 ? <p className="text-sm text-[#7c8775]">{t("worker.problem.none")}</p> : null}
+        <h2 className="font-semibold text-primary">{t("worker.problem.mine")}</h2>
+        {mine.length === 0 ? <p className="text-sm text-muted-foreground">{t("worker.problem.none")}</p> : null}
         {mine.map((problem) => (
-          <article key={problem.id} className="rounded-2xl bg-[#fffdf7] p-3">
+          <Card key={problem.id} className="gap-0 p-3 shadow-none">
             <div className="flex items-start gap-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={problemImage(problem.type)} alt="" className="size-14 shrink-0 rounded-xl object-cover" />
               <div className="min-w-0 flex-1">
             <div className="flex items-center justify-between gap-2">
-              <p className="font-semibold text-[#214b3a]">{t(`worker.ptype.${problem.type}`)}</p>
-              <span className="text-xs text-[#7c8775]">{shortDate(problem.createdAt)}</span>
+              <p className="font-semibold text-primary">{t(`worker.ptype.${problem.type}`)}</p>
+              <span className="text-xs text-muted-foreground">{shortDate(problem.createdAt)}</span>
             </div>
-            <p className="text-sm text-[#5c675c]">
+            <p className="text-sm text-muted-foreground">
               {problem.locationText}
               {problem.cowName ? ` · ${problem.cowName}` : ""}
             </p>
@@ -125,21 +128,21 @@ export function ProblemsBoard({
               // eslint-disable-next-line @next/next/no-img-element
               <img alt="" src={`/api/media?key=${encodeURIComponent(problem.photoKey)}`} className="mt-2 h-28 w-full rounded-xl object-cover" />
             ) : null}
-            <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-[#7c8775]">
+            <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               {problem.status === "OPEN" ? t("worker.cow.pending") : t("worker.problem.resolved")}
             </p>
             {problem.status === "OPEN" && (canResolveAny || problem.reporterId === userId) ? (
               <form action={resolveProblemAction} className="mt-2">
                 <input type="hidden" name="problemId" value={problem.id} />
                 <input type="hidden" name="returnTo" value="/employee/problems" />
-                <button type="submit" className="rounded-full bg-[#f3eee4] px-3 py-1.5 text-xs font-semibold">
+                <Button type="submit" size="sm" variant="secondary" className="rounded-full">
                   {t("worker.problem.markResolved")}
-                </button>
+                </Button>
               </form>
             ) : null}
               </div>
             </div>
-          </article>
+          </Card>
         ))}
       </section>
     </div>

@@ -1,6 +1,8 @@
 import type { ComponentProps } from "react";
 import { redirect } from "next/navigation";
 
+import { Card } from "@/components/ui/card";
+import { StatusAlert } from "@/components/ui/status-alert";
 import { EmptyState } from "@/components/layout/empty-state";
 import { PageHeader, PageShell, Panel } from "@/components/layout/page-shell";
 import { DecisionButtons, AdminExpenseSetup } from "@/features/finance/forms";
@@ -97,36 +99,34 @@ export default async function AdminFinancePage({
       />
 
       {errorKey ? (
-        <Panel>
-          <p className="text-sm text-destructive">{t(errorKey)}</p>
-        </Panel>
+        <StatusAlert tone="error">{t(errorKey)}</StatusAlert>
       ) : null}
 
       <div className="grid gap-4 sm:grid-cols-3 animate-rise-delay-1">
-        <Panel>
+        <Card className="gap-0 p-4 sm:p-6">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
             {t("admin.finance.statPendingExpenses")}
           </p>
           <p className="mt-2 font-display text-3xl font-semibold tabular-nums">
             {summary.pendingExpenseCount}
           </p>
-        </Panel>
-        <Panel>
+        </Card>
+        <Card className="gap-0 p-4 sm:p-6">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
             {t("admin.finance.statPendingRequests")}
           </p>
           <p className="mt-2 font-display text-3xl font-semibold tabular-nums">
             {summary.pendingRequestCount}
           </p>
-        </Panel>
-        <Panel>
+        </Card>
+        <Card className="gap-0 p-4 sm:p-6">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
             {t("admin.finance.statTodayApproved")}
           </p>
           <p className="mt-2 font-display text-3xl font-semibold tabular-nums text-primary">
             ₹{summary.todayApprovedTotal.toFixed(0)}
           </p>
-        </Panel>
+        </Card>
       </div>
 
       <Panel className="!p-0 overflow-hidden animate-rise-delay-1">

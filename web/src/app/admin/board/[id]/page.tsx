@@ -1,4 +1,6 @@
 import { OwnerBackBar, OwnerMain } from "@/components/owner/shell";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { ProofWatchButton } from "@/features/proof/proof-watch-button";
 import { verifyTaskAction } from "@/features/tasks/actions";
 import { categoryTone, farmTimeLabel } from "@/features/worker/format";
@@ -19,7 +21,7 @@ export default async function OwnerTaskPage({ params }: { params: Promise<{ id: 
       <>
         <OwnerBackBar title={t("owner.tasks.title")} href="/admin/board" />
         <OwnerMain>
-          <p className="text-sm text-[#5c675c]">{t("errors.tasks.taskNotFound")}</p>
+          <p className="text-sm text-muted-foreground">{t("errors.tasks.taskNotFound")}</p>
         </OwnerMain>
       </>
     );
@@ -32,42 +34,42 @@ export default async function OwnerTaskPage({ params }: { params: Promise<{ id: 
     <>
       <OwnerBackBar title={t("owner.tasks.title")} href="/admin/board" />
       <OwnerMain>
-        <article className="overflow-hidden rounded-[1.5rem] bg-[#fffdf7] shadow-sm">
+        <Card className="gap-0 overflow-hidden py-0">
           <div className={`h-36 ${categoryTone(task.categoryName)}`} />
           <div className="space-y-3 p-4">
-            <h1 className="font-display text-3xl text-[#214b3a]">{task.name}</h1>
-            <p className="text-sm text-[#5c675c]">
+            <h1 className="font-display text-3xl text-primary">{task.name}</h1>
+            <p className="text-sm text-muted-foreground">
               {farmTimeLabel(task.dueStartAt)} · {t(`status.${task.status}`)}
             </p>
-            <p className="text-sm text-[#5c675c]">
+            <p className="text-sm text-muted-foreground">
               {t("owner.task.doneBy")}: {task.assignees.map((person) => person.displayName).join(", ") || t("owner.task.notDone")}
             </p>
-            <h2 className="font-semibold text-[#214b3a]">{t("owner.task.about")}</h2>
-            <p className="text-sm leading-relaxed text-[#5c675c]">{task.instructions || t("supervisor.noInstructions")}</p>
+            <h2 className="font-semibold text-primary">{t("owner.task.about")}</h2>
+            <p className="text-sm leading-relaxed text-muted-foreground">{task.instructions || t("supervisor.noInstructions")}</p>
             {proofs.length > 0 ? (
               <div className="space-y-2">
-                <p className="font-semibold text-[#214b3a]">{t("owner.task.beforeAfter")}</p>
+                <p className="font-semibold text-primary">{t("owner.task.beforeAfter")}</p>
                 {proofs.map((proof) => (
-                  <div key={proof.id} className="flex items-center justify-between rounded-2xl bg-[#f6f1e6] px-3 py-2">
-                    <span className="text-sm font-semibold capitalize text-[#214b3a]">{proof.phase.toLowerCase()}</span>
+                  <div key={proof.id} className="flex items-center justify-between rounded-2xl bg-secondary px-3 py-2">
+                    <span className="text-sm font-semibold capitalize text-primary">{proof.phase.toLowerCase()}</span>
                     <ProofWatchButton proofId={proof.id} />
                   </div>
                 ))}
               </div>
             ) : (
-              <p className="text-sm text-[#7c8775]">{done ? t("owner.task.notDone") : t("supervisor.proofPending")}</p>
+              <p className="text-sm text-muted-foreground">{done ? t("owner.task.notDone") : t("supervisor.proofPending")}</p>
             )}
             {task.status === "COMPLETED" ? (
               <form action={verifyTaskAction}>
                 <input type="hidden" name="taskId" value={task.id} />
                 <input type="hidden" name="returnTo" value={`/admin/board/${task.id}`} />
-                <button type="submit" className="h-12 w-full rounded-full bg-[#214b3a] font-semibold text-[#fffdf7]">
+                <Button type="submit" size="lg" className="w-full">
                   {t("supervisor.verifyWork")}
-                </button>
+                </Button>
               </form>
             ) : null}
           </div>
-        </article>
+        </Card>
       </OwnerMain>
     </>
   );

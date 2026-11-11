@@ -1,6 +1,8 @@
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { StatusAlert } from "@/components/ui/status-alert";
 import { EmptyState } from "@/components/layout/empty-state";
 import { PageHeader, PageShell, Panel } from "@/components/layout/page-shell";
 import { MilkStartSessionButton } from "@/features/milk/start-session-button";
@@ -70,36 +72,36 @@ export default async function AdminMilkPage({
       />
 
       {errorKey ? (
-        <Panel className="animate-rise">
-          <p className="text-sm text-destructive">{t(errorKey)}</p>
-        </Panel>
+        <StatusAlert tone="error" className="animate-rise">
+          {t(errorKey)}
+        </StatusAlert>
       ) : null}
 
       <div className="grid gap-4 sm:grid-cols-3 animate-rise-delay-1">
-        <Panel>
+        <Card className="gap-0 p-4 sm:p-6">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
             {t("admin.milk.statMorning")}
           </p>
           <p className="mt-2 font-display text-3xl font-semibold tabular-nums">
             {(summary.morning?.totalLitres ?? 0).toFixed(1)} L
           </p>
-        </Panel>
-        <Panel>
+        </Card>
+        <Card className="gap-0 p-4 sm:p-6">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
             {t("admin.milk.statEvening")}
           </p>
           <p className="mt-2 font-display text-3xl font-semibold tabular-nums">
             {(summary.evening?.totalLitres ?? 0).toFixed(1)} L
           </p>
-        </Panel>
-        <Panel>
+        </Card>
+        <Card className="gap-0 p-4 sm:p-6">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
             {t("admin.milk.statDaily")}
           </p>
           <p className="mt-2 font-display text-3xl font-semibold tabular-nums text-primary">
             {summary.dailyTotal.toFixed(1)} L
           </p>
-        </Panel>
+        </Card>
       </div>
 
       <Panel className="animate-rise-delay-1">

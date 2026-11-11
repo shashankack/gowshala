@@ -1,6 +1,8 @@
 import Link from "next/link";
 
 import { OwnerBackBar, OwnerMain } from "@/components/owner/shell";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 import { categoryTone, farmTimeLabel } from "@/features/worker/format";
 import { getTranslator } from "@/i18n/server";
 import { requireOwnerMe } from "@/lib/api/auth";
@@ -19,34 +21,38 @@ export default async function StoriesPage() {
     <>
       <OwnerBackBar title={t("owner.stories.title")} />
       <OwnerMain>
-        <p className="text-sm text-[#5c675c]">{t("owner.stories.subtitle")}</p>
-        <p className="text-sm font-semibold text-[#214b3a]">
+        <p className="text-sm text-muted-foreground">{t("owner.stories.subtitle")}</p>
+        <p className="text-sm font-semibold text-primary">
           {stories.length} {t("owner.recap.moments")} · {seconds} {t("owner.recap.seconds")}
         </p>
         {stories.length === 0 ? (
-          <p className="rounded-2xl bg-[#fffdf7] px-4 py-6 text-sm text-[#5c675c]">{t("owner.activity.empty")}</p>
+          <Card className="px-4 py-6">
+            <p className="text-sm text-muted-foreground">{t("owner.activity.empty")}</p>
+          </Card>
         ) : (
           <ul className="space-y-3">
             {stories.map((story) => (
               <li key={story.proofId}>
-                <Link href={`/admin/board/${story.taskId}`} className="block overflow-hidden rounded-[1.4rem] bg-[#fffdf7] shadow-sm">
-                  <div className={`flex h-36 items-end px-4 py-3 ${categoryTone(story.categoryName)}`}>
-                    <span className="rounded-full bg-white/80 px-2 py-0.5 text-xs font-semibold">
-                      {story.phase === "BEFORE" ? t("owner.stories.before") : story.phase === "AFTER" ? t("owner.stories.after") : story.phase}
-                    </span>
-                  </div>
-                  <div className="p-4">
-                    <p className="font-semibold text-[#214b3a]">{story.taskName}</p>
-                    <p className="text-sm text-[#5c675c]">
-                      {story.workerName} · {farmTimeLabel(story.at)}
-                    </p>
-                    <video
-                      className="mt-3 aspect-video w-full rounded-xl bg-black object-cover"
-                      controls
-                      playsInline
-                      src={`/api/proofs/${story.proofId}/media`}
-                    />
-                  </div>
+                <Link href={`/admin/board/${story.taskId}`} className="block">
+                  <Card className="gap-0 overflow-hidden py-0">
+                    <div className={`flex h-36 items-end px-4 py-3 ${categoryTone(story.categoryName)}`}>
+                      <Badge variant="secondary" className="bg-card/80 text-card-foreground">
+                        {story.phase === "BEFORE" ? t("owner.stories.before") : story.phase === "AFTER" ? t("owner.stories.after") : story.phase}
+                      </Badge>
+                    </div>
+                    <div className="p-4">
+                      <p className="font-semibold text-primary">{story.taskName}</p>
+                      <p className="text-sm text-muted-foreground">
+                        {story.workerName} · {farmTimeLabel(story.at)}
+                      </p>
+                      <video
+                        className="mt-3 aspect-video w-full rounded-xl bg-black object-cover"
+                        controls
+                        playsInline
+                        src={`/api/proofs/${story.proofId}/media`}
+                      />
+                    </div>
+                  </Card>
                 </Link>
               </li>
             ))}

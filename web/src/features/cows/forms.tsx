@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
+import { StatusAlert } from "@/components/ui/status-alert";
 import {
   changeTagAction,
   createCowAction,
@@ -82,8 +83,8 @@ export function CreateCowForm({
           <option value="HEIFER">{t("forms.cow.lactationHeifer")}</option>
         </Select>
       </div>
-      {state.error ? <p className="text-sm text-destructive sm:col-span-2">{state.error}</p> : null}
-      {state.success ? <p className="text-sm text-muted-foreground sm:col-span-2">{state.success}</p> : null}
+      {state.error ? <StatusAlert tone="error" className="sm:col-span-2">{state.error}</StatusAlert> : null}
+      {state.success ? <StatusAlert tone="success" className="sm:col-span-2">{state.success}</StatusAlert> : null}
       <Button type="submit" disabled={pending} className="sm:col-span-2">
         {pending ? t("common.saving") : t("forms.cow.submitAddCow")}
       </Button>
@@ -115,8 +116,8 @@ export function ChangeTagForm({ cowId, currentTag }: { cowId: string; currentTag
       <Button type="submit" size="sm" disabled={pending} variant="outline">
         {t("forms.cow.replaceTag")}
       </Button>
-      {state.error ? <p className="w-full text-sm text-destructive">{state.error}</p> : null}
-      {state.success ? <p className="w-full text-sm text-muted-foreground">{state.success}</p> : null}
+      {state.error ? <StatusAlert tone="error" className="w-full">{state.error}</StatusAlert> : null}
+      {state.success ? <StatusAlert tone="success" className="w-full">{state.success}</StatusAlert> : null}
     </form>
   );
 }
@@ -135,8 +136,8 @@ export function CreateGroupForm() {
         <Label htmlFor="group-code">{t("forms.cow.groupCodeOptionalLabel")}</Label>
         <Input id="group-code" name="code" placeholder={t("forms.cow.groupCodePlaceholder")} />
       </div>
-      {state.error ? <p className="text-sm text-destructive sm:col-span-2">{state.error}</p> : null}
-      {state.success ? <p className="text-sm text-muted-foreground sm:col-span-2">{state.success}</p> : null}
+      {state.error ? <StatusAlert tone="error" className="sm:col-span-2">{state.error}</StatusAlert> : null}
+      {state.success ? <StatusAlert tone="success" className="sm:col-span-2">{state.success}</StatusAlert> : null}
       <Button type="submit" disabled={pending} className="sm:col-span-2">
         {pending ? t("common.saving") : t("forms.cow.submitAddGroup")}
       </Button>

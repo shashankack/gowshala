@@ -2,6 +2,8 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { IconCheck, IconChevronDown, IconLanguage } from "@/components/icons";
 import { setLocaleAction } from "@/i18n/actions";
 import { localeMeta, locales, type Locale } from "@/i18n/config";
@@ -47,74 +49,76 @@ export function LanguageSettings() {
   const speechOk = hasSpeechVoice(locale);
 
   return (
-    <div ref={rootRef} className="overflow-hidden rounded-[1.5rem] bg-[#fffdf7]">
-      <button
+    <Card ref={rootRef} className="gap-0 overflow-hidden rounded-[1.5rem] py-0 shadow-none">
+      <Button
         type="button"
+        variant="ghost"
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listId}
         aria-label={t("common.language")}
         onClick={() => setOpen((value) => !value)}
-        className="flex w-full items-center gap-3 px-4 py-3.5 text-left"
+        className="h-auto w-full justify-start gap-3 whitespace-normal rounded-none px-4 py-3.5 text-left font-normal"
       >
-        <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[#e6ecda] text-[#214b3a]">
+        <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-secondary text-primary">
           <IconLanguage className="size-5" />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-xs font-semibold text-[#7c8775]">
+          <span className="block text-xs font-semibold text-muted-foreground">
             {t("common.language")}
           </span>
           <span className="mt-0.5 flex items-baseline gap-2">
-            <span className="font-semibold text-[#214b3a]">{current.native}</span>
+            <span className="font-semibold text-primary">{current.native}</span>
             {current.english !== current.native ? (
-              <span className="text-sm text-[#7c8775]">{current.english}</span>
+              <span className="text-sm text-muted-foreground">{current.english}</span>
             ) : null}
           </span>
         </span>
         <IconChevronDown
-          className={cn("size-5 text-[#7c8775] transition-transform", open && "rotate-180")}
+          className={cn("size-5 text-muted-foreground transition-transform", open && "rotate-180")}
         />
-      </button>
+      </Button>
 
       {open ? (
-        <div className="border-t border-[#214b3a]/10">
+        <div className="border-t border-border">
           <ul id={listId} role="listbox" aria-label={t("common.language")} className="p-2">
             {locales.map((code) => {
               const meta = localeMeta[code];
               const selected = code === locale;
               return (
                 <li key={code} role="option" aria-selected={selected}>
-                  <button
+                  <Button
                     type="button"
+                    variant="ghost"
                     onClick={() => {
                       setOpen(false);
                       if (code !== locale) void setLocaleAction(code as Locale);
                     }}
                     className={cn(
-                      "flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left",
-                      selected ? "bg-[#e6ecda]" : "hover:bg-[#f6f0e4]",
+                      "h-auto w-full justify-start gap-3 whitespace-normal rounded-2xl px-3 py-2.5 text-left font-normal",
+                      selected && "bg-secondary",
                     )}
                   >
                     <span
                       className={cn(
                         "grid size-10 shrink-0 place-items-center rounded-full font-display text-lg font-semibold",
-                        selected ? "bg-[#214b3a] text-[#fffdf7]" : "bg-[#f3eee4] text-[#214b3a]",
+                        selected ? "bg-primary text-primary-foreground" : "bg-secondary text-primary",
                       )}
                     >
                       {meta.badge}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block font-semibold text-[#214b3a]">{meta.native}</span>
-                      <span className="block text-sm text-[#7c8775]">{meta.english}</span>
+                      <span className="block font-semibold text-primary">{meta.native}</span>
+                      <span className="block text-sm text-muted-foreground">{meta.english}</span>
                     </span>
-                    {selected ? <IconCheck className="size-5 text-[#214b3a]" /> : null}
-                  </button>
+                    {selected ? <IconCheck className="size-5 text-primary" /> : null}
+                  </Button>
                 </li>
               );
             })}
           </ul>
           {speechKnown ? (
-            <p className="px-4 pb-3 text-xs leading-relaxed text-[#7c8775]">
+            <p className="px-4 pb-3 text-xs leading-relaxed text-muted-foreground">
               {speechOk
                 ? t("speech.available")
                 : t("speech.missing", { language: current.native })}
@@ -122,6 +126,6 @@ export function LanguageSettings() {
           ) : null}
         </div>
       ) : null}
-    </div>
+    </Card>
   );
 }

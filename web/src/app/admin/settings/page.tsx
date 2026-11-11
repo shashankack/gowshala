@@ -17,6 +17,11 @@ import {
   SettingsSection,
   SettingsTile,
 } from "@/components/settings/menu";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { StatusAlert } from "@/components/ui/status-alert";
 import { logoutAction } from "@/features/auth/actions";
 import { saveMilkRateAction } from "@/features/owner/actions";
 import { LanguageSettings } from "@/i18n/language-settings";
@@ -67,36 +72,31 @@ export default async function OwnerSettingsPage({
       <OwnerMain>
         <SettingsHero eyebrow={t("owner.tagline")} name={me.user.displayName} detail={farm.name} />
         <LanguageSettings />
-        {query.saved ? (
-          <p className="rounded-2xl bg-[#e7f0ea] px-4 py-3 text-sm font-semibold text-[#214b3a]">
-            {t("owner.settings.saved")}
-          </p>
-        ) : null}
+        {query.saved ? <StatusAlert tone="success">{t("owner.settings.saved")}</StatusAlert> : null}
         {query.error?.startsWith("errors.") ? (
-          <p className="rounded-2xl bg-[#fde8e4] px-4 py-3 text-sm text-[#8a2e1b]">{t(query.error)}</p>
+          <StatusAlert tone="error">{t(query.error)}</StatusAlert>
         ) : null}
-        <form action={saveMilkRateAction} className="space-y-2 rounded-[1.5rem] bg-[#fffdf7] p-4">
-          <label className="block text-sm font-semibold text-[#214b3a]" htmlFor="milk-rate">
-            {t("owner.settings.milkRate")}
-          </label>
-          <div className="flex gap-2">
-            <input
-              id="milk-rate"
-              name="rate"
-              type="number"
-              min="1"
-              step="0.5"
-              defaultValue={farm.milkRatePerLitre}
-              className="h-12 min-w-0 flex-1 rounded-2xl border border-[#214b3a]/10 bg-white px-3"
-            />
-            <button
-              type="submit"
-              className="h-12 shrink-0 rounded-full bg-[#214b3a] px-5 font-semibold text-[#fffdf7]"
-            >
-              {t("owner.settings.save")}
-            </button>
-          </div>
-        </form>
+        <Card className="p-4">
+          <form action={saveMilkRateAction} className="space-y-2">
+            <Label htmlFor="milk-rate" className="text-primary">
+              {t("owner.settings.milkRate")}
+            </Label>
+            <div className="flex gap-2">
+              <Input
+                id="milk-rate"
+                name="rate"
+                type="number"
+                min="1"
+                step="0.5"
+                defaultValue={farm.milkRatePerLitre}
+                className="min-w-0 flex-1"
+              />
+              <Button type="submit" className="shrink-0">
+                {t("owner.settings.save")}
+              </Button>
+            </div>
+          </form>
+        </Card>
         {farmLinks.length ? (
           <SettingsSection title={t("nav.operations")}>
             <SettingsGrid>

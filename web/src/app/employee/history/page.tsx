@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { WorkerBackBar, WorkerMain } from "@/components/worker/shell";
+import { Card } from "@/components/ui/card";
 import { farmTimeLabel, isTaskDone } from "@/features/worker/format";
 import { getTranslator } from "@/i18n/server";
 import { requirePermissionMe } from "@/lib/api/auth";
@@ -20,14 +21,18 @@ export default async function HistoryPage() {
       <WorkerBackBar title={t("worker.history.title")} />
       <WorkerMain>
         {tasks.length === 0 ? (
-          <p className="rounded-2xl bg-[#fffdf7] px-4 py-6 text-sm text-[#5c675c]">{t("worker.history.none")}</p>
+          <Card className="px-4 py-6">
+            <p className="text-sm text-muted-foreground">{t("worker.history.none")}</p>
+          </Card>
         ) : (
           <ul className="space-y-2">
             {tasks.map((task) => (
               <li key={task.id}>
-                <Link href={`/employee/task/${task.id}`} className="block rounded-2xl bg-[#fffdf7] px-4 py-3">
-                  <p className="font-semibold text-[#214b3a]">{task.name}</p>
-                  <p className="text-sm text-[#7c8775]">{farmTimeLabel(task.dueStartAt)}</p>
+                <Link href={`/employee/task/${task.id}`} className="block">
+                  <Card className="gap-0 px-4 py-3 transition-colors hover:bg-secondary">
+                    <p className="font-semibold text-primary">{task.name}</p>
+                    <p className="text-sm text-muted-foreground">{farmTimeLabel(task.dueStartAt)}</p>
+                  </Card>
                 </Link>
               </li>
             ))}

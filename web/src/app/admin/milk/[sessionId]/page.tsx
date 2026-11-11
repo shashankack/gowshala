@@ -3,6 +3,7 @@ import type { ComponentProps } from "react";
 import { notFound } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
+import { StatusAlert } from "@/components/ui/status-alert";
 import { PageHeader, PageShell, Panel } from "@/components/layout/page-shell";
 import { MilkCowBoard } from "@/features/milk/forms";
 import {
@@ -76,9 +77,7 @@ export default async function AdminMilkSessionPage({
       />
 
       {errorKey ? (
-        <Panel>
-          <p className="text-sm text-destructive">{t(errorKey)}</p>
-        </Panel>
+        <StatusAlert tone="error">{t(errorKey)}</StatusAlert>
       ) : null}
 
       {canWrite ? (

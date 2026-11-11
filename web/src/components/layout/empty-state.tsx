@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 /** Soft empty placeholder title + one clear next step. */
@@ -15,9 +16,9 @@ export function EmptyState({
   children?: ReactNode;
 }) {
   return (
-    <div
+    <Card
       className={cn(
-        "rounded-2xl border border-dashed border-border bg-card/70 px-4 py-8 text-center sm:px-6",
+        "gap-0 rounded-2xl border-dashed bg-card/70 px-4 py-8 text-center shadow-none sm:px-6",
         className,
       )}
     >
@@ -26,6 +27,6 @@ export function EmptyState({
         <p className="mx-auto mt-1.5 max-w-sm text-sm leading-relaxed text-muted-foreground">{hint}</p>
       ) : null}
       {children ? <div className="mt-4">{children}</div> : null}
-    </div>
+    </Card>
   );
 }

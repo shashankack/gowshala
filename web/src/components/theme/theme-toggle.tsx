@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 
+import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/theme/theme-provider";
 import { useT } from "@/i18n/locale-provider";
 import { cn } from "@/lib/utils";
@@ -25,12 +26,13 @@ export function ThemeToggle({
 
   if (size === "nav") {
     return (
-      <button
+      <Button
         type="button"
+        variant="ghost"
         onClick={toggleTheme}
         aria-label={isDark ? t("theme.ariaSwitchToLight") : t("theme.ariaSwitchToDark")}
         className={cn(
-          "flex min-w-0 flex-1 flex-col items-center gap-1 rounded-xl px-1 py-1.5 text-muted-foreground transition-colors",
+          "h-auto min-w-0 flex-1 flex-col items-center gap-1 rounded-xl px-1 py-1.5 font-normal text-muted-foreground",
           className,
         )}
       >
@@ -40,21 +42,22 @@ export function ThemeToggle({
         <span className="truncate text-[10px] font-semibold tracking-wide">
           {ready ? label : t("common.theme")}
         </span>
-      </button>
+      </Button>
     );
   }
 
   return (
-    <button
+    <Button
       type="button"
+      variant="outline"
       onClick={toggleTheme}
       aria-label={isDark ? t("theme.ariaSwitchToLight") : t("theme.ariaSwitchToDark")}
       title={isDark ? t("theme.titleLightMode") : t("theme.titleDarkMode")}
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card font-semibold text-foreground transition-colors hover:bg-secondary hover:text-secondary-foreground",
+        "h-auto rounded-full text-foreground",
         size === "default" && "px-3.5 py-2 text-sm",
         size === "sm" && "px-2.5 py-1.5 text-xs",
-        size === "icon" && "size-9",
+        size === "icon" && "size-9 p-0",
         className,
       )}
     >
@@ -62,6 +65,6 @@ export function ThemeToggle({
       {size !== "icon" ? (
         <span className="text-foreground">{ready ? label : t("common.theme")}</span>
       ) : null}
-    </button>
+    </Button>
   );
 }

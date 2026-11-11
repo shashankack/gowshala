@@ -1,3 +1,5 @@
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { resolveProblemAction } from "@/features/worker/actions";
 import { shortDate } from "@/features/worker/format";
 import type { Translator } from "@/i18n/get-dictionary";
@@ -24,7 +26,8 @@ export function ProblemInbox({
       ) : (
         <ul className="space-y-2">
           {problems.map((problem) => (
-            <li key={problem.id} className="rounded-2xl border border-border bg-card p-4">
+            <li key={problem.id}>
+              <Card className="gap-0 p-4 shadow-none">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="font-semibold">{t(`worker.ptype.${problem.type}`)}</p>
                 <p className="text-xs text-muted-foreground">
@@ -41,11 +44,12 @@ export function ProblemInbox({
                 <form action={resolveProblemAction} className="mt-3">
                   <input type="hidden" name="problemId" value={problem.id} />
                   <input type="hidden" name="returnTo" value={returnTo} />
-                  <button type="submit" className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">
+                  <Button type="submit" size="sm" className="rounded-full">
                     {t("worker.problem.markResolved")}
-                  </button>
+                  </Button>
                 </form>
               ) : null}
+              </Card>
             </li>
           ))}
         </ul>

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 export function PageShell({
@@ -33,15 +34,9 @@ export function Panel({
   strong?: boolean;
 }) {
   return (
-    <section
-      className={cn(
-        strong ? "glass-panel-strong" : "glass-panel",
-        "min-w-0 overflow-x-auto rounded-2xl p-4 sm:p-6",
-        className,
-      )}
-    >
-      {children}
-    </section>
+    <Card className={cn("min-w-0 overflow-x-auto py-0", strong && "border-primary/20 shadow-md", className)}>
+      <CardContent className="p-4 sm:p-6">{children}</CardContent>
+    </Card>
   );
 }
 

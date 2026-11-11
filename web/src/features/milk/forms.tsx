@@ -4,9 +4,11 @@ import { useActionState, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
+import { StatusAlert } from "@/components/ui/status-alert";
 import {
   openMilkSessionAction,
   saveMilkEntryAction,
@@ -41,7 +43,7 @@ export function OpenMilkSessionForm({
         <Label htmlFor="milk-notes">{t("forms.milk.notesOptionalLabel")}</Label>
         <Input id="milk-notes" name="notes" placeholder={t("forms.milk.notesPlaceholder")} />
       </div>
-      {state.error ? <p className="text-sm text-destructive sm:col-span-2">{state.error}</p> : null}
+      {state.error ? <StatusAlert tone="error" className="sm:col-span-2">{state.error}</StatusAlert> : null}
       <Button type="submit" disabled={pending} className="sm:col-span-2">
         {pending ? t("common.saving") : t("forms.milk.submitOpenSession")}
       </Button>
@@ -101,8 +103,8 @@ export function MilkEntryForm({
           autoFocus
         />
       </div>
-      {state.error ? <p className="text-sm text-destructive">{state.error}</p> : null}
-      {state.success ? <p className="text-sm text-primary">{state.success}</p> : null}
+      {state.error ? <StatusAlert tone="error">{state.error}</StatusAlert> : null}
+      {state.success ? <StatusAlert tone="success">{state.success}</StatusAlert> : null}
       <Button type="submit" disabled={pending} className="w-full">
         {pending ? t("common.saving") : t("forms.milk.submitSaveEntry")}
       </Button>
@@ -162,12 +164,13 @@ export function MilkCowBoard({
           const selected = cow.id === activeCowId;
           return (
             <li key={cow.id}>
-              <button
+              <Button
                 type="button"
+                variant="ghost"
                 disabled={!sessionOpen}
                 onClick={() => setActiveCowId(cow.id)}
-                className={`flex w-full items-center justify-between gap-3 px-3 py-3 text-left transition-colors ${
-                  selected ? "bg-primary-soft" : "hover:bg-secondary/40"
+                className={`h-auto w-full justify-between gap-3 whitespace-normal rounded-none px-3 py-3 text-left font-normal ${
+                  selected ? "bg-primary-soft" : ""
                 } ${!sessionOpen ? "opacity-70" : ""}`}
               >
                 <span className="min-w-0">
@@ -177,14 +180,14 @@ export function MilkCowBoard({
                 <span className="shrink-0 text-sm font-semibold tabular-nums">
                   {cow.entry ? `${cow.entry.litres.toFixed(1)} L` : t("milk.notRecorded")}
                 </span>
-              </button>
+              </Button>
             </li>
           );
         })}
       </ul>
 
       {sessionOpen && active ? (
-        <div className="rounded-xl border border-primary/25 bg-primary-soft p-4">
+        <Card className="rounded-xl border-primary/25 bg-primary-soft p-4 shadow-none">
           <MilkEntryForm
             key={active.id}
             sessionId={sessionId}
@@ -194,7 +197,7 @@ export function MilkCowBoard({
             initialLitres={active.entry?.litres}
             onSaved={selectNextMissing}
           />
-        </div>
+        </Card>
       ) : null}
 
       {!sessionOpen ? (

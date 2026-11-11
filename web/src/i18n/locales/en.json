@@ -35,7 +35,8 @@
     "language": "Language",
     "completed": "Done",
     "problems": "More",
-    "save": "Save"
+    "save": "Save",
+    "cancel": "Cancel"
   },
   "locale": {
     "en": "English",

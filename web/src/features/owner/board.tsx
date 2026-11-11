@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { IconChevronRight, IconPin } from "@/components/icons";
 
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { categoryImage, farmTimeLabel, isTaskDone } from "@/features/worker/format";
 import { useT } from "@/i18n/locale-provider";
 import type { FarmOpsTask } from "@/types/domain";
@@ -32,46 +34,45 @@ export function OwnerBoard({ tasks }: { tasks: FarmOpsTask[] }) {
 
   return (
     <div className="space-y-4">
-      <h1 className="font-display text-4xl font-semibold text-[#214b3a]">{t("owner.tasks.title")}</h1>
+      <h1 className="font-display text-4xl font-semibold text-primary">{t("owner.tasks.title")}</h1>
       <div className="flex gap-2 overflow-x-auto">
         {(["upcoming", "done", "missed"] as const).map((key) => (
-          <button
+          <Button
             key={key}
             type="button"
+            size="sm"
+            variant={filter === key ? "default" : "outline"}
+            className="rounded-full"
             onClick={() => setFilter(key)}
-            className={
-              filter === key
-                ? "rounded-full bg-[#214b3a] px-4 py-2 text-sm font-semibold text-[#fffdf7]"
-                : "rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#214b3a]"
-            }
           >
             {t(`owner.tasks.${key}`)} {grouped[key].length}
-          </button>
+          </Button>
         ))}
       </div>
       {visible.length === 0 ? (
-        <p className="rounded-2xl bg-[#fffdf7] px-4 py-6 text-sm text-[#5c675c]">{t("owner.tasks.none")}</p>
+        <Card className="py-0">
+          <CardContent className="px-4 py-6 text-sm text-muted-foreground">{t("owner.tasks.none")}</CardContent>
+        </Card>
       ) : (
         <ul className="space-y-2">
           {visible.map((task) => (
             <li key={task.id}>
-              <Link
-                href={`/admin/board/${task.id}`}
-                className="flex items-center gap-3 rounded-[1.3rem] border border-[#214b3a]/10 bg-[#fffdf7] p-3"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={categoryImage(task.categoryName)} alt="" className="size-16 shrink-0 rounded-2xl object-cover" />
-                <span className="min-w-0 flex-1">
-                  <span className="block font-semibold text-[#214b3a]">{task.name}</span>
-                  <span className="mt-0.5 flex flex-wrap gap-2 text-sm text-[#5c675c]">
-                    <span className="inline-flex items-center gap-1">
-                      <IconPin className="size-3.5" />
-                      {task.assignees[0]?.displayName ?? t("owner.assign.anyWorker")}
+              <Link href={`/admin/board/${task.id}`} className="block">
+                <Card className="flex-row items-center gap-3 rounded-[1.3rem] p-3">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={categoryImage(task.categoryName)} alt="" className="size-16 shrink-0 rounded-2xl object-cover" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-semibold text-primary">{task.name}</span>
+                    <span className="mt-0.5 flex flex-wrap gap-2 text-sm text-muted-foreground">
+                      <span className="inline-flex items-center gap-1">
+                        <IconPin className="size-3.5" />
+                        {task.assignees[0]?.displayName ?? t("owner.assign.anyWorker")}
+                      </span>
+                      <span>{farmTimeLabel(task.dueStartAt)}</span>
                     </span>
-                    <span>{farmTimeLabel(task.dueStartAt)}</span>
                   </span>
-                </span>
-                <IconChevronRight className="size-4 text-[#7c8775]" />
+                  <IconChevronRight className="size-4 text-muted-foreground" />
+                </Card>
               </Link>
             </li>
           ))}

@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { IconChevronRight, IconPin, IconScan } from "@/components/icons";
 
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { SpeakButton } from "@/features/worker/speak-button";
 import { spokenTask } from "@/i18n/spoken-task";
 import { categoryImage, farmTimeLabel, isTaskDone } from "@/features/worker/format";
@@ -47,44 +50,43 @@ export function TodayBoard({
   return (
     <div className="space-y-4">
       <div>
-        <p className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-[#7c8775]">{dateLabel}</p>
-        <h1 className="mt-1 font-display text-4xl font-semibold leading-tight text-[#214b3a]">
+        <p className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{dateLabel}</p>
+        <h1 className="mt-1 font-display text-4xl font-semibold leading-tight text-primary">
           {greeting}, {name}.
         </h1>
-        <p className="mt-1 text-[#5c675c]">{t("worker.today.sub")}</p>
+        <p className="mt-1 text-muted-foreground">{t("worker.today.sub")}</p>
       </div>
 
-      <Link
-        href="/employee/history"
-        className="block rounded-[1.4rem] border border-[#214b3a]/10 bg-[#fffdf7] px-4 py-3 shadow-sm"
-      >
-        <div className="flex items-center justify-between text-base font-semibold text-[#214b3a]">
+      <Link href="/employee/history" className="block">
+      <Card className="gap-0 rounded-[1.4rem] px-4 py-3">
+        <div className="flex items-center justify-between text-base font-semibold text-primary">
           <span>
             {day.done} / {day.total} {t("worker.today.tasksDone")}
           </span>
           <span>{pct}%</span>
         </div>
-        <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#e7e1d6]">
-          <div className="h-full rounded-full bg-[#214b3a]" style={{ width: `${pct}%` }} />
+        <div className="mt-2 h-2 overflow-hidden rounded-full bg-secondary">
+          <div className="h-full rounded-full bg-primary" style={{ width: `${pct}%` }} />
         </div>
+      </Card>
       </Link>
 
       <Link
         href="/employee/scan"
-        className="flex items-center gap-3 rounded-[1.4rem] border border-dashed border-[#214b3a]/25 bg-[#e7f0ea] px-4 py-3 text-left"
+        className="flex items-center gap-3 rounded-[1.4rem] border border-dashed border-primary/25 bg-secondary px-4 py-3 text-left"
       >
-        <span className="grid size-11 place-items-center rounded-2xl bg-[#214b3a] text-[#fffdf7]">
+        <span className="grid size-11 place-items-center rounded-2xl bg-primary text-primary-foreground">
           <IconScan className="size-5" />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block font-semibold text-[#214b3a]">{t("worker.today.scanCow")}</span>
-          <span className="block text-sm text-[#5c675c]">{t("worker.scan.hint")}</span>
+          <span className="block font-semibold text-primary">{t("worker.today.scanCow")}</span>
+          <span className="block text-sm text-muted-foreground">{t("worker.scan.hint")}</span>
         </span>
-        <IconChevronRight className="size-5 text-[#214b3a]" />
+        <IconChevronRight className="size-5 text-primary" />
       </Link>
 
       {day.current ? (
-        <article className="overflow-hidden rounded-[1.6rem] border border-[#214b3a]/10 bg-[#fffdf7] shadow-sm">
+        <Card className="gap-0 overflow-hidden rounded-[1.6rem] py-0">
           <div className="relative h-44">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -93,13 +95,13 @@ export function TodayBoard({
               className="absolute inset-0 h-full w-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/45 to-black/5" />
-            <span className="absolute left-4 top-4 rounded-full bg-[#c46a45] px-3 py-1 text-xs font-bold text-white">
+            <Badge className="absolute left-4 top-4 bg-accent px-3 py-1 text-xs font-bold text-accent-foreground">
               {t("worker.today.current")}
-            </span>
+            </Badge>
           </div>
           <div className="space-y-3 p-4">
-            <h2 className="font-display text-3xl font-semibold text-[#214b3a]">{day.current.name}</h2>
-            <p className="flex flex-wrap gap-3 text-sm text-[#5c675c]">
+            <h2 className="font-display text-3xl font-semibold text-primary">{day.current.name}</h2>
+            <p className="flex flex-wrap gap-3 text-sm text-muted-foreground">
               {day.current.locationName ? (
                 <span className="inline-flex items-center gap-1">
                   <IconPin className="size-4" /> {day.current.locationName}
@@ -107,34 +109,33 @@ export function TodayBoard({
               ) : null}
               <span>{farmTimeLabel(day.current.dueStartAt)}</span>
               {day.overdueIds.has(day.current.id) ? (
-                <span className="font-semibold text-[#a33b24]">{t("worker.task.late")}</span>
+                <span className="font-semibold text-destructive">{t("worker.task.late")}</span>
               ) : null}
             </p>
             <div className="flex items-center gap-2">
-              <Link
-                href={`/employee/task/${day.current.id}`}
-                className="inline-flex h-12 flex-1 items-center justify-center rounded-full bg-[#214b3a] text-base font-semibold text-[#fffdf7]"
-              >
-                {t("worker.task.markDone")}
-              </Link>
+              <Button asChild size="lg" className="h-12 flex-1 md:h-12">
+                <Link href={`/employee/task/${day.current.id}`}>{t("worker.task.markDone")}</Link>
+              </Button>
               <SpeakButton label={t("worker.task.listen")} text={spokenTask(t, day.current)} />
             </div>
           </div>
-        </article>
+        </Card>
       ) : (
-        <div className="rounded-[1.6rem] bg-[#fffdf7] px-4 py-8 text-center">
-          <h2 className="font-display text-3xl text-[#214b3a]">{t("worker.today.allDone")}</h2>
-        </div>
+        <Card className="rounded-[1.6rem] py-0">
+          <CardContent className="px-4 py-8 text-center">
+            <h2 className="font-display text-3xl text-primary">{t("worker.today.allDone")}</h2>
+          </CardContent>
+        </Card>
       )}
 
       {day.remaining.length > 0 ? (
         <section className="space-y-2">
-          <h2 className="font-display text-2xl text-[#214b3a]">{t("worker.today.remaining")}</h2>
-          <p className="text-sm text-[#5c675c]">{t("worker.today.remainingHint")}</p>
+          <h2 className="font-display text-2xl text-primary">{t("worker.today.remaining")}</h2>
+          <p className="text-sm text-muted-foreground">{t("worker.today.remainingHint")}</p>
           <ul className="space-y-2">
             {day.remaining.map((task) => (
               <li key={task.id}>
-                <div className="flex items-center gap-2 rounded-2xl border border-[#214b3a]/10 bg-[#fffdf7] p-3">
+                <Card className="flex-row items-center gap-2 p-3 shadow-none">
                   <Link href={`/employee/task/${task.id}`} className="flex min-w-0 flex-1 items-center gap-3">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -143,8 +144,8 @@ export function TodayBoard({
                       className="size-12 shrink-0 rounded-xl object-cover"
                     />
                     <span className="min-w-0 flex-1">
-                      <span className="block font-semibold text-[#214b3a]">{task.name}</span>
-                      <span className="block text-sm text-[#5c675c]">
+                      <span className="block font-semibold text-primary">{task.name}</span>
+                      <span className="block text-sm text-muted-foreground">
                         {task.locationName ? `${task.locationName} · ` : ""}
                         {farmTimeLabel(task.dueStartAt)}
                         {day.overdueIds.has(task.id) ? ` · ${t("worker.task.late")}` : ""}
@@ -152,14 +153,14 @@ export function TodayBoard({
                     </span>
                   </Link>
                   <SpeakButton label={t("worker.task.listen")} text={spokenTask(t, task)} />
-                </div>
+                </Card>
               </li>
             ))}
           </ul>
         </section>
       ) : null}
 
-      <p className="pb-2 text-center text-sm text-[#7c8775]">{t("worker.today.thanks")}</p>
+      <p className="pb-2 text-center text-sm text-muted-foreground">{t("worker.today.thanks")}</p>
     </div>
   );
 }

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { PendingButton } from "@/components/ui/pending-button";
 import { Modal } from "@/components/ui/modal";
+import { StatusAlert } from "@/components/ui/status-alert";
 import { LiveProofRecorder } from "@/features/proof/live-recorder";
 import { completeTaskAction, startTaskAction } from "@/features/tasks/actions";
 import { useT } from "@/i18n/locale-provider";
@@ -87,7 +88,7 @@ export function EmployeeTaskActions({
       {showProofUi && proofConfirmed ? (
         <p className="text-xs font-medium text-primary">{t("proof.recorder.success")}</p>
       ) : null}
-      {retakeError ? <p className="text-sm text-destructive">{retakeError}</p> : null}
+      {retakeError ? <StatusAlert tone="error">{retakeError}</StatusAlert> : null}
 
       <div className="flex flex-wrap gap-2">
         {canStart ? (

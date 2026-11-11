@@ -133,7 +133,7 @@ function TodayTaskRow({
             {task.categoryName} · {statusLabel(t, task.status)} · {task.timeWindow}
           </p>
           {!compact && task.proofType === "VIDEO" && !task.proofId ? (
-            <p className="mt-0.5 text-xs text-amber-700 dark:text-amber-400">
+            <p className="mt-0.5 text-xs text-accent-foreground dark:text-accent">
               {t("admin.tasks.proofPending")}
             </p>
           ) : null}
@@ -203,11 +203,12 @@ function CompletedTodaySection({ tasks }: { tasks: AdminTodayTask[] }) {
 
   return (
     <div className="border-t border-border/60">
-      <button
+      <Button
         type="button"
+        variant="ghost"
         onClick={() => setExpanded((v) => !v)}
         aria-expanded={expanded}
-        className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left sm:px-6 hover:bg-secondary/30"
+        className="h-auto w-full justify-between gap-3 whitespace-normal rounded-none px-4 py-3 text-left font-normal sm:px-6"
       >
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary/80">
@@ -226,7 +227,7 @@ function CompletedTodaySection({ tasks }: { tasks: AdminTodayTask[] }) {
           )}
           aria-hidden
         />
-      </button>
+      </Button>
       {expanded && tasks.length > 0 ? (
         <ul className="divide-y divide-border/40 border-t border-border/40">
           {tasks.map((task) => (

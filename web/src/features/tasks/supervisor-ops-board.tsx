@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import { EmptyState } from "@/components/layout/empty-state";
 import { Panel } from "@/components/layout/page-shell";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { PendingButton } from "@/components/ui/pending-button";
 import { Modal } from "@/components/ui/modal";
 import { verifyTaskAction } from "@/features/tasks/actions";
@@ -47,17 +48,17 @@ function SummaryChip({
   tone?: "default" | "warn" | "ok";
 }) {
   return (
-    <div
+    <Card
       className={cn(
-        "rounded-xl border px-3 py-2.5",
-        tone === "warn" && "border-amber-500/40 bg-amber-500/10",
+        "gap-0 rounded-xl px-3 py-2.5 shadow-none",
+        tone === "warn" && "border-accent/40 bg-accent/20",
         tone === "ok" && "border-primary/30 bg-primary-soft",
         tone === "default" && "border-border/60 bg-secondary/30",
       )}
     >
       <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">{label}</p>
       <p className="mt-1 font-display text-2xl font-semibold tabular-nums">{count}</p>
-    </div>
+    </Card>
   );
 }
 
@@ -85,7 +86,7 @@ function OpsTaskRow({
         {compact ? (
           <CheckCircle2 className="size-5 shrink-0 text-primary" aria-hidden />
         ) : task.status === "OVERDUE" ? (
-          <AlertTriangle className="size-5 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden />
+          <AlertTriangle className="size-5 shrink-0 text-accent-foreground dark:text-accent" aria-hidden />
         ) : (
           <ClipboardList className="size-5 shrink-0 text-muted-foreground" aria-hidden />
         )}
@@ -95,7 +96,7 @@ function OpsTaskRow({
             {task.assigneeLabel} · {statusLabel(t, task.status)} · {task.timeWindow}
           </p>
           {!compact && task.proofType === "VIDEO" && !task.proofId ? (
-            <p className="mt-0.5 text-xs text-amber-700 dark:text-amber-400">
+            <p className="mt-0.5 text-xs text-accent-foreground dark:text-accent">
               {t("supervisor.proofPending")}
             </p>
           ) : null}
@@ -168,11 +169,12 @@ function CollapsedSection({
 
   return (
     <div className="border-t border-border/60">
-      <button
+      <Button
         type="button"
+        variant="ghost"
         onClick={() => setExpanded((v) => !v)}
         aria-expanded={expanded}
-        className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left sm:px-6 hover:bg-secondary/30"
+        className="h-auto w-full justify-between gap-3 whitespace-normal rounded-none px-4 py-3 text-left font-normal sm:px-6"
       >
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary/80">{title}</p>
@@ -187,7 +189,7 @@ function CollapsedSection({
           )}
           aria-hidden
         />
-      </button>
+      </Button>
       {expanded && tasks.length > 0 ? (
         <ul className="divide-y divide-border/40 border-t border-border/40">
           {tasks.map((task) => (

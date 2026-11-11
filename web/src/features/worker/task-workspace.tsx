@@ -4,6 +4,11 @@ import { useState } from "react";
 import Link from "next/link";
 import { IconChevronRight, IconPin } from "@/components/icons";
 
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import { StatusAlert } from "@/components/ui/status-alert";
+import { Textarea } from "@/components/ui/textarea";
 import { LiveProofRecorder } from "@/features/proof/live-recorder";
 import { SpeakButton } from "@/features/worker/speak-button";
 import { spokenTask } from "@/i18n/spoken-task";
@@ -68,8 +73,8 @@ export function TaskWorkspace({ task, error }: { task: WorkerTask; error?: strin
       </div>
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h1 className="font-display text-4xl font-semibold leading-tight text-[#214b3a]">{task.name}</h1>
-          <p className="mt-2 flex flex-wrap gap-3 text-sm text-[#5c675c]">
+          <h1 className="font-display text-4xl font-semibold leading-tight text-primary">{task.name}</h1>
+          <p className="mt-2 flex flex-wrap gap-3 text-sm text-muted-foreground">
             {task.locationName ? (
               <span className="inline-flex items-center gap-1">
                 <IconPin className="size-4" /> {task.locationName}
@@ -81,17 +86,17 @@ export function TaskWorkspace({ task, error }: { task: WorkerTask; error?: strin
         <SpeakButton label={t("worker.task.listen")} text={spokenTask(t, task)} />
       </div>
 
-      {error ? <p className="rounded-2xl bg-[#fde8e4] px-4 py-3 text-sm text-[#8a2e1b]">{t(error)}</p> : null}
+      {error ? <StatusAlert tone="error">{t(error)}</StatusAlert> : null}
 
       {steps.length > 0 ? (
-        <section className="rounded-[1.4rem] bg-[#fffdf7] p-4">
-          <h2 className="font-semibold text-[#214b3a]">{t("worker.task.steps")}</h2>
-          <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm leading-relaxed text-[#3d4a40]">
+        <Card className="gap-0 rounded-[1.4rem] p-4 shadow-none">
+          <h2 className="font-semibold text-primary">{t("worker.task.steps")}</h2>
+          <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm leading-relaxed text-foreground/80">
             {steps.map((step) => (
               <li key={step}>{step}</li>
             ))}
           </ol>
-        </section>
+        </Card>
       ) : null}
 
       {needsVideo && !done ? (
@@ -123,36 +128,39 @@ export function TaskWorkspace({ task, error }: { task: WorkerTask; error?: strin
               }}
             />
           ) : null}
-          <p className="text-sm text-[#7c8775]">
+          <p className="text-sm text-muted-foreground">
             {t("worker.video.hint", { min: task.proofMinSeconds, max: task.proofMaxSeconds })}
           </p>
         </section>
       ) : null}
 
       {!done ? (
-        <form action={saveTaskNoteAction} className="space-y-2 rounded-[1.4rem] bg-[#fffdf7] p-4">
+        <Card className="rounded-[1.4rem] p-4 shadow-none">
+        <form action={saveTaskNoteAction} className="space-y-2">
           <input type="hidden" name="taskId" value={task.id} />
-          <label className="block text-sm font-semibold text-[#214b3a]" htmlFor="task-note">
+          <Label htmlFor="task-note" className="font-semibold text-primary">
             {t("worker.task.addNote")}
-          </label>
-          <textarea
+          </Label>
+          <Textarea
             id="task-note"
             name="body"
             defaultValue={task.note ?? ""}
             rows={3}
-            className="w-full rounded-2xl border border-[#214b3a]/10 bg-[#fbf8f2] px-3 py-2 text-sm"
+            className="bg-secondary text-sm"
             placeholder={t("worker.media.typeOrSpeak")}
           />
           {task.quantityRequired ? (
-            <p className="text-xs text-[#7c8775]">
+            <p className="text-xs text-muted-foreground">
               {t("worker.task.enterData")}
               {task.quantityUnit ? ` (${task.quantityUnit})` : ""}
             </p>
           ) : null}
           <div className="flex gap-2">
-            <button
+            <Button
               type="button"
-              className="rounded-full bg-[#f3eee4] px-4 py-2 text-sm font-semibold text-[#214b3a]"
+              variant="secondary"
+              size="sm"
+              className="rounded-full text-primary"
               onClick={(event) => {
                 const form = event.currentTarget.form;
                 const field = form?.elements.namedItem("body");
@@ -160,30 +168,27 @@ export function TaskWorkspace({ task, error }: { task: WorkerTask; error?: strin
               }}
             >
               {listening ? t("worker.voice.listening") : t("worker.voice.tap")}
-            </button>
-            <button type="submit" className="rounded-full bg-[#214b3a] px-4 py-2 text-sm font-semibold text-[#fffdf7]">
+            </Button>
+            <Button type="submit" size="sm" className="rounded-full">
               {t("common.save")}
-            </button>
+            </Button>
           </div>
         </form>
+        </Card>
       ) : null}
 
       {done ? (
-        <p className="rounded-2xl bg-[#e7f0ea] px-4 py-3 font-semibold text-[#214b3a]">{t("worker.task.done")}</p>
+        <StatusAlert tone="success">{t("worker.task.done")}</StatusAlert>
       ) : (
         <form action={completeWorkerTaskAction}>
           <input type="hidden" name="taskId" value={task.id} />
-          <button
-            type="submit"
-            disabled={!ready}
-            className="h-12 w-full rounded-full bg-[#214b3a] text-base font-semibold text-[#fffdf7] disabled:opacity-40"
-          >
+          <Button type="submit" size="lg" disabled={!ready} className="h-12 w-full md:h-12">
             {ready ? t("worker.task.markDone") : t("worker.task.needBoth")}
-          </button>
+          </Button>
         </form>
       )}
 
-      <Link href={`/employee/problems?task=${task.id}`} className="block text-center text-sm font-semibold text-[#a33b24]">
+      <Link href={`/employee/problems?task=${task.id}`} className="block text-center text-sm font-semibold text-destructive">
         {t("worker.task.reportProblem")}
       </Link>
     </div>
@@ -202,13 +207,18 @@ function ProofSlot({
   onOpen: () => void;
 }) {
   return (
-    <button type="button" onClick={onOpen} className="flex items-center justify-between rounded-2xl bg-[#fffdf7] px-4 py-3 text-left">
+    <Button
+      type="button"
+      variant="outline"
+      onClick={onOpen}
+      className="h-auto justify-between whitespace-normal rounded-2xl px-4 py-3 text-left font-normal"
+    >
       <span>
-        <span className="block text-sm text-[#7c8775]">{title}</span>
-        <span className="block font-semibold text-[#214b3a]">{ready ? "✓" : actionLabel}</span>
+        <span className="block text-sm text-muted-foreground">{title}</span>
+        <span className="block font-semibold text-primary">{ready ? "✓" : actionLabel}</span>
       </span>
-      <IconChevronRight className="size-5 text-[#7c8775]" />
-    </button>
+      <IconChevronRight className="size-5 text-muted-foreground" />
+    </Button>
   );
 }
 

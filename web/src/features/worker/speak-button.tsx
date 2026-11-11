@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 
+import { Button } from "@/components/ui/button";
 import { IconSpeak } from "@/components/icons";
 import { useLocale } from "@/i18n/locale-provider";
 import { preloadSpeechVoices, speakInLocale } from "@/i18n/speech";
@@ -14,13 +15,15 @@ export function SpeakButton({ text, label }: { text: string; label: string }) {
   }, []);
 
   return (
-    <button
+    <Button
       type="button"
+      variant="secondary"
+      size="icon"
       aria-label={label}
-      className="grid size-11 shrink-0 place-items-center rounded-full bg-[#f3eee4] text-[#214b3a]"
+      className="size-11 shrink-0 rounded-full text-primary"
       onClick={() => speakInLocale(text, locale)}
     >
       <IconSpeak className="size-5" />
-    </button>
+    </Button>
   );
 }

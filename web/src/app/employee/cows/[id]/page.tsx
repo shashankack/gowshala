@@ -25,7 +25,7 @@ export default async function EmployeeCowPage({
       <>
         <WorkerBackBar title={t("worker.nav.cows")} href="/employee/cows" />
         <WorkerMain>
-          <p className="text-sm text-[#5c675c]">{t("worker.scan.notFound")}</p>
+          <p className="text-sm text-muted-foreground">{t("worker.scan.notFound")}</p>
         </WorkerMain>
       </>
     );

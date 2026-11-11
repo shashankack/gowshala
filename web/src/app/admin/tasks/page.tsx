@@ -2,6 +2,7 @@ import type { ComponentProps } from "react";
 
 import { OwnerBackBar } from "@/components/owner/shell";
 import { PageHeader, PageShell, Panel } from "@/components/layout/page-shell";
+import { StatusAlert } from "@/components/ui/status-alert";
 import {
   AdminTasksWorkspace,
   type AdminTodayTask,
@@ -110,9 +111,9 @@ export default async function TasksAdminPage({
         ) : null}
 
         {errorMessage ? (
-          <Panel className="animate-rise">
-            <p className="text-sm text-destructive">{errorMessage}</p>
-          </Panel>
+          <StatusAlert tone="error" className="animate-rise">
+            {errorMessage}
+          </StatusAlert>
         ) : null}
 
         <div className="animate-rise-delay-1">
