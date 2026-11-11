@@ -1,0 +1,407 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Figma gowshala tokens (file 5Je8E721ydzEgGB4WFaORP)
+  - Forest primary #214B3A → 153 39% 21%
+  - Cream surface #F5F0E6 / #FFFDF7
+  - Sage muted #7C8775
+  - Soft accent yellow for progress / highlights
+*/
+
+/* Light Figma default (forest CTA + cream label) */
+:root {
+  --background: 40 38% 93%;
+  --foreground: 153 39% 18%;
+  --card: 0 0% 100%;
+  --card-foreground: 153 39% 18%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 153 39% 18%;
+  /* Primary CTA always forest + cream text (both themes) */
+  --primary: 153 39% 21%;
+  --primary-fill: 153 39% 21%;
+  --primary-foreground: 42 100% 97%;
+  --secondary: 40 24% 90%;
+  --secondary-foreground: 153 30% 20%;
+  --muted: 40 18% 90%;
+  --muted-foreground: 100 6% 38%;
+  --accent: 46 78% 52%;
+  --accent-foreground: 153 39% 12%;
+  --destructive: 0 72% 46%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 40 16% 78%;
+  --input: 0 0% 100%;
+  --ring: 153 39% 28%;
+  --radius: 0.75rem;
+  --glow: 153 39% 28%;
+  --panel: 0 0% 100% / 0.96;
+  --field-inset: 0 0% 100% / 0.8;
+  --scene-top: 40 42% 95%;
+  --scene-mid: 40 38% 93%;
+  --scene-bottom: 40 34% 91%;
+  --glass-from: 0 0% 100% / 0.98;
+  --glass-to: 40 40% 97% / 0.94;
+  --glass-border: 153 20% 30% / 0.12;
+  --glass-shadow: 153 20% 20% / 0.08;
+  --glass-strong-from: 0 0% 100% / 1;
+  --glass-strong-to: 40 50% 98% / 0.98;
+  --glass-strong-border: 153 25% 28% / 0.16;
+  --hero-band: 153 39% 21%;
+  --font-display: "Fraunces", "Mukta", "Noto Sans Kannada", Georgia, serif;
+  --font-body: "Inter", "Mukta", "Noto Sans Kannada", system-ui, sans-serif;
+}
+
+/* Dark same forest CTAs; cream text on primary (never green-on-green) */
+.dark {
+  --background: 153 28% 7%;
+  --foreground: 42 40% 96%;
+  --card: 153 22% 11%;
+  --card-foreground: 42 40% 96%;
+  --popover: 153 22% 11%;
+  --popover-foreground: 42 40% 96%;
+  /* Lighter sage for labels/icons on dark surfaces */
+  --primary: 153 42% 64%;
+  --primary-fill: 153 32% 28%;
+  --primary-foreground: 42 100% 97%;
+  --secondary: 153 16% 16%;
+  --secondary-foreground: 42 30% 94%;
+  --muted: 153 14% 14%;
+  --muted-foreground: 90 8% 68%;
+  --accent: 46 78% 52%;
+  --accent-foreground: 153 39% 10%;
+  --destructive: 0 72% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 153 14% 22%;
+  --input: 153 18% 14%;
+  --ring: 46 78% 52%;
+  --glow: 46 70% 45%;
+  --panel: 153 22% 11% / 0.96;
+  --field-inset: 0 0% 100% / 0.04;
+  --scene-top: 153 30% 8%;
+  --scene-mid: 153 28% 6%;
+  --scene-bottom: 153 26% 7%;
+  --glass-from: 153 22% 13% / 0.96;
+  --glass-to: 153 24% 9% / 0.92;
+  --glass-border: 42 30% 50% / 0.12;
+  --glass-shadow: 0 0% 0% / 0.45;
+  --glass-strong-from: 153 22% 14% / 0.98;
+  --glass-strong-to: 153 24% 10% / 0.94;
+  --glass-strong-border: 42 40% 50% / 0.16;
+  --hero-band: 153 32% 16%;
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: var(--font-body);
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: #e8e0d0;
+  color: hsl(var(--foreground));
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--primary)) hsl(var(--background));
+}
+
+*::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+  background: hsl(var(--background));
+  border-radius: 4px;
+}
+
+*::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+  border-radius: 4px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary));
+  border-radius: 4px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.85);
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Do not force a { color: inherit } it fights Button-as-Link primary labels */
+
+::selection {
+  background: hsl(var(--primary) / 0.22);
+  color: hsl(var(--foreground));
+}
+
+.app-scene {
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background: linear-gradient(
+    180deg,
+    hsl(var(--scene-top)),
+    hsl(var(--scene-mid)) 50%,
+    hsl(var(--scene-bottom))
+  );
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-rise-delay-1 {
+  animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+}
+
+.animate-rise-delay-2 {
+  animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.glass-panel {
+  background: linear-gradient(160deg, hsl(var(--glass-from)), hsl(var(--glass-to)));
+  border: 1px solid hsl(var(--glass-border));
+  box-shadow: 0 10px 28px hsl(var(--glass-shadow));
+}
+
+.glass-panel-strong {
+  background: linear-gradient(
+    165deg,
+    hsl(var(--glass-strong-from)),
+    hsl(var(--glass-strong-to))
+  );
+  border: 1px solid hsl(var(--glass-strong-border));
+  box-shadow: 0 14px 36px hsl(var(--glass-shadow));
+}
+
+.brand-mark {
+  color: hsl(var(--foreground));
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.stat-tile {
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.stat-tile:hover {
+  transform: translateY(-2px);
+  border-color: hsl(var(--primary) / 0.28);
+  box-shadow: 0 12px 28px hsl(var(--glass-shadow));
+}
+
+.progress-track {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: hsl(var(--muted));
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: hsl(var(--accent));
+}
+
+.hero-band {
+  background: hsl(var(--hero-band));
+  color: #fffdf7;
+}
+
+/* Soft primary wash never solid primary (avoids green-on-green with text-primary) */
+.bg-primary-soft {
+  background-color: hsl(var(--primary) / 0.12);
+}
+
+.dark .bg-primary-soft {
+  background-color: hsl(var(--primary) / 0.22);
+}
+
+/*
+  Primary CTAs (button or Link-as-button) must stay cream-on-forest.
+  !important beats Tailwind preflight `a { color: inherit }`.
+*/
+:is(button, a).bg-primary,
+:is(button, a).bg-primary:hover,
+:is(button, a).bg-primary:focus-visible,
+:is(button, a).bg-primary:active,
+:is(button, a).bg-primary:visited {
+  background-color: hsl(var(--primary-fill)) !important;
+  color: #fffdf7 !important;
+}
+
+.dock-nav {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  box-shadow: 0 -8px 28px hsl(var(--glass-shadow));
+}
+
+select.field-control {
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--card));
+}
+
+select.field-control option,
+select.field-control optgroup {
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--card));
+}
+
+.dark select.field-control option,
+.dark select.field-control optgroup {
+  color: hsl(45 40% 96%);
+  background-color: hsl(153 24% 12%);
+}
+
+select.field-control option:checked,
+select.field-control option:hover {
+  background-color: hsl(var(--secondary));
+}
+
+select.field-control option:disabled {
+  color: hsl(var(--muted-foreground));
+}
+
+/* Full-width app frames: owner is full bleed; the worker shell constrains its own content. */
+.worker-app,
+.owner-app {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  min-height: 100dvh;
+  background: #f6f0e4;
+  color: #214b3a;
+  color-scheme: light;
+}
+
+.owner-app .app-scene,
+.worker-app .app-scene {
+  background: transparent;
+  min-height: auto;
+  overflow-x: auto;
+  padding: 1rem 1.25rem 1.5rem;
+}
+
+.owner-app .app-scene > div,
+.worker-app .app-scene > div {
+  max-width: none;
+}
+
+.worker-app input,
+.worker-app textarea,
+.worker-app select,
+.owner-app input,
+.owner-app textarea,
+.owner-app select {
+  color: #214b3a;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .worker-app,
+  .owner-app {
+    max-width: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    background: #fff !important;
+  }
+
+  .worker-app nav,
+  .worker-app header,
+  .no-print {
+    display: none !important;
+  }
+
+  .qr-print-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 10mm !important;
+  }
+
+  .qr-print-card {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #d7d0c3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-rise-delay-1,
+  .animate-rise-delay-2,
+  .stat-tile {
+    animation: none !important;
+    transition: none !important;
+  }
+}

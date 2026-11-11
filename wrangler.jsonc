@@ -28,7 +28,8 @@
 	"upload_source_maps": true,
 	"vars": {
 		"FARM_TIMEZONE": "Asia/Kolkata",
-		"EMPLOYEE_UI_DEV_BYPASS": "false"
+		"EMPLOYEE_UI_DEV_BYPASS": "false",
+		"CORS_ORIGINS": "http://localhost:3000,http://127.0.0.1:3000,http://localhost:3001,http://127.0.0.1:3001"
 	},
 	"d1_databases": [
 		{
@@ -42,11 +43,6 @@
 		{
 			"binding": "R2",
 			"bucket_name": "gowshala-media"
-		},
-		{
-			"bucket_name": "gowshala-media",
-			"binding": "gowshala_media",
-			"remote": true
 		}
 	]
 }

@@ -5,3 +5,7 @@
 allowBuilds:
   esbuild: true
   workerd: true
+
+packages:
+  - "."
+  - "web"

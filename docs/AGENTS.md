@@ -6,84 +6,54 @@ Gowshala Farm Operations Platform
 ## Objective
 Build a production-ready, responsive, online-only web application for managing daily operations of a cow farm with approximately 83 cows.
 
-The application is a single full-stack Next.js codebase deployed on Cloudflare.
+The product is split by deploy target (explicitly approved):
 
-Do not split frontend and backend into separate applications unless explicitly requested later.
+- **UI** — Next.js App Router in `web/`, deployed on **Vercel**
+- **API** — Cloudflare Worker (vinext) in root `src/`, with **D1** + **R2**
+
+The UI talks to the Worker over `/api/v1/*` using Bearer tokens (Vercel BFF holds an httpOnly session cookie and proxies/forwards Authorization). Do not call D1/R2 from the Vercel app.
 
 ---
 
 ## Locked Technology Stack
 
-### Application
-- Next.js
+### UI (`web/`)
+- Next.js (App Router)
 - React
 - TypeScript
-- App Router
+- Tailwind CSS + shadcn-style primitives
+- Deploy: **Vercel**
 
-### Styling / UI
-- Tailwind CSS
-- shadcn/ui or an equivalent accessible component system
-
-### Validation
-- Zod
-
-### Database
-- Cloudflare D1
-
-### ORM
+### API (root `src/`)
+- vinext / Cloudflare Workers
+- Zod validation
 - Drizzle ORM
-
-### Media Storage
-- Cloudflare R2
-
-Use R2 for:
-- task proof videos
-- cow photos
-- expense receipts
-- request attachments
-
-### Deployment / Local Cloudflare Tooling
-- Cloudflare Workers
-- Wrangler
+- Cloudflare **D1** (SQLite)
+- Cloudflare **R2** (proofs, cow photos, receipts, attachments)
+- Wrangler for local/prod Worker tooling
 
 ### Optional
 - Recharts for simple dashboards
 - React Hook Form for forms
 
-Do not introduce NestJS, Express, Redis, BullMQ, PostgreSQL, Docker, Kubernetes, microservices, or a separate backend unless there is a proven need.
+Do not introduce NestJS, Express, Redis, BullMQ, PostgreSQL, Docker, Kubernetes, or additional microservice frameworks unless there is a proven need. The Vercel UI + Cloudflare API split is the approved boundary.
 
 ---
 
 ## System Architecture
 
-Use one full-stack Next.js application.
-
 ```text
-Next.js
-├── Admin UI
-├── Supervisor UI
-├── Employee UI
-├── Guest UI
-├── Route Handlers
-├── Server Actions
-├── Server-side business logic
-│   ├── Auth
-│   ├── RBAC
-│   ├── Cows
-│   ├── Tasks
-│   ├── Scheduling
-│   ├── Proof
-│   ├── Milk
-│   ├── Expenses
-│   ├── Requests
-│   ├── Approvals
-│   └── Audit
-├── Drizzle ORM
-├── Cloudflare D1
-└── Cloudflare R2
+Browser
+  └── Vercel (web/) — pages, layouts, BFF server actions, /api proxy
+        └── Bearer → Cloudflare Worker (src/) — /api/v1/*
+              ├── src/server/* business logic
+              ├── Drizzle → D1
+              └── R2 media
 ```
 
-Cloudflare Workers host the application.
+- Keep employee UX phone-first but desktop-usable.
+- Keep admin UX desktop-first with a responsive mobile shell.
+- Brand: forest `#214B3A` + cream surfaces (existing Figma tokens).
 
 ---
 

@@ -1,6 +1,5 @@
 "use server";
 
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
@@ -8,8 +7,6 @@ import { getTranslator } from "@/i18n/server";
 import type { Translator } from "@/i18n/get-dictionary";
 import { loginWithEmailPassword, loginWithEmployeePin } from "@/server/auth/login";
 import { destroySession } from "@/server/auth/session";
-import { isEmployeeUiDevBypass } from "@/lib/env/runtime";
-import { isMobileUserAgent } from "@/lib/utils/mobile";
 import { getUserRoles } from "@/server/permissions/check";
 
 const adminSchema = z.object({
@@ -70,10 +67,6 @@ export async function employeeLoginAction(
   formData: FormData,
 ): Promise<AuthActionState> {
   const t = await getTranslator();
-  const hdrs = await headers();
-  if (!isEmployeeUiDevBypass() && !isMobileUserAgent(hdrs.get("user-agent"))) {
-    return { error: t("errors.auth.employeeMobileOnly") };
-  }
 
   const parsed = employeeSchema.safeParse({
     identifier: formData.get("identifier"),

@@ -18,12 +18,29 @@ export type SessionUser = {
   isActive: boolean;
 };
 
-export async function createSession(userId: string) {
+/** Prefer Authorization Bearer (Vercel BFF → Worker); fall back to cookie. */
+export async function getSessionToken(): Promise<string | null> {
+  const hdrs = await headers();
+  const auth = hdrs.get("authorization");
+  if (auth?.toLowerCase().startsWith("bearer ")) {
+    const token = auth.slice(7).trim();
+    if (token) return token;
+  }
+
+  const cookieStore = await cookies();
+  return cookieStore.get(SESSION_COOKIE)?.value ?? null;
+}
+
+export async function createSession(
+  userId: string,
+  options?: { setCookie?: boolean },
+): Promise<{ sessionId: string; token: string }> {
   const db = getDb();
   const token = createSessionToken();
   const tokenHash = await sha256Hex(token);
   const id = crypto.randomUUID();
   const hdrs = await headers();
+  const setCookie = options?.setCookie !== false;
 
   await db.insert(sessions).values({
     id,
@@ -34,32 +51,38 @@ export async function createSession(userId: string) {
     ipAddress: hdrs.get("cf-connecting-ip") ?? hdrs.get("x-forwarded-for"),
   });
 
-  const cookieStore = await cookies();
-  cookieStore.set(SESSION_COOKIE, token, {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
-    maxAge: SESSION_TTL_SECONDS,
-  });
+  if (setCookie) {
+    const cookieStore = await cookies();
+    cookieStore.set(SESSION_COOKIE, token, {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      path: "/",
+      maxAge: SESSION_TTL_SECONDS,
+    });
+  }
 
-  return { sessionId: id };
+  return { sessionId: id, token };
 }
 
-export async function destroySession() {
-  const cookieStore = await cookies();
-  const token = cookieStore.get(SESSION_COOKIE)?.value;
+export async function destroySession(explicitToken?: string | null) {
+  const token = explicitToken ?? (await getSessionToken());
   if (token) {
     const tokenHash = await sha256Hex(token);
     const db = getDb();
     await db.delete(sessions).where(eq(sessions.tokenHash, tokenHash));
   }
-  cookieStore.delete(SESSION_COOKIE);
+
+  try {
+    const cookieStore = await cookies();
+    cookieStore.delete(SESSION_COOKIE);
+  } catch {
+    /* cookie store unavailable in some Worker contexts */
+  }
 }
 
 export async function getSessionUser(): Promise<SessionUser | null> {
-  const cookieStore = await cookies();
-  const token = cookieStore.get(SESSION_COOKIE)?.value;
+  const token = await getSessionToken();
   if (!token) return null;
 
   const tokenHash = await sha256Hex(token);
@@ -82,7 +105,7 @@ export async function getSessionUser(): Promise<SessionUser | null> {
     .get();
 
   if (!row || !row.isActive) {
-    if (token) await destroySession();
+    if (token) await destroySession(token);
     return null;
   }
 

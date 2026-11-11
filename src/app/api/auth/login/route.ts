@@ -44,6 +44,9 @@ export async function POST(request: Request) {
 
     return Response.json({
       ok: true,
+      token: result.token,
+      sessionId: result.sessionId,
+      userId: result.userId,
       displayName: result.displayName,
       roles,
       redirectTo,

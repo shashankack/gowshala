@@ -11,7 +11,11 @@ import {
 } from "@/server/auth/rate-limit";
 import { createSession } from "@/server/auth/session";
 
-export async function loginWithEmailPassword(email: string, password: string) {
+export async function loginWithEmailPassword(
+  email: string,
+  password: string,
+  options?: { setCookie?: boolean },
+) {
   const normalizedEmail = email.trim().toLowerCase();
   const key = `email:${normalizedEmail}`;
   await assertNotRateLimited(key);
@@ -31,11 +35,20 @@ export async function loginWithEmailPassword(email: string, password: string) {
   }
 
   await clearRateLimit(key);
-  await createSession(user.id);
-  return { userId: user.id, displayName: user.displayName };
+  const session = await createSession(user.id, options);
+  return {
+    userId: user.id,
+    displayName: user.displayName,
+    token: session.token,
+    sessionId: session.sessionId,
+  };
 }
 
-export async function loginWithEmployeePin(identifier: string, pin: string) {
+export async function loginWithEmployeePin(
+  identifier: string,
+  pin: string,
+  options?: { setCookie?: boolean },
+) {
   const normalized = identifier.trim();
   const phone = normalizeIndianMobile(normalized);
   const key = `employee:${(phone ?? normalized).toLowerCase()}`;
@@ -82,6 +95,11 @@ export async function loginWithEmployeePin(identifier: string, pin: string) {
   }
 
   await clearRateLimit(key);
-  await createSession(user.id);
-  return { userId: user.id, displayName: user.displayName };
+  const session = await createSession(user.id, options);
+  return {
+    userId: user.id,
+    displayName: user.displayName,
+    token: session.token,
+    sessionId: session.sessionId,
+  };
 }

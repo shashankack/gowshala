@@ -20,5 +20,11 @@ export default defineConfig({
   server: {
     // Cloudflare quick tunnels (cloudflared --url) use *.trycloudflare.com
     allowedHosts: [".trycloudflare.com"],
+    watch: {
+      // Nested Next package under /web is separate; watching it on Windows
+      // can throw EBUSY and kill the vinext process.
+      ignored: ["**/web/**", "**/dist/**", "**/.wrangler/**"],
+      usePolling: false,
+    },
   },
 });
