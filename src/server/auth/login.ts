@@ -1,7 +1,8 @@
-import { eq, or } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 
 import { getDb } from "@/db/client";
 import { employeeProfiles, users } from "@/db/schema";
+import { isIndianMobile, normalizeIndianMobile } from "@/lib/formatting/phone";
 import { verifySecret } from "@/server/auth/crypto";
 import {
   assertNotRateLimited,
@@ -36,7 +37,8 @@ export async function loginWithEmailPassword(email: string, password: string) {
 
 export async function loginWithEmployeePin(identifier: string, pin: string) {
   const normalized = identifier.trim();
-  const key = `employee:${normalized.toLowerCase()}`;
+  const phone = normalizeIndianMobile(normalized);
+  const key = `employee:${(phone ?? normalized).toLowerCase()}`;
   await assertNotRateLimited(key);
 
   if (!/^\d{4,6}$/.test(pin)) {
@@ -53,11 +55,15 @@ export async function loginWithEmployeePin(identifier: string, pin: string) {
 
   let user = profile
     ? await db.select().from(users).where(eq(users.id, profile.userId)).get()
-    : await db
-        .select()
-        .from(users)
-        .where(or(eq(users.phone, normalized), eq(users.email, normalized.toLowerCase())))
-        .get();
+    : null;
+
+  if (!user && phone && isIndianMobile(phone)) {
+    user = await db.select().from(users).where(eq(users.phone, phone)).get();
+  }
+
+  if (!user) {
+    user = await db.select().from(users).where(eq(users.email, normalized.toLowerCase())).get();
+  }
 
   if (!user?.pinHash || !user.isActive) {
     await recordFailedLogin(key);

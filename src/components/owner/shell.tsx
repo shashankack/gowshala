@@ -2,9 +2,17 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import type { ComponentType, ReactNode } from "react";
 
-import { IconAlert, IconBack, IconCow, IconHome, IconPerson, IconTasks } from "@/components/icons";
+import {
+  IconAlert,
+  IconBack,
+  IconCow,
+  IconHome,
+  IconPerson,
+  IconTasks,
+  type IconProps,
+} from "@/components/icons";
 import { GowshalaMark } from "@/components/worker/mark";
 import { useT } from "@/i18n/locale-provider";
 import { cn } from "@/lib/utils";
@@ -73,22 +81,25 @@ export function OwnerNav() {
   return (
     <nav className="shrink-0 border-t border-[#e0dccc] bg-[#fffdf7]/95 pb-[env(safe-area-inset-bottom)]">
       <div className="flex items-stretch px-2">
-        <NavLink href="/admin" label={t("owner.nav.home")} active={pathname === "/admin"}>
-          <IconHome className="size-6" />
-        </NavLink>
-        <NavLink href="/admin/board" label={t("owner.nav.tasks")} active={pathname.startsWith("/admin/board")}>
-          <IconTasks className="size-6" />
-        </NavLink>
-        <NavLink href="/admin/herd" label={t("owner.nav.cows")} active={pathname.startsWith("/admin/herd")}>
-          <IconCow className="size-6" />
-        </NavLink>
+        <NavLink href="/admin" label={t("owner.nav.home")} active={pathname === "/admin"} icon={IconHome} />
+        <NavLink
+          href="/admin/board"
+          label={t("owner.nav.tasks")}
+          active={pathname.startsWith("/admin/board")}
+          icon={IconTasks}
+        />
+        <NavLink
+          href="/admin/herd"
+          label={t("owner.nav.cows")}
+          active={pathname.startsWith("/admin/herd")}
+          icon={IconCow}
+        />
         <NavLink
           href="/admin/problems"
           label={t("owner.nav.problems")}
           active={pathname.startsWith("/admin/problems")}
-        >
-          <IconAlert className="size-6" />
-        </NavLink>
+          icon={IconAlert}
+        />
       </div>
     </nav>
   );
@@ -98,12 +109,12 @@ function NavLink({
   href,
   label,
   active,
-  children,
+  icon: Icon,
 }: {
   href: string;
   label: string;
   active: boolean;
-  children: ReactNode;
+  icon: ComponentType<IconProps>;
 }) {
   return (
     <Link
@@ -113,7 +124,7 @@ function NavLink({
         active ? "text-[#214b3a]" : "text-[#78796a]",
       )}
     >
-      {children}
+      <Icon className="size-6" filled={active} strokeWidth={active ? 2.1 : 1.85} />
       {label}
     </Link>
   );

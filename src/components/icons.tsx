@@ -2,14 +2,24 @@ import type { SVGProps } from "react";
 
 export type IconProps = SVGProps<SVGSVGElement> & {
   size?: number;
+  filled?: boolean;
 };
 
-function Svg({ className, size, strokeWidth = 1.75, children, ...props }: IconProps) {
+function Svg({
+  className,
+  size,
+  strokeWidth = 1.85,
+  filled = false,
+  fill,
+  stroke,
+  children,
+  ...props
+}: IconProps) {
   return (
     <svg
       viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
+      fill={fill ?? (filled ? "currentColor" : "none")}
+      stroke={stroke ?? (filled ? "none" : "currentColor")}
       strokeWidth={strokeWidth}
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -24,58 +34,98 @@ function Svg({ className, size, strokeWidth = 1.75, children, ...props }: IconPr
   );
 }
 
-export function IconHome(props: IconProps) {
+export function IconHome({ filled, ...props }: IconProps) {
+  if (filled) {
+    return (
+      <Svg filled {...props}>
+        <path d="M11.15 3.45a1.3 1.3 0 0 1 1.7 0l7.55 6.7c.46.4.17 1.15-.38 1.15H18.4V19.1c0 .88-.72 1.6-1.6 1.6h-2.55v-5.35h-4.5V20.7H7.2c-.88 0-1.6-.72-1.6-1.6v-7.8H3.98c-.55 0-.84-.75-.38-1.15l7.55-6.7Z" />
+      </Svg>
+    );
+  }
   return (
     <Svg {...props}>
-      <path d="M4.5 11.2 12 4.8l7.5 6.4" />
-      <path d="M7 10.8V19h10v-8.2" />
-      <path d="M10 19v-5h4v5" />
+      <path d="M4.4 11.1 12 4.5l7.6 6.6" />
+      <path d="M6.6 10.4V18.6A1.4 1.4 0 0 0 8 20h8a1.4 1.4 0 0 0 1.4-1.4v-8.2" />
+      <path d="M10 20v-5.2h4V20" />
     </Svg>
   );
 }
 
-export function IconTasks(props: IconProps) {
+export function IconTasks({ filled, ...props }: IconProps) {
+  if (filled) {
+    return (
+      <Svg filled {...props}>
+        <path
+          fillRule="evenodd"
+          d="M9.1 3.4h5.8c.4 0 .7.2.9.5l.3.7h.7A2.2 2.2 0 0 1 19 6.8v12a2.2 2.2 0 0 1-2.2 2.2H7.2A2.2 2.2 0 0 1 5 18.8v-12A2.2 2.2 0 0 1 7.2 4.6h.7l.3-.7c.2-.3.5-.5.9-.5Zm.9 1.5h4V6H10V4.9Zm-.2 6.5 1.6 1.6 3.3-3.4 1.1 1.1-4.4 4.5-2.7-2.7 1.1-1.1Zm0 5.1 1.6 1.6 3.3-3.4 1.1 1.1-4.4 4.5-2.7-2.7 1.1-1.1Z"
+        />
+      </Svg>
+    );
+  }
   return (
     <Svg {...props}>
-      <rect x="6.5" y="3.5" width="11" height="17" rx="2.2" />
-      <path d="M9 3.5h6v2.4H9z" />
-      <path d="M9.2 11.2 11 13l3.4-3.4" />
-      <path d="M9.2 16.4 11 18.2l3.4-3.4" />
+      <rect x="6.2" y="5.2" width="11.6" height="14.4" rx="2.1" />
+      <path d="M9.2 5.2V4.2A1.2 1.2 0 0 1 10.4 3h3.2A1.2 1.2 0 0 1 14.8 4.2v1" />
+      <path d="M9 11.1 10.7 12.8 14.2 9.2" />
+      <path d="M9 16.2 10.7 17.9 14.2 14.3" />
     </Svg>
   );
 }
 
-export function IconScan(props: IconProps) {
+export function IconScan({ filled, ...props }: IconProps) {
+  if (filled) {
+    return (
+      <Svg filled {...props}>
+        <path d="M4 9.1V5.6A1.6 1.6 0 0 1 5.6 4H9.1v2.3H6.3V9.1H4Zm10.9-5.1h3.5A1.6 1.6 0 0 1 20 5.6v3.5h-2.3V6.3h-2.8V4ZM4 14.9h2.3v2.8h2.8V20H5.6A1.6 1.6 0 0 1 4 18.4v-3.5Zm13.7 0H20v3.5a1.6 1.6 0 0 1-1.6 1.6h-3.5v-2.3h2.8V14.9ZM8.3 8.3h3.1v3.1H8.3Zm4.3 0h3.1v3.1h-3.1ZM8.3 12.6h3.1v3.1H8.3Z" />
+      </Svg>
+    );
+  }
   return (
     <Svg {...props}>
-      <path d="M8 4.5H5.8A1.3 1.3 0 0 0 4.5 5.8V8" />
-      <path d="M16 4.5h2.2A1.3 1.3 0 0 1 19.5 5.8V8" />
-      <path d="M8 19.5H5.8A1.3 1.3 0 0 1 4.5 18.2V16" />
-      <path d="M16 19.5h2.2a1.3 1.3 0 0 0 1.3-1.3V16" />
-      <rect x="8.6" y="8.6" width="6.8" height="6.8" rx="1.4" />
+      <path d="M9 4H6.2A2.2 2.2 0 0 0 4 6.2V9" />
+      <path d="M15 4h2.8A2.2 2.2 0 0 1 20 6.2V9" />
+      <path d="M9 20H6.2A2.2 2.2 0 0 1 4 17.8V15" />
+      <path d="M15 20h2.8A2.2 2.2 0 0 0 20 17.8V15" />
+      <path d="M4.8 12h14.4" />
     </Svg>
   );
 }
 
-export function IconCow(props: IconProps) {
+export function IconCow({ filled, ...props }: IconProps) {
   return (
-    <Svg {...props}>
-      <path d="M8.2 8.8C6.2 6.6 4.8 7 4.2 5.6c1.9.15 3.3 1.2 4.3 2.9" />
-      <path d="M15.8 8.8c2-2.2 3.4-1.8 4-3.2-1.9.15-3.3 1.2-4.3 2.9" />
-      <path d="M7.6 11.4c.7-2.7 2.2-4.3 4.4-4.3s3.7 1.6 4.4 4.3c.4 1.5.5 2.7.3 3.9-.4 2.3-2.1 3.8-4.7 3.8s-4.3-1.5-4.7-3.8c-.2-1.2-.1-2.4.3-3.9Z" />
-      <ellipse cx="12" cy="15.5" rx="2.7" ry="1.7" />
-      <circle cx="10.15" cy="11.55" r="0.7" fill="currentColor" stroke="none" />
-      <circle cx="13.85" cy="11.55" r="0.7" fill="currentColor" stroke="none" />
+    <Svg {...props} filled={false} strokeWidth={filled ? 2.15 : 1.85}>
+      <path d="M8.2 8.6C6.2 6.2 4.8 6.4 4.2 5c1.9.2 3.3 1.3 4.3 3.1" />
+      <path d="M15.8 8.6c2-2.4 3.4-2.2 4-3.6-1.9.2-3.3 1.3-4.3 3.1" />
+      <path
+        d="M7.5 11.2c.7-2.6 2.2-4.1 4.5-4.1s3.8 1.5 4.5 4.1c.4 1.5.4 2.8.1 4-.5 2.2-2.2 3.7-4.6 3.7s-4.1-1.5-4.6-3.7c-.3-1.2-.3-2.5.1-4Z"
+        fill={filled ? "currentColor" : "none"}
+      />
+      <path
+        d="M9.7 15.4h4.6c.4 0 .7.4.6.8-.3 1.2-1.4 2-2.9 2s-2.6-.8-2.9-2c-.1-.4.2-.8.6-.8Z"
+        fill={filled ? "#fffdf7" : "none"}
+      />
+      <circle cx="10.15" cy="11.45" r="0.75" fill={filled ? "#fffdf7" : "currentColor"} stroke="none" />
+      <circle cx="13.85" cy="11.45" r="0.75" fill={filled ? "#fffdf7" : "currentColor"} stroke="none" />
     </Svg>
   );
 }
 
-export function IconAlert(props: IconProps) {
+export function IconAlert({ filled, ...props }: IconProps) {
+  if (filled) {
+    return (
+      <Svg filled {...props}>
+        <path
+          fillRule="evenodd"
+          d="M10.68 3.72a1.55 1.55 0 0 1 2.64 0l8.08 14.3A1.55 1.55 0 0 1 20.08 20.5H3.92a1.55 1.55 0 0 1-1.32-2.48l8.08-14.3ZM12 8.4a.9.9 0 0 0-.9.9v4.3a.9.9 0 0 0 1.8 0V9.3a.9.9 0 0 0-.9-.9Zm0 8.55a1.05 1.05 0 1 0 0-2.1 1.05 1.05 0 0 0 0 2.1Z"
+        />
+      </Svg>
+    );
+  }
   return (
     <Svg {...props}>
-      <circle cx="12" cy="12" r="8.2" />
-      <path d="M12 8.2v5" />
-      <circle cx="12" cy="16.2" r="0.7" fill="currentColor" stroke="none" />
+      <path d="M12 4.2 20.7 19.4a.9.9 0 0 1-.78 1.35H4.08a.9.9 0 0 1-.78-1.35L12 4.2Z" />
+      <path d="M12 10v4.2" />
+      <circle cx="12" cy="16.85" r="0.7" fill="currentColor" stroke="none" />
     </Svg>
   );
 }

@@ -83,7 +83,7 @@
     "sectionEmployeeTitlePin": "कर्मचारी लॉगिन",
     "sectionEmployeeTitlePhoneRequired": "फ़ोन जरूरी",
     "sectionEmployeeBlockedBody": "कर्मचारी साइन-इन सिरफ असली मोबाइल पर। डेस्कटॉप या ब्राउज़र डिवाइस मोड पर कोनी।",
-    "devBypassBanner": "DEV बायपास चालू — डेस्कटॉप पर कर्मचारी लॉगिन",
+    "devBypassBanner": "DEV बायपास चालू   डेस्कटॉप पर कर्मचारी लॉगिन",
     "emailLabel": "ईमेल",
     "emailPlaceholder": "ज्यूं admin@gowshala.local",
     "passwordLabel": "पासवर्ड",
@@ -292,14 +292,14 @@
       "emptyRecentHint": "मंजूर और नामंजूर चीज़ें यहाँ दिखती हैं।",
       "setupHeading": "खर्च सेटअप",
       "modeCustomOn": "कर्मचारी प्रीसेट चुन सकते हैं या अपनी राशि और विवरण भर सकते हैं।",
-      "modePresetOnly": "कर्मचारी केवल आपके प्रीसेट चुन सकते हैं — फ्री-फॉर्म खर्च नहीं।",
+      "modePresetOnly": "कर्मचारी केवल आपके प्रीसेट चुन सकते हैं   फ्री-फॉर्म खर्च नहीं।",
       "switchToPresetOnly": "केवल प्रीसेट पर लॉक करें",
       "switchToCustom": "कस्टम खर्च चलने दें",
       "categoriesHeading": "श्रेणियाँ",
       "presetsHeading": "खर्च विकल्प",
       "addCategory": "श्रेणी जोड़ें",
       "addPreset": "विकल्प जोड़ें",
-      "emptyPresets": "अभी कोई विकल्प नहीं — चारा बोरी, डीज़ल आदि जोड़ें।"
+      "emptyPresets": "अभी कोई विकल्प नहीं   चारा बोरी, डीज़ल आदि जोड़ें।"
     },
     "audit": {
       "eyebrow": "फार्म",
@@ -481,7 +481,7 @@
       "roleEmployee": "कर्मचारी फ़ोन ऐप",
       "roleSupervisor": "सुपरवाइज़र काम देखें",
       "submitAddEmployee": "व्यक्ति जोड़ें",
-      "phoneHint": "साइन इन के लिए इस नंबर पर 6 अंकों का OTP मिलेगा।"
+      "phoneHint": "जरूरी कोनी। कर्मचारी इ 10 अंक रो मोबाइल ने आपरो PIN सूं भी साइन इन कर सकै।"
     },
     "tasks": {
       "categoryNameLabel": "काम के प्रकार का नाम",
@@ -537,7 +537,7 @@
       "presetLabel": "खर्च विकल्प",
       "presetPlaceholder": "विकल्प चुनें…",
       "presetOptionalLabel": "प्रीसेट इस्तेमाल करें (वैकल्पिक)",
-      "presetCustomOption": "कस्टम — खुद भरें",
+      "presetCustomOption": "कस्टम   खुद भरें",
       "presetNamePlaceholder": "जैसे चारा 2 बोरी",
       "amountLabel": "राशि (₹)",
       "amountOptionalLabel": "राशि (₹, वैकल्पिक)",
@@ -613,7 +613,7 @@
       "pinDigits": "PIN 4–6 अंकों का होना चाहिए।",
       "failedCreateEmployee": "कर्मचारी नहीं बना",
       "failedUpdatePin": "PIN अपडेट नहीं हुआ",
-      "phoneRequired": "10 अंकों का भारतीय मोबाइल लिखें। कर्मचारी OTP से साइन इन करते हैं।",
+      "phoneRequired": "10 अंक रो भारतीय मोबाइल लिखो, या खाली छोड़ ने कर्मचारी कोड इस्तेमाल करो।",
       "phoneTaken": "यह मोबाइल नंबर फार्म पर पहले से है।"
     },
     "location": {
@@ -693,7 +693,7 @@
       "expenseNotFound": "खर्च नहीं मिला।",
       "requestNotFound": "अनुरोध नहीं मिला।",
       "alreadyDecided": "इस पर पहले ही फ़ैसला हो चुका है।",
-      "customExpensesDisabled": "कस्टम खर्च बंद है — प्रीसेट चुनें।",
+      "customExpensesDisabled": "कस्टम खर्च बंद है   प्रीसेट चुनें।",
       "noPresets": "अभी कोई खर्च विकल्प नहीं। एडमिन से जोड़ने को कहें।",
       "failedCreateExpense": "खर्च जमा नहीं हो सका।",
       "failedCreateRequest": "अनुरोध जमा नहीं हो सका।",
@@ -797,7 +797,7 @@
       "all": "सगळी",
       "logMilk": "दूध लिखो",
       "history": "इतिहास",
-      "milkTrend": "दूध — पाछला 7 दिन",
+      "milkTrend": "दूध   पाछला 7 दिन",
       "todaysMilk": "आज रो दूध",
       "avg": "औसत",
       "health": "तबियत ने इलाज",
@@ -887,7 +887,7 @@
     "inboxHint": "खेत रा लोगां री रिपोर्ट।",
     "login": {
       "title": "राम-राम",
-      "sub": "आपरो मोबाइल नंबर लिखो",
+      "sub": "थारो मोबाइल नंबर या कर्मचारी कोड, पाछै PIN लिखो।",
       "mobile": "मोबाइल नंबर",
       "sendOtp": "कोड भेजो",
       "sending": "कोड भेज रिया…",
@@ -899,7 +899,10 @@
       "changeNumber": "दूजो नंबर लिखो",
       "pickLang": "आपरी भाषा चुणो",
       "wrongPhone": "10 अंक रो मोबाइल नंबर या कर्मचारी कोड लिखो।",
-      "management": "मैनेजमेंट"
+      "management": "मैनेजमेंट",
+      "pin": "PIN",
+      "pinPlaceholder": "4–6 अंक रो PIN",
+      "submit": "लॉगिन"
     }
   },
   "owner": {
@@ -1129,7 +1132,7 @@
     "description": "{{farmDate}} का केवल-पढ़ने का दृश्य",
     "statHerd": "सक्रिय झुंड",
     "statMilk": "आज दूध",
-    "privacyNote": "मेहमान दृश्य में केवल झुंड संख्या और आज का दूध दिखता है — कर्मचारी, काम, सबूत या पैसे नहीं।",
+    "privacyNote": "मेहमान दृश्य में केवल झुंड संख्या और आज का दूध दिखता है   कर्मचारी, काम, सबूत या पैसे नहीं।",
     "backHome": "होम"
   },
   "finance": {

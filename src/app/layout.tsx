@@ -2,7 +2,10 @@ import type { CSSProperties, ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter, Mukta, Noto_Sans_Kannada } from "next/font/google";
 
-import { ThemeProvider, themeBootScript } from "@/components/theme/theme-provider";
+import {
+  ThemeProvider,
+  themeBootScript,
+} from "@/components/theme/theme-provider";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { LocaleProvider } from "@/i18n/locale-provider";
 import { getLocale } from "@/i18n/server";
@@ -36,7 +39,7 @@ const kannada = Noto_Sans_Kannada({
 });
 
 export const metadata: Metadata = {
-  title: "Gowshala — Your gaushala, every day",
+  title: "Gowshala - Your gaushala, every day",
   description: "Daily gaushala work, cow-wise records, every day.",
 };
 
@@ -47,7 +50,9 @@ export const viewport: Viewport = {
   themeColor: "#f6f0e4",
 };
 
-export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+export default async function RootLayout({
+  children,
+}: Readonly<{ children: ReactNode }>) {
   const locale = await getLocale();
   const dictionary = await getDictionary(locale);
 

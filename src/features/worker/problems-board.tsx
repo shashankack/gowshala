@@ -82,7 +82,7 @@ export function ProblemsBoard({
             {t("worker.problem.attachCow")}
           </label>
           <select id="problem-cow" name="cowId" className="h-12 w-full rounded-2xl border border-[#214b3a]/10 bg-white px-3" defaultValue="">
-            <option value="">—</option>
+            <option value=""> </option>
             {cows.map((cow) => (
               <option key={cow.id} value={cow.id}>
                 {cow.name} · {cow.tag ?? cow.internalCode}

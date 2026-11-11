@@ -16,58 +16,34 @@ function redirectForRoles(roles: string[]) {
 
 export function WorkerLogin({ showEmployee }: { showEmployee: boolean }) {
   const t = useT();
-  const [step, setStep] = useState<"phone" | "otp">("phone");
-  const [phone, setPhone] = useState("");
-  const [otp, setOtp] = useState("");
-  const [phoneMasked, setPhoneMasked] = useState("");
+  const [identifier, setIdentifier] = useState("");
+  const [pin, setPin] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [adminOpen, setAdminOpen] = useState(false);
   const [adminEmail, setAdminEmail] = useState("");
   const [adminPassword, setAdminPassword] = useState("");
 
-  function identifier() {
-    const digits = phone.replace(/\D/g, "");
-    return digits.length === 10 ? digits : phone.trim();
-  }
-
-  async function sendOtp() {
-    const id = identifier();
-    if (id.replace(/\D/g, "").length < 3) {
-      setError(t("worker.login.wrongPhone"));
-      return false;
-    }
-    setPending(true);
-    setError(null);
-    try {
-      const res = await fetch("/api/auth/otp", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ identifier: id }),
-      });
-      const data = (await res.json().catch(() => ({}))) as { error?: string; phoneMasked?: string };
-      if (!res.ok) {
-        setError(data.error || t("errors.auth.smsFailed"));
-        return false;
-      }
-      setPhoneMasked(data.phoneMasked || id);
-      setStep("otp");
-      setOtp("");
-      return true;
-    } catch {
-      setError(t("errors.auth.smsFailed"));
-      return false;
-    } finally {
-      setPending(false);
-    }
+  function resolvedIdentifier() {
+    const trimmed = identifier.trim();
+    const digits = trimmed.replace(/\D/g, "");
+    if (digits.length === 10) return digits;
+    if (digits.length === 12 && digits.startsWith("91")) return digits.slice(2);
+    return trimmed;
   }
 
   async function submitEmployee(event: FormEvent) {
     event.preventDefault();
-    if (step === "phone") {
-      await sendOtp();
+    const id = resolvedIdentifier();
+    if (id.length < 3) {
+      setError(t("worker.login.wrongPhone"));
       return;
     }
+    if (!/^\d{4,6}$/.test(pin)) {
+      setError(t("errors.auth.invalidEmployeePinInput"));
+      return;
+    }
+
     setPending(true);
     setError(null);
     try {
@@ -75,12 +51,16 @@ export function WorkerLogin({ showEmployee }: { showEmployee: boolean }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          mode: "otp",
-          identifier: identifier(),
-          otp,
+          mode: "employee",
+          identifier: id,
+          pin,
         }),
       });
-      const data = (await res.json().catch(() => ({}))) as { error?: string; roles?: string[]; redirectTo?: string };
+      const data = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        roles?: string[];
+        redirectTo?: string;
+      };
       if (!res.ok) {
         setError(data.error || t("errors.auth.loginFailed"));
         return;
@@ -107,7 +87,11 @@ export function WorkerLogin({ showEmployee }: { showEmployee: boolean }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ mode: "admin", email: adminEmail, password: adminPassword }),
       });
-      const data = (await res.json().catch(() => ({}))) as { error?: string; roles?: string[]; redirectTo?: string };
+      const data = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        roles?: string[];
+        redirectTo?: string;
+      };
       if (!res.ok) {
         setError(data.error || t("errors.auth.loginFailed"));
         return;
@@ -145,85 +129,54 @@ export function WorkerLogin({ showEmployee }: { showEmployee: boolean }) {
 
           <div>
             <h1 className="font-display text-[1.75rem] font-semibold leading-tight text-[#214b3a]">
-              {step === "otp" ? t("worker.login.otpTitle") : t("worker.login.title")}
+              {t("worker.login.title")}
             </h1>
-            <p className="mt-1.5 text-[#5c675c]">
-              {step === "otp" ? t("worker.login.otpSub", { phone: phoneMasked }) : t("worker.login.sub")}
-            </p>
+            <p className="mt-1.5 text-[#5c675c]">{t("worker.login.sub")}</p>
           </div>
 
           {showEmployee ? (
             <form onSubmit={submitEmployee} className="space-y-3">
-              {step === "phone" ? (
-                <>
-                  <label className="sr-only" htmlFor="mobile">
-                    {t("worker.login.mobile")}
-                  </label>
-                  <div className="flex overflow-hidden rounded-2xl bg-[#fffdf7] ring-1 ring-[#214b3a]/10">
-                    <span className="grid place-items-center border-r border-[#214b3a]/10 px-3 text-sm text-[#5c675c]">
-                      +91
-                    </span>
-                    <input
-                      id="mobile"
-                      inputMode="numeric"
-                      autoComplete="username"
-                      placeholder="98765 43210"
-                      value={phone}
-                      onChange={(event) => setPhone(event.target.value)}
-                      className="h-12 w-full bg-transparent px-3 outline-none"
-                    />
-                  </div>
-                  <button
-                    type="submit"
-                    disabled={pending}
-                    className="h-12 w-full rounded-full bg-[#214b3a] font-semibold text-[#fffdf7]"
-                  >
-                    {pending ? t("worker.login.sending") : t("worker.login.sendOtp")}
-                  </button>
-                </>
-              ) : (
-                <>
-                  <input
-                    inputMode="numeric"
-                    autoComplete="one-time-code"
-                    pattern="\d{6}"
-                    minLength={6}
-                    maxLength={6}
-                    required
-                    value={otp}
-                    onChange={(event) => setOtp(event.target.value.replace(/\D/g, "").slice(0, 6))}
-                    className="h-12 w-full rounded-2xl bg-[#fffdf7] px-3 tracking-[0.3em] outline-none ring-1 ring-[#214b3a]/10"
-                  />
-                  <button
-                    type="submit"
-                    disabled={pending}
-                    className="h-12 w-full rounded-full bg-[#214b3a] font-semibold text-[#fffdf7]"
-                  >
-                    {pending ? t("common.signingIn") : t("worker.login.verify")}
-                  </button>
-                  <div className="flex justify-between gap-3 text-sm">
-                    <button
-                      type="button"
-                      disabled={pending}
-                      className="font-semibold text-[#214b3a]"
-                      onClick={() => void sendOtp()}
-                    >
-                      {t("worker.login.resend")}
-                    </button>
-                    <button
-                      type="button"
-                      className="text-[#5c675c]"
-                      onClick={() => {
-                        setStep("phone");
-                        setOtp("");
-                        setError(null);
-                      }}
-                    >
-                      {t("worker.login.changeNumber")}
-                    </button>
-                  </div>
-                </>
-              )}
+              <label className="sr-only" htmlFor="worker-id">
+                {t("worker.login.mobile")}
+              </label>
+              <div className="flex overflow-hidden rounded-2xl bg-[#fffdf7] ring-1 ring-[#214b3a]/10">
+                <span className="grid place-items-center border-r border-[#214b3a]/10 px-3 text-sm text-[#5c675c]">
+                  +91
+                </span>
+                <input
+                  id="worker-id"
+                  autoComplete="username"
+                  inputMode="tel"
+                  placeholder={t("login.identifierPlaceholder")}
+                  value={identifier}
+                  onChange={(event) => setIdentifier(event.target.value)}
+                  className="h-12 w-full bg-transparent px-3 outline-none"
+                />
+              </div>
+              <label className="sr-only" htmlFor="worker-pin">
+                {t("worker.login.pin")}
+              </label>
+              <input
+                id="worker-pin"
+                type="password"
+                inputMode="numeric"
+                autoComplete="current-password"
+                pattern="\d{4,6}"
+                minLength={4}
+                maxLength={6}
+                required
+                placeholder={t("worker.login.pinPlaceholder")}
+                value={pin}
+                onChange={(event) => setPin(event.target.value.replace(/\D/g, "").slice(0, 6))}
+                className="h-12 w-full rounded-2xl bg-[#fffdf7] px-3 tracking-[0.2em] outline-none ring-1 ring-[#214b3a]/10"
+              />
+              <button
+                type="submit"
+                disabled={pending}
+                className="h-12 w-full rounded-full bg-[#214b3a] font-semibold text-[#fffdf7]"
+              >
+                {pending ? t("common.signingIn") : t("worker.login.submit")}
+              </button>
             </form>
           ) : (
             <p className="text-sm text-[#5c675c]">{t("login.sectionEmployeeBlockedBody")}</p>

@@ -7,17 +7,9 @@ SESSION_SECRET=replace-with-a-long-random-string
 # Keep false (or unset) for real farm use / production.
 EMPLOYEE_UI_DEV_BYPASS=true
 
-# SMS OTP via textbee.dev (your Android phone sends the SMS).
-# Dashboard: https://app.textbee.dev/
-# Local `vinext dev` logs the code in the terminal and does not send SMS.
-# Production (wrangler deploy) sends the real SMS when TEXTBEE_API_KEY is set.
-TEXTBEE_API_KEY=
-# Optional: pin sends to one registered phone.
-# TEXTBEE_DEVICE_ID=
-
 # Local demo accounts (pnpm db:seed:local → scripts/seed-users.sql):
 #   Admin: admin@gowshala.local / Admin123!
-#   Worker: 9876543210 (OTP to that number)
+#   Worker: 9876543210 or EMP001 / PIN 123456
 #
 # Production admin:
 #   pnpm db:seed:foundation:remote

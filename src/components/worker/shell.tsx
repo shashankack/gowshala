@@ -2,7 +2,17 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { IconAlert, IconBack, IconCow, IconHome, IconPerson, IconScan, IconTasks } from "@/components/icons";
+import {
+  IconAlert,
+  IconBack,
+  IconCow,
+  IconHome,
+  IconPerson,
+  IconScan,
+  IconTasks,
+  type IconProps,
+} from "@/components/icons";
+import type { ComponentType } from "react";
 import { GowshalaMark } from "@/components/worker/mark";
 import { useT } from "@/i18n/locale-provider";
 import { cn } from "@/lib/utils";
@@ -60,22 +70,32 @@ export function WorkerNav() {
     <nav className="relative z-40 shrink-0 overflow-visible border-t border-[#214b3a]/10 bg-[#f7f3ea] print:hidden">
       <div className="grid grid-cols-5 items-end px-2 pb-[max(0.4rem,env(safe-area-inset-bottom))] pt-1">
         {NAV.slice(0, 2).map((item) => (
-          <NavLink key={item.href} href={item.href} label={t(item.key)} active={item.match(pathname)}>
-            <item.icon className="size-5" />
-          </NavLink>
+          <NavLink
+            key={item.href}
+            href={item.href}
+            label={t(item.key)}
+            active={item.match(pathname)}
+            icon={item.icon}
+          />
         ))}
         <Link href="/employee/scan" className="-mt-7 flex flex-col items-center gap-1 text-[#214b3a]" aria-label={t("worker.nav.scan")}>
           <span className="grid size-16 place-items-center rounded-full bg-[#214b3a] text-[#fffdf7] shadow-[0_8px_20px_rgba(33,75,58,0.35)] ring-4 ring-[#f6f0e4]">
-            <IconScan className="size-7" />
+            <IconScan className="size-7" strokeWidth={2.15} />
           </span>
           <span className="mt-0.5 text-xs font-semibold">{t("worker.nav.scan")}</span>
         </Link>
-        <NavLink href="/employee/cows" label={t("worker.nav.cows")} active={pathname.startsWith("/employee/cows")}>
-          <IconCow className="size-5" />
-        </NavLink>
-        <NavLink href="/employee/problems" label={t("worker.nav.problems")} active={pathname.startsWith("/employee/problems")}>
-          <IconAlert className="size-5" />
-        </NavLink>
+        <NavLink
+          href="/employee/cows"
+          label={t("worker.nav.cows")}
+          active={pathname.startsWith("/employee/cows")}
+          icon={IconCow}
+        />
+        <NavLink
+          href="/employee/problems"
+          label={t("worker.nav.problems")}
+          active={pathname.startsWith("/employee/problems")}
+          icon={IconAlert}
+        />
       </div>
     </nav>
   );
@@ -85,12 +105,12 @@ function NavLink({
   href,
   label,
   active,
-  children,
+  icon: Icon,
 }: {
   href: string;
   label: string;
   active: boolean;
-  children: React.ReactNode;
+  icon: ComponentType<IconProps>;
 }) {
   return (
     <Link
@@ -100,7 +120,7 @@ function NavLink({
         active ? "text-[#214b3a]" : "text-[#7c8775]",
       )}
     >
-      {children}
+      <Icon className="size-6" filled={active} strokeWidth={active ? 2.1 : 1.85} />
       {label}
     </Link>
   );

@@ -1,7 +1,6 @@
 import { z } from "zod";
 
-import { loginWithEmailPassword } from "@/server/auth/login";
-import { verifyLoginOtp } from "@/server/auth/otp";
+import { loginWithEmailPassword, loginWithEmployeePin } from "@/server/auth/login";
 import { getTranslator } from "@/i18n/server";
 import { getUserRoles } from "@/server/permissions/check";
 
@@ -12,9 +11,9 @@ const bodySchema = z.discriminatedUnion("mode", [
     password: z.string().min(8),
   }),
   z.object({
-    mode: z.literal("otp"),
-    identifier: z.string().min(3),
-    otp: z.string().regex(/^\d{6}$/),
+    mode: z.literal("employee"),
+    identifier: z.string().min(1),
+    pin: z.string().regex(/^\d{4,6}$/),
   }),
 ]);
 
@@ -37,7 +36,7 @@ export async function POST(request: Request) {
     const result =
       parsed.data.mode === "admin"
         ? await loginWithEmailPassword(parsed.data.email, parsed.data.password)
-        : await verifyLoginOtp(parsed.data.identifier, parsed.data.otp);
+        : await loginWithEmployeePin(parsed.data.identifier, parsed.data.pin);
 
     const roles = await getUserRoles(result.userId);
     let redirectTo = "/employee/today";

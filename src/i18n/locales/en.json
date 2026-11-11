@@ -537,7 +537,7 @@
       "fullNamePlaceholder": "e.g. Ramesh Kumar",
       "phoneOptionalLabel": "Mobile number",
       "phonePlaceholder": "e.g. 9876543210",
-      "phoneHint": "They’ll get a 6-digit OTP on this number to sign in.",
+      "phoneHint": "Optional. Workers can also sign in with this 10-digit mobile number and their PIN.",
       "teamOptionalLabel": "Team (optional)",
       "teamPlaceholder": "e.g. Morning milking",
       "pinLabel": "Login PIN (optional)",
@@ -674,7 +674,7 @@
     },
     "employee": {
       "codeNamePinRequired": "Fill staff code, name, and a 10-digit mobile number.",
-      "phoneRequired": "Add a 10-digit Indian mobile number. Workers sign in with OTP.",
+      "phoneRequired": "Add a 10-digit Indian mobile number, or leave blank and use the employee code.",
       "phoneTaken": "That mobile number is already on the farm.",
       "pinDigits": "PIN must be 4–6 digits.",
       "failedCreateEmployee": "Failed to create employee",
@@ -861,7 +861,7 @@
       "all": "All",
       "logMilk": "Log milk",
       "history": "History",
-      "milkTrend": "Milk — last 7 days",
+      "milkTrend": "Milk   last 7 days",
       "todaysMilk": "Today’s milk",
       "avg": "average",
       "health": "Health & medical",
@@ -951,7 +951,7 @@
     "inboxHint": "Reports from the people on the farm.",
     "login": {
       "title": "Welcome",
-      "sub": "Enter your mobile number",
+      "sub": "Enter your mobile number or employee code, then your PIN.",
       "mobile": "Mobile number",
       "sendOtp": "Send code",
       "sending": "Sending code…",
@@ -963,7 +963,10 @@
       "changeNumber": "Use a different number",
       "pickLang": "Choose your language",
       "wrongPhone": "Enter a 10-digit mobile number, or your employee code.",
-      "management": "Management"
+      "management": "Management",
+      "pin": "PIN",
+      "pinPlaceholder": "4–6 digit PIN",
+      "submit": "Login"
     }
   },
   "owner": {
