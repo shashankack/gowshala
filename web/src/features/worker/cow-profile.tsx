@@ -124,7 +124,7 @@ export function CowProfileView({
                 {record.note ? <p className="mt-1 text-sm text-foreground/80">{record.note}</p> : null}
                 {record.photoKey ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={`/api/media?key=${encodeURIComponent(record.photoKey)}`} alt="" className="mt-2 h-24 w-full rounded-xl object-cover" />
+                  <img src={`/api/v1/media?key=${encodeURIComponent(record.photoKey)}`} alt="" className="mt-2 h-24 w-full rounded-xl object-cover" />
                 ) : null}
                 {record.status === "OPEN" ? (
                   <form action={resolveMedicalAction} className="mt-2">

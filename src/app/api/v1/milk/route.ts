@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { MILK_SHIFTS } from "@/lib/constants/milk";
 import { farmDateKey } from "@/lib/formatting/farm-time";
 import { jsonError, jsonOk, readJson } from "@/server/api/http";
 import { requirePermission } from "@/server/permissions/check";
@@ -62,7 +63,7 @@ export async function POST(request: Request) {
         const user = await requirePermission("milk.create");
         const parsed = z
           .object({
-            shift: z.string().optional(),
+            shift: z.enum(MILK_SHIFTS).optional(),
             farmDate: z.string().optional(),
             notes: z.string().optional(),
           })

@@ -46,6 +46,15 @@ export function weekdayOfFarmDate(dateKey: string) {
   return new Date(Date.UTC(y!, m! - 1, d!)).getUTCDay();
 }
 
+export function farmDayLabel(dateKey: string) {
+  return new Date(`${dateKey}T12:00:00+05:30`).toLocaleDateString("en-IN", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    timeZone: "Asia/Kolkata",
+  });
+}
+
 export function daysBetweenFarmDates(startKey: string, endKey: string) {
   const [ys, ms, ds] = startKey.split("-").map(Number);
   const [ye, me, de] = endKey.split("-").map(Number);

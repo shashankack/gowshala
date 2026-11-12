@@ -9,7 +9,6 @@ interface __BaseEnv_CloudflareEnv {
 	ASSETS: Fetcher;
 	FARM_TIMEZONE: "Asia/Kolkata";
 	SESSION_SECRET: string;
-	EMPLOYEE_UI_DEV_BYPASS: string;
 }
 declare namespace Cloudflare {
 	interface Env extends __BaseEnv_CloudflareEnv {}
@@ -19,7 +18,7 @@ type StringifyValues<EnvType extends Record<string, unknown>> = {
 	[Binding in keyof EnvType]: EnvType[Binding] extends string ? EnvType[Binding] : string;
 };
 declare namespace NodeJS {
-	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, "FARM_TIMEZONE" | "SESSION_SECRET" | "EMPLOYEE_UI_DEV_BYPASS">> {}
+	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, "FARM_TIMEZONE" | "SESSION_SECRET">> {}
 }
 
 // Begin runtime types

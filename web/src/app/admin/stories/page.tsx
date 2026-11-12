@@ -49,7 +49,7 @@ export default async function StoriesPage() {
                         className="mt-3 aspect-video w-full rounded-xl bg-black object-cover"
                         controls
                         playsInline
-                        src={`/api/proofs/${story.proofId}/media`}
+                        src={`/api/v1/proofs/${story.proofId}/media`}
                       />
                     </div>
                   </Card>

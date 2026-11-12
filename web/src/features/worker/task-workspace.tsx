@@ -36,7 +36,7 @@ export function TaskWorkspace({ task, error }: { task: WorkerTask; error?: strin
     await ensureTaskStartedAction(task.id);
     const existing = phase === "BEFORE" ? beforeId : afterId;
     if (existing) {
-      await fetch("/api/proofs/retake", {
+      await fetch("/api/v1/proofs/retake", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ taskId: task.id, phase }),

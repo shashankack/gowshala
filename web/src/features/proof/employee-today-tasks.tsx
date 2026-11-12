@@ -197,7 +197,7 @@ function CompletedTaskRow({ task }: { task: EmployeeTodayTask }) {
                 controls
                 playsInline
                 className="aspect-[3/4] w-full rounded-lg bg-black object-contain"
-                src={`/api/proofs/${task.confirmedProofId}/media`}
+                src={`/api/v1/proofs/${task.confirmedProofId}/media`}
               />
             </div>
           ) : (

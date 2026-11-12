@@ -47,7 +47,7 @@ export default async function OwnerProblemPage({ params }: { params: Promise<{ i
             {problem.note ? <p className="text-sm leading-relaxed text-foreground">{problem.note}</p> : null}
             {problem.photoKey ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img alt="" src={`/api/media?key=${encodeURIComponent(problem.photoKey)}`} className="h-48 w-full rounded-2xl object-cover" />
+              <img alt="" src={`/api/v1/media?key=${encodeURIComponent(problem.photoKey)}`} className="h-48 w-full rounded-2xl object-cover" />
             ) : null}
             {problem.status === "OPEN" ? (
               <form action={resolveProblemAction}>

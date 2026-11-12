@@ -7,11 +7,15 @@ import { useT } from "@/i18n/locale-provider";
 
 type Phase = "idle" | "ready" | "recording" | "uploading" | "done" | "error";
 
-async function readErrorMessage(res: Response, fallback: string) {
+function shownError(message: string, t: (key: string) => string) {
+  return message.startsWith("errors.") ? t(message) : message;
+}
+
+async function readErrorMessage(res: Response, fallback: string, t: (key: string) => string) {
   const text = await res.text();
   try {
     const data = JSON.parse(text) as { error?: string };
-    if (data.error) return data.error;
+    if (data.error) return shownError(data.error, t);
   } catch {
     /* plain-text body (e.g. Cloudflare 413) */
   }
@@ -86,13 +90,13 @@ export function LiveProofRecorder({
   }, [phase]);
 
   async function ensureSession() {
-    const res = await fetch("/api/proofs/session", {
+    const res = await fetch("/api/v1/proofs/session", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ taskId, phase: proofPhase }),
     });
     if (!res.ok) {
-      throw new Error(await readErrorMessage(res, t("errors.proof.failedSession")));
+      throw new Error(await readErrorMessage(res, t("errors.proof.failedSession"), t));
     }
     const data = (await res.json()) as {
       ok?: boolean;
@@ -101,7 +105,7 @@ export function LiveProofRecorder({
       error?: string;
     };
     if (!data.proofId) {
-      throw new Error(data.error || t("errors.proof.failedSession"));
+      throw new Error(data.error ? shownError(data.error, t) : t("errors.proof.failedSession"));
     }
     if (data.alreadyConfirmed) {
       setPhase("done");
@@ -234,13 +238,13 @@ export function LiveProofRecorder({
     if (!id) return;
 
     try {
-      const initRes = await fetch(`/api/proofs/${id}/upload/init`, {
+      const initRes = await fetch(`/api/v1/proofs/${id}/upload/init`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ mimeType }),
       });
       if (!initRes.ok) {
-        throw new Error(await readErrorMessage(initRes, t("errors.proof.failedUpload")));
+        throw new Error(await readErrorMessage(initRes, t("errors.proof.failedUpload"), t));
       }
       const init = (await initRes.json()) as {
         alreadyConfirmed?: boolean;
@@ -266,7 +270,7 @@ export function LiveProofRecorder({
       for (let offset = 0; offset < blob.size; offset += partSize, partNumber += 1) {
         const chunk = blob.slice(offset, offset + partSize);
         const partRes = await fetch(
-          `/api/proofs/${id}/upload/part?uploadId=${encodeURIComponent(init.uploadId)}&key=${encodeURIComponent(init.key)}&partNumber=${partNumber}`,
+          `/api/v1/proofs/${id}/upload/part?uploadId=${encodeURIComponent(init.uploadId)}&key=${encodeURIComponent(init.key)}&partNumber=${partNumber}`,
           {
             method: "PUT",
             headers: { "Content-Type": "application/octet-stream" },
@@ -274,7 +278,7 @@ export function LiveProofRecorder({
           },
         );
         if (!partRes.ok) {
-          throw new Error(await readErrorMessage(partRes, t("errors.proof.failedUpload")));
+          throw new Error(await readErrorMessage(partRes, t("errors.proof.failedUpload"), t));
         }
         const partData = (await partRes.json()) as { etag?: string; alreadyConfirmed?: boolean };
         if (partData.alreadyConfirmed) {
@@ -288,7 +292,7 @@ export function LiveProofRecorder({
         parts.push({ partNumber, etag: partData.etag });
       }
 
-      const completeRes = await fetch(`/api/proofs/${id}/upload/complete`, {
+      const completeRes = await fetch(`/api/v1/proofs/${id}/upload/complete`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -302,11 +306,11 @@ export function LiveProofRecorder({
         }),
       });
       if (!completeRes.ok) {
-        throw new Error(await readErrorMessage(completeRes, t("errors.proof.failedUpload")));
+        throw new Error(await readErrorMessage(completeRes, t("errors.proof.failedUpload"), t));
       }
       const data = (await completeRes.json()) as { ok?: boolean; error?: string };
       if (!data.ok) {
-        throw new Error(data.error || t("errors.proof.failedUpload"));
+        throw new Error(data.error ? shownError(data.error, t) : t("errors.proof.failedUpload"));
       }
 
       streamRef.current?.getTracks().forEach((track) => track.stop());

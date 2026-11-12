@@ -22,7 +22,7 @@ export function ProofWatchButton({ proofId }: { proofId: string }) {
           playsInline
           autoPlay
           className="aspect-video w-full rounded-lg bg-black object-contain"
-          src={`/api/proofs/${proofId}/media`}
+          src={`/api/v1/proofs/${proofId}/media`}
         />
       </Modal>
     </>

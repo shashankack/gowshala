@@ -218,32 +218,6 @@ h3,
   animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
 }
 
-@keyframes login-hero-drift {
-  from {
-    transform: scale(1.08) translate3d(0, 0, 0);
-  }
-  to {
-    transform: scale(1) translate3d(0, 0, 0);
-  }
-}
-
-.login-hero-media {
-  animation: login-hero-drift 18s ease-out both;
-}
-
-@keyframes login-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.login-fade {
-  animation: login-fade 0.9s ease both;
-}
-
 .glass-panel {
   background: linear-gradient(160deg, hsl(var(--glass-from)), hsl(var(--glass-to)));
   border: 1px solid hsl(var(--glass-border));
@@ -426,8 +400,6 @@ select.field-control option:disabled {
   .animate-rise,
   .animate-rise-delay-1,
   .animate-rise-delay-2,
-  .login-hero-media,
-  .login-fade,
   .stat-tile {
     animation: none !important;
     transition: none !important;

@@ -126,7 +126,7 @@ export function ProblemsBoard({
             {problem.note ? <p className="mt-1 text-sm">{problem.note}</p> : null}
             {problem.photoKey ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img alt="" src={`/api/media?key=${encodeURIComponent(problem.photoKey)}`} className="mt-2 h-28 w-full rounded-xl object-cover" />
+              <img alt="" src={`/api/v1/media?key=${encodeURIComponent(problem.photoKey)}`} className="mt-2 h-28 w-full rounded-xl object-cover" />
             ) : null}
             <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               {problem.status === "OPEN" ? t("worker.cow.pending") : t("worker.problem.resolved")}

@@ -20,7 +20,7 @@ import {
 import { cowMedicalRecords, problems } from "@/db/schema/operations";
 import { DEFAULT_FARM_ID } from "@/lib/constants/farm";
 import type { TaskScope } from "@/lib/constants/tasks";
-import { farmDateKey, farmLocalToUtc, listFarmDateKeys } from "@/lib/formatting/farm-time";
+import { farmDateKey, farmDayLabel, farmLocalToUtc, listFarmDateKeys } from "@/lib/formatting/farm-time";
 import { writeAuditLog } from "@/server/audit/service";
 import { getFinanceSummary } from "@/server/finance/service";
 import { getFarmMilkDaySummary } from "@/server/milk/service";
@@ -30,7 +30,6 @@ import {
   listFarmOpsBoard,
   type FarmOpsTask,
 } from "@/server/tasks/service";
-import { farmDayLabel } from "@/features/worker/format";
 import { greetingKey, listHerd, listProblems } from "@/server/worker/service";
 
 const ASSIGN_CATEGORY: Record<string, string> = {

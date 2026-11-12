@@ -3,10 +3,6 @@
 
 SESSION_SECRET=replace-with-a-long-random-string
 
-# Set to true to build/test employee UI on desktop (bypasses phone-only gate).
-# Keep false (or unset) for real farm use / production.
-EMPLOYEE_UI_DEV_BYPASS=true
-
 # Local demo accounts (pnpm db:seed:local → scripts/seed-users.sql):
 #   Admin: admin@gowshala.local / Admin123!
 #   Worker: 9876543210 or EMP001 / PIN 123456

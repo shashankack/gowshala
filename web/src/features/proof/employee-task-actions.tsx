@@ -58,14 +58,16 @@ export function EmployeeTaskActions({
     if (retake) {
       setRetakeBusy(true);
       try {
-        const res = await fetch("/api/proofs/retake", {
+        const res = await fetch("/api/v1/proofs/retake", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ taskId }),
         });
         const data = (await res.json()) as { ok?: boolean; proofId?: string; error?: string };
         if (!res.ok || !data.ok) {
-          throw new Error(data.error || t("errors.proof.failedUpload"));
+          throw new Error(
+            data.error?.startsWith("errors.") ? t(data.error) : data.error || t("errors.proof.failedUpload"),
+          );
         }
         setProof({ confirmed: false, proofId: data.proofId ?? null });
         setRetakeKey((k) => k + 1);
@@ -171,7 +173,7 @@ export function EmployeeTaskActions({
             playsInline
             autoPlay
             className="aspect-[3/4] w-full rounded-lg bg-black object-contain"
-            src={`/api/proofs/${proofId}/media`}
+            src={`/api/v1/proofs/${proofId}/media`}
           />
         ) : null}
       </Modal>

@@ -129,7 +129,7 @@ function OpsTaskRow({
                 controls
                 playsInline
                 className="aspect-video w-full rounded-lg bg-black object-contain"
-                src={`/api/proofs/${task.proofId}/media`}
+                src={`/api/v1/proofs/${task.proofId}/media`}
               />
             </div>
           ) : task.proofType === "VIDEO" ? (
