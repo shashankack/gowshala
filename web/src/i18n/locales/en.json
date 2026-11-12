@@ -95,6 +95,8 @@
     "passwordLabel": "Password",
     "passwordPlaceholder": "At least 8 characters",
     "submitAdmin": "Login as Admin",
+    "tabWorker": "Worker",
+    "tabAdmin": "Admin",
     "identifierLabel": "Your code or phone",
     "identifierPlaceholder": "e.g. EMP001 or 9876543210",
     "pinLabel": "PIN",

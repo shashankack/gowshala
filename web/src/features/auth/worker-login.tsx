@@ -1,15 +1,15 @@
 "use client";
 
-import { useState } from "react";
-import type { FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 
 import { GowshalaMark } from "@/components/worker/mark";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Separator } from "@/components/ui/separator";
 import { StatusAlert } from "@/components/ui/status-alert";
+import { LocaleSwitcher } from "@/i18n/locale-switcher";
 import { useT } from "@/i18n/locale-provider";
+import { cn } from "@/lib/utils";
 
 function redirectForRoles(roles: string[]) {
   if (roles.includes("ADMIN") || roles.includes("SUPERVISOR")) {
@@ -21,11 +21,11 @@ function redirectForRoles(roles: string[]) {
 
 export function WorkerLogin({ showEmployee }: { showEmployee: boolean }) {
   const t = useT();
+  const [tab, setTab] = useState<"employee" | "admin">(showEmployee ? "employee" : "admin");
   const [identifier, setIdentifier] = useState("");
   const [pin, setPin] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
-  const [adminOpen, setAdminOpen] = useState(false);
   const [adminEmail, setAdminEmail] = useState("");
   const [adminPassword, setAdminPassword] = useState("");
 
@@ -35,6 +35,11 @@ export function WorkerLogin({ showEmployee }: { showEmployee: boolean }) {
     if (digits.length === 10) return digits;
     if (digits.length === 12 && digits.startsWith("91")) return digits.slice(2);
     return trimmed;
+  }
+
+  function switchTab(next: string) {
+    setTab(next === "admin" ? "admin" : "employee");
+    setError(null);
   }
 
   async function submitEmployee(event: FormEvent) {
@@ -55,11 +60,7 @@ export function WorkerLogin({ showEmployee }: { showEmployee: boolean }) {
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          mode: "employee",
-          identifier: id,
-          pin,
-        }),
+        body: JSON.stringify({ mode: "employee", identifier: id, pin }),
       });
       const data = (await res.json().catch(() => ({}))) as {
         error?: string;
@@ -113,135 +114,153 @@ export function WorkerLogin({ showEmployee }: { showEmployee: boolean }) {
     }
   }
 
+  const showDialCode = /^\d/.test(identifier.trim());
+  const heading = tab === "admin" ? t("login.sectionAdminTitle") : t("login.sectionEmployeeTitlePin");
+  const hint = tab === "admin" ? t("login.sectionAdminHint") : t("worker.login.sub");
+
   return (
-    <div className="min-h-dvh bg-background text-foreground md:grid md:grid-cols-2">
-      <div className="relative h-[42vw] min-h-48 max-h-72 overflow-hidden md:h-auto md:min-h-dvh md:max-h-none">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/brand/login-hero.jpg"
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover object-[50%_40%]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:via-transparent md:to-background/40" />
-        <div className="absolute bottom-4 left-5 right-5 hidden md:bottom-10 md:left-10 md:right-10 md:block">
-          <p className="font-display text-4xl font-semibold leading-tight tracking-tight text-primary-foreground drop-shadow-sm lg:text-5xl">
-            {t("home.heroLine1")}
-            <br />
-            {t("home.heroLine2")}
-          </p>
-        </div>
+    <div className="relative flex min-h-dvh bg-background">
+      <div className="absolute top-[max(1rem,env(safe-area-inset-top))] right-4 z-10 md:top-8 md:right-8">
+        <LocaleSwitcher size="sm" />
       </div>
 
-      <div className="flex min-h-0 flex-1 flex-col justify-center px-5 pb-10 pt-4 sm:px-8 md:px-12 lg:px-16 xl:px-20">
-        <div className="mx-auto w-full max-w-md md:mx-0 md:max-w-lg">
-          <div className="flex items-center gap-3">
-            <GowshalaMark className="size-10 md:size-12" />
-            <span className="font-display text-2xl font-semibold tracking-tight text-primary md:text-3xl">
-              {t("common.brand")}
-            </span>
-          </div>
+      <section className="hidden w-[min(26rem,38vw)] shrink-0 flex-col justify-center bg-[#214b3a] px-12 text-[#f7f2e8] md:flex lg:w-[30rem] lg:px-16">
+        <GowshalaMark className="size-14 ring-1 ring-white/20" />
+        <h1 className="mt-6 font-display text-3xl font-semibold tracking-tight">{t("common.brand")}</h1>
+        <p className="mt-3 max-w-[16rem] text-lg leading-snug text-[#f7f2e8]/88">{t("common.tagline")}</p>
+        <p className="mt-6 max-w-[16rem] text-sm leading-relaxed text-[#f7f2e8]/60">{t("login.intro")}</p>
+      </section>
 
-          <div className="mt-6 md:mt-8">
-            <h1 className="font-display text-3xl font-semibold leading-tight text-primary md:text-4xl">
-              {t("worker.login.title")}
-            </h1>
-            <p className="mt-2 text-base text-muted-foreground md:text-lg">{t("worker.login.sub")}</p>
-          </div>
-
-          {showEmployee ? (
-            <form onSubmit={submitEmployee} className="mt-6 space-y-4 md:mt-8">
-              <div className="space-y-2">
-                <Label htmlFor="worker-id">{t("worker.login.mobile")}</Label>
-                <div className="flex overflow-hidden rounded-xl bg-card ring-1 ring-border">
-                  <span className="grid place-items-center border-r border-border px-3 text-sm text-muted-foreground sm:px-4">
-                    +91
-                  </span>
-                  <Input
-                    id="worker-id"
-                    autoComplete="username"
-                    inputMode="tel"
-                    placeholder={t("login.identifierPlaceholder")}
-                    value={identifier}
-                    onChange={(event) => setIdentifier(event.target.value)}
-                    className="h-12 border-0 bg-transparent shadow-none focus-visible:ring-0 md:h-14"
-                  />
-                </div>
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="worker-pin">{t("worker.login.pin")}</Label>
-                <Input
-                  id="worker-pin"
-                  type="password"
-                  inputMode="numeric"
-                  autoComplete="current-password"
-                  pattern="\d{4,6}"
-                  minLength={4}
-                  maxLength={6}
-                  required
-                  placeholder={t("worker.login.pinPlaceholder")}
-                  value={pin}
-                  onChange={(event) => setPin(event.target.value.replace(/\D/g, "").slice(0, 6))}
-                  className="h-12 tracking-[0.2em] md:h-14"
-                />
-              </div>
-              <Button type="submit" size="lg" className="w-full" disabled={pending}>
-                {pending ? t("common.signingIn") : t("worker.login.submit")}
-              </Button>
-            </form>
-          ) : (
-            <p className="mt-6 text-sm text-muted-foreground">{t("login.sectionEmployeeBlockedBody")}</p>
-          )}
-
-          {error ? <StatusAlert tone="error" className="mt-3">{error}</StatusAlert> : null}
-
-          <div className="mt-8 space-y-4 md:mt-10">
-            <div className="flex items-center gap-3">
-              <Separator className="flex-1" />
-              <span className="text-xs uppercase tracking-[0.14em] text-muted-foreground">
-                {t("worker.login.management")}
-              </span>
-              <Separator className="flex-1" />
+      <main className="flex flex-1 items-start justify-center px-6 pt-24 pb-12 md:items-center md:py-16">
+        <div className="w-full max-w-[22.5rem]">
+          <div className="mb-8 flex items-center gap-3 md:hidden">
+            <GowshalaMark className="size-11" />
+            <div>
+              <p className="font-display text-xl font-semibold leading-none">{t("common.brand")}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{t("common.tagline")}</p>
             </div>
-            <Button
+          </div>
+
+          <h2 className="font-display text-[1.75rem] font-semibold tracking-tight text-foreground">{heading}</h2>
+          <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{hint}</p>
+
+          <div className="mt-7 grid h-11 grid-cols-2 rounded-xl bg-foreground/[0.06] p-1">
+            <button
               type="button"
-              variant="ghost"
-              className="w-full"
-              onClick={() => setAdminOpen((open) => !open)}
+              disabled={!showEmployee}
+              aria-pressed={tab === "employee"}
+              onClick={() => switchTab("employee")}
+              className={cn(
+                "rounded-lg text-sm font-semibold transition disabled:opacity-40",
+                tab === "employee" ? "bg-[#214b3a] text-[#f7f2e8]" : "text-foreground/60 hover:text-foreground",
+              )}
             >
-              {adminOpen ? t("common.cancel") : t("login.sectionAdminTitle")}
-            </Button>
-            {adminOpen ? (
-              <form onSubmit={submitAdmin} className="space-y-3 rounded-2xl border border-border bg-card p-4 md:p-5">
-                <div className="space-y-2">
-                  <Label htmlFor="admin-email">{t("login.emailLabel")}</Label>
+              {t("login.tabWorker")}
+            </button>
+            <button
+              type="button"
+              aria-pressed={tab === "admin"}
+              onClick={() => switchTab("admin")}
+              className={cn(
+                "rounded-lg text-sm font-semibold transition",
+                tab === "admin" ? "bg-[#214b3a] text-[#f7f2e8]" : "text-foreground/60 hover:text-foreground",
+              )}
+            >
+              {t("login.tabAdmin")}
+            </button>
+          </div>
+
+          {error ? (
+            <div className="mt-5">
+              <StatusAlert tone="error">{error}</StatusAlert>
+            </div>
+          ) : null}
+
+          <div className="mt-5">
+            {tab === "employee" ? (
+              showEmployee ? (
+                <form onSubmit={submitEmployee} className="space-y-4">
+                  <Field id="worker-id" label={t("worker.login.mobile")}>
+                    <div className="flex h-12 items-center rounded-xl border border-input bg-card px-3 transition focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50">
+                      {showDialCode ? (
+                        <span className="mr-2 shrink-0 text-sm text-muted-foreground">+91</span>
+                      ) : null}
+                      <input
+                        id="worker-id"
+                        autoComplete="username"
+                        inputMode="tel"
+                        placeholder={t("login.identifierPlaceholder")}
+                        value={identifier}
+                        onChange={(event) => setIdentifier(event.target.value)}
+                        className="h-full w-full bg-transparent text-base outline-none placeholder:text-muted-foreground"
+                      />
+                    </div>
+                  </Field>
+                  <Field id="worker-pin" label={t("worker.login.pin")}>
+                    <Input
+                      id="worker-pin"
+                      type="password"
+                      inputMode="numeric"
+                      autoComplete="current-password"
+                      pattern="\d{4,6}"
+                      minLength={4}
+                      maxLength={6}
+                      required
+                      placeholder={t("worker.login.pinPlaceholder")}
+                      value={pin}
+                      onChange={(event) => setPin(event.target.value.replace(/\D/g, "").slice(0, 6))}
+                      className="tracking-[0.22em]"
+                    />
+                  </Field>
+                  <Button type="submit" disabled={pending} className="h-11 w-full">
+                    {pending ? t("common.signingIn") : t("login.submitEmployee")}
+                  </Button>
+                </form>
+              ) : (
+                <p className="text-sm text-muted-foreground">{t("login.sectionEmployeeBlockedBody")}</p>
+              )
+            ) : (
+              <form onSubmit={submitAdmin} className="space-y-4">
+                <Field id="admin-email" label={t("login.emailLabel")}>
                   <Input
                     id="admin-email"
                     type="email"
                     required
+                    autoComplete="username"
                     value={adminEmail}
                     onChange={(event) => setAdminEmail(event.target.value)}
-                    placeholder={t("login.emailLabel")}
+                    placeholder={t("login.emailPlaceholder")}
                   />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="admin-password">{t("login.passwordLabel")}</Label>
+                </Field>
+                <Field id="admin-password" label={t("login.passwordLabel")}>
                   <Input
                     id="admin-password"
                     type="password"
                     required
+                    autoComplete="current-password"
+                    minLength={8}
                     value={adminPassword}
                     onChange={(event) => setAdminPassword(event.target.value)}
-                    placeholder={t("login.passwordLabel")}
+                    placeholder={t("login.passwordPlaceholder")}
                   />
-                </div>
-                <Button type="submit" className="w-full" disabled={pending}>
+                </Field>
+                <Button type="submit" disabled={pending} className="h-11 w-full">
                   {pending ? t("common.signingIn") : t("login.submitAdmin")}
                 </Button>
               </form>
-            ) : null}
+            )}
           </div>
         </div>
-      </div>
+      </main>
+    </div>
+  );
+}
+
+function Field({ id, label, children }: { id: string; label: string; children: ReactNode }) {
+  return (
+    <div className="space-y-1.5">
+      <Label htmlFor={id}>{label}</Label>
+      {children}
     </div>
   );
 }
