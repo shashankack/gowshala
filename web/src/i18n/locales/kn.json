@@ -1,4 +1,11 @@
 {
+  "calendar": {
+    "today": "ಇಂದು",
+    "prevDay": "ಹಿಂದಿನ ದಿನ",
+    "nextDay": "ಮುಂದಿನ ದಿನ",
+    "prevMonth": "ಹಿಂದಿನ ತಿಂಗಳು",
+    "nextMonth": "ಮುಂದಿನ ತಿಂಗಳು"
+  },
   "meta": {
     "title": "Gowshala",
     "description": "ಫಾರ್ಮ್ ಕಾರ್ಯ ನಿರ್ವಹಣೆ ವೇದಿಕೆ"
@@ -35,7 +42,8 @@
     "completed": "ಪೂರ್ಣ",
     "problems": "ಇನ್ನಷ್ಟು",
     "edit": "ಸಂಪಾದಿಸಿ",
-    "save": "ಉಳಿಸಿ"
+    "save": "ಉಳಿಸಿ",
+    "cancel": "ರದ್ದು"
   },
   "locale": {
     "en": "English",
@@ -193,9 +201,19 @@
       "title": "ಜನರು",
       "description": "ಸಿಬ್ಬಂದಿ ಸೇರಿಸಿ ಮತ್ತು ಯಾರು ಸೈನ್ ಇನ್ ಮಾಡಬಹುದೆಂದು ನಿಯಂತ್ರಿಸಿ.",
       "addEmployeeHeading": "ವ್ಯಕ್ತಿಯನ್ನು ಸೇರಿಸಿ",
+      "addHint": "ಮೊಬೈಲ್ ಅಥವಾ ಸಿಬ್ಬಂದಿ ಕೋಡ್ ಮತ್ತು PIN ನಿಂದ ಫೋನ್ ಆ್ಯಪ್‌ನಲ್ಲಿ ಸೈನ್ ಇನ್ ಆಗುತ್ತಾರೆ.",
+      "editHeading": "ವ್ಯಕ್ತಿಯನ್ನು ಸಂಪಾದಿಸಿ",
       "listHeading": "ಎಲ್ಲರೂ ({{count}})",
+      "activeSummary": "{{active}} ಸಕ್ರಿಯ · {{total}} ಜನ",
+      "searchPlaceholder": "ಹೆಸರು, ಕೋಡ್ ಅಥವಾ ಫೋನ್ ಹುಡುಕಿ",
+      "filterAll": "ಎಲ್ಲಾ",
+      "filterActive": "ಸಕ್ರಿಯ",
+      "filterInactive": "ನಿಷ್ಕ್ರಿಯ",
       "emptyTitle": "ಇನ್ನೂ ಸಿಬ್ಬಂದಿ ಇಲ್ಲ",
-      "emptyHint": "ಮೇಲೆ ಕೋಡ್ ಮತ್ತು PIN ಜೊತೆ ಯಾರನ್ನಾದರೂ ಸೇರಿಸಿ ಅವರು ಫೋನ್ ಆ್ಯಪ್‌ನಲ್ಲಿ ಸೈನ್ ಇನ್ ಮಾಡಬಹುದು."
+      "emptyHint": "ಸಿಬ್ಬಂದಿ ಕೋಡ್, ಮೊಬೈಲ್ ಮತ್ತು PIN ನೊಂದಿಗೆ ಯಾರನ್ನಾದರೂ ಸೇರಿಸಿ.",
+      "emptySearchTitle": "ಯಾರೂ ಸಿಗಲಿಲ್ಲ",
+      "emptySearchHint": "ಬೇರೆ ಹೆಸರು, ಕೋಡ್ ಅಥವಾ ಫೋನ್ ಪ್ರಯತ್ನಿಸಿ.",
+      "noDetails": "ಮೊಬೈಲ್ ಅಥವಾ ತಂಡ ಇಲ್ಲ"
     },
     "locations": {
       "eyebrow": "ಫಾರ್ಮ್",
@@ -288,6 +306,7 @@
       "emptyPendingExpensesHint": "ಸಿಬ್ಬಂದಿ ಸಲ್ಲಿಸಿದ ವೆಚ್ಚ ಇಲ್ಲಿ ಕಾಣುತ್ತದೆ.",
       "emptyPendingRequestsTitle": "ಬಾಕಿ ವಿನಂತಿಯಿಲ್ಲ",
       "emptyPendingRequestsHint": "ಸಿಬ್ಬಂದಿ ವಿನಂತಿಗಳು ಇಲ್ಲಿ ಕಾಣುತ್ತವೆ.",
+      "queueHeading": "ನಿರ್ಧಾರ ಬಾಕಿ ({{count}})",
       "recentHeading": "ಇತ್ತೀಚಿನ ನಿರ್ಧಾರಗಳು",
       "emptyRecentTitle": "ಇನ್ನೂ ನಿರ್ಧಾರವಿಲ್ಲ",
       "emptyRecentHint": "ಅನುಮೋದಿತ ಮತ್ತು ತಿರಸ್ಕೃತ ವಿಷಯಗಳು ಇಲ್ಲಿ ಕಾಣುತ್ತವೆ.",
@@ -327,6 +346,10 @@
       "milkToday": "ಇಂದು ಒಟ್ಟು (ಲೀ)",
       "milk7d": "7 ದಿನ ಒಟ್ಟು (ಲೀ)",
       "milkTrendHeading": "7 ದಿನ ಲೀಟರ್",
+      "milkTrend30": "30 ದಿನದ ಹಾಲು",
+      "taskMix": "ಕೆಲಸದ ಲೆಕ್ಕ",
+      "spendHeading": "ವಿಧದ ಪ್ರಕಾರ ಖರ್ಚು",
+      "spendDaily": "ದಿನದ ಅನುಮೋದಿತ ಖರ್ಚು",
       "financeHeading": "ಹಣಕಾಸು",
       "financePending": "ಬಾಕಿ ವಿಷಯಗಳು",
       "financeToday": "ಇಂದು ಅನುಮೋದಿತ",
@@ -472,17 +495,32 @@
       "staffCodePlaceholder": "e.g. EMP002",
       "fullNameLabel": "ಪೂರ್ಣ ಹೆಸರು",
       "fullNamePlaceholder": "e.g. Ramesh Kumar",
-      "phoneOptionalLabel": "ಫೋನ್ (ಐಚ್ಛಿಕ)",
+      "phoneOptionalLabel": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ",
       "phonePlaceholder": "e.g. 9876543210",
+      "phoneHint": "10 ಅಂಕಿ. ಈ ಸಂಖ್ಯೆ ಮತ್ತು PIN ನಿಂದ ಸೈನ್ ಇನ್ ಆಗುತ್ತಾರೆ.",
       "teamOptionalLabel": "ತಂಡ (ಐಚ್ಛಿಕ)",
       "teamPlaceholder": "e.g. Morning milking",
       "pinLabel": "ಲಾಗಿನ್ PIN",
+      "pinHint": "4–6 ಅಂಕಿ. ಕೋಡ್ ಅಥವಾ ಮೊಬೈಲ್ ಜೊತೆ.",
+      "pinEditLabel": "ಹೊಸ PIN",
+      "pinEditHint": "ಖಾಲಿ ಬಿಟ್ಟರೆ ಹಳೆಯ PIN ಉಳಿಯುತ್ತದೆ.",
       "pinPlaceholder": "e.g. 123456",
+      "codeHint": "ಮೊಬೈಲ್ ಬದಲು ಬರೆಯುವ ಚಿಕ್ಕ ಕೋಡ್.",
       "roleLabel": "ಪಾತ್ರ",
-      "roleEmployee": "ಉದ್ಯೋಗಿ ಫೋನ್ ಆ್ಯಪ್",
-      "roleSupervisor": "ಮೇಲ್ವಿಚಾರಕ ಕೆಲಸ ಮೇಲ್ವಿಚಾರ",
+      "roleEmployee": "ಉದ್ಯೋಗಿ",
+      "roleEmployeeHint": "ಫೋನ್ ಆ್ಯಪ್‌ನಲ್ಲಿ ಇಂದಿನ ಕೆಲಸ ನೋಡುತ್ತಾರೆ.",
+      "roleSupervisor": "ಮೇಲ್ವಿಚಾರಕ",
+      "roleSupervisorHint": "ಕೆಲಸ ನೋಡುತ್ತಾರೆ ಮತ್ತು ಅನುಮೋದಿಸುತ್ತಾರೆ.",
+      "roleAdmin": "ಮಾಲೀಕ",
+      "roleAdminLocked": "ಇವರು ಮಾಲೀಕ. ಪಾತ್ರ ಬದಲಾಗುವುದಿಲ್ಲ.",
+      "sectionWho": "ಇವರು ಯಾರು",
+      "sectionSignIn": "ಸೈನ್ ಇನ್ ಹೇಗೆ",
+      "sectionFarm": "ಫಾರ್ಮ್‌ನಲ್ಲಿ",
+      "statusLabel": "ಸ್ಥಿತಿ",
+      "statusActiveHint": "ಸೈನ್ ಇನ್ ಮಾಡಬಹುದು.",
+      "statusInactiveHint": "ಪಟ್ಟಿಯಲ್ಲಿ ಉಳಿಯುತ್ತಾರೆ, ಸೈನ್ ಇನ್ ಆಗುವುದಿಲ್ಲ.",
       "submitAddEmployee": "ವ್ಯಕ್ತಿ ಸೇರಿಸಿ",
-      "phoneHint": "ಐಚ್ಛಿಕ. ಕೆಲಸಗಾರರು ಈ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಮತ್ತು ತಮ್ಮ PIN ನಿಂದಲೂ ಸೈನ್ ಇನ್ ಮಾಡಬಹುದು."
+      "submitSave": "ಬದಲಾವಣೆ ಉಳಿಸಿ"
     },
     "tasks": {
       "categoryNameLabel": "ಕೆಲಸದ ಪ್ರಕಾರದ ಹೆಸರು",
@@ -563,6 +601,7 @@
     "groupCreated": "ಗುಂಪು ರಚಿಸಲಾಗಿದೆ.",
     "locationCreated": "ಸ್ಥಳ ರಚಿಸಲಾಗಿದೆ.",
     "employeeCreated": "ವ್ಯಕ್ತಿಯನ್ನು ಸೇರಿಸಲಾಗಿದೆ.",
+    "employeeUpdated": "ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ.",
     "pinUpdated": "PIN ನವೀಕರಿಸಲಾಗಿದೆ.",
     "categoryCreated": "ಕೆಲಸದ ಪ್ರಕಾರ ಸೇರಿಸಲಾಗಿದೆ.",
     "taskTemplateCreated": "ದಿನಚರಿ ಉಳಿಸಲಾಗಿದೆ.",
@@ -614,8 +653,11 @@
       "pinDigits": "PIN 4–6 ಅಂಕಿಗಳಾಗಿರಬೇಕು.",
       "failedCreateEmployee": "ಉದ್ಯೋಗಿ ರಚಿಸಲು ವಿಫಲ",
       "failedUpdatePin": "PIN ನವೀಕರಿಸಲು ವಿಫಲ",
-      "phoneRequired": "10 ಅಂಕಿಯ ಭಾರತೀಯ ಮೊಬೈಲ್ ಸೇರಿಸಿ, ಅಥವಾ ಖಾಲಿ ಬಿಟ್ಟು ಕೆಲಸಗಾರರ ಕೋಡ್ ಬಳಸಿ.",
-      "phoneTaken": "ಆ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಫಾರ್ಮ್‌ನಲ್ಲಿ ಈಗಾಗಲೇ ಇದೆ."
+      "phoneRequired": "10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸೇರಿಸಿ.",
+      "phoneTaken": "ಆ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಈಗಾಗಲೇ ಇದೆ.",
+      "codeTaken": "ಆ ಸಿಬ್ಬಂದಿ ಕೋಡ್ ಈಗಾಗಲೇ ಇದೆ.",
+      "notFound": "ಆ ವ್ಯಕ್ತಿ ಸಿಗಲಿಲ್ಲ.",
+      "failedUpdate": "ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ."
     },
     "location": {
       "nameRequired": "ಹೆಸರು ಅಗತ್ಯ.",
@@ -724,7 +766,7 @@
       "today": "ಇಂದು",
       "tasks": "ಕೆಲಸ",
       "scan": "ಸ್ಕ್ಯಾನ್",
-      "cows": "ಹಸುಗಳು",
+      "cows": "ಹಿಂಡು",
       "problems": "ಸಮಸ್ಯೆ"
     },
     "settings": {
@@ -911,7 +953,7 @@
     "nav": {
       "home": "ಮುಖಪುಟ",
       "tasks": "ಕೆಲಸ",
-      "cows": "ಹಸುಗಳು",
+      "cows": "ಹಿಂಡು",
       "problems": "ಸಮಸ್ಯೆಗಳು"
     },
     "home": {

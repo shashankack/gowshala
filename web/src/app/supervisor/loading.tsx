@@ -1,7 +1,5 @@
-import { PageLoading } from "@/components/layout/status-screen";
-import { getTranslator } from "@/i18n/server";
+import { RouteLoading } from "@/components/layout/route-loading";
 
-export default async function SupervisorLoading() {
-  const t = await getTranslator();
-  return <PageLoading label={t("common.loading")} />;
+export default function SupervisorLoading() {
+  return <RouteLoading />;
 }

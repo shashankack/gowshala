@@ -1,5 +1,6 @@
 export const AUDIT_EVENTS = [
   "employee.created",
+  "employee.updated",
   "employee.deactivated",
   "cow.created",
   "cow.tag_changed",

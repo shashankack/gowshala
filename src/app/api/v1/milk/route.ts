@@ -3,7 +3,7 @@ import { z } from "zod";
 import { MILK_SHIFTS } from "@/lib/constants/milk";
 import { farmDateKey } from "@/lib/formatting/farm-time";
 import { jsonError, jsonOk, readJson } from "@/server/api/http";
-import { requirePermission } from "@/server/permissions/check";
+import { requireAnyPermission, requirePermission } from "@/server/permissions/check";
 import {
   completeMilkSession,
   getFarmMilkDaySummary,
@@ -19,9 +19,15 @@ import {
 
 export async function GET(request: Request) {
   try {
-    await requirePermission("milk.read");
     const url = new URL(request.url);
     const view = url.searchParams.get("view") ?? "day";
+    // Recording milk needs the open sessions, the day's total, and a session board.
+    // The farm trend stays behind milk.read.
+    if (view === "trend") {
+      await requirePermission("milk.read");
+    } else {
+      await requireAnyPermission(["milk.read", "milk.create"]);
+    }
     const date = url.searchParams.get("date") ?? farmDateKey();
     const id = url.searchParams.get("id");
 

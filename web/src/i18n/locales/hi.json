@@ -1,4 +1,11 @@
 {
+  "calendar": {
+    "today": "आज",
+    "prevDay": "पिछला दिन",
+    "nextDay": "अगला दिन",
+    "prevMonth": "पिछला महीना",
+    "nextMonth": "अगला महीना"
+  },
   "meta": {
     "title": "Gowshala",
     "description": "फार्म कार्य प्रबंधन"
@@ -35,7 +42,8 @@
     "completed": "पूरा",
     "problems": "और",
     "edit": "संपादित करें",
-    "save": "सेव करें"
+    "save": "सेव करें",
+    "cancel": "रद्द करें"
   },
   "locale": {
     "en": "English",
@@ -193,9 +201,19 @@
       "title": "लोग",
       "description": "स्टाफ़ जोड़ें और नियंत्रित करें कौन साइन इन कर सकता है।",
       "addEmployeeHeading": "व्यक्ति जोड़ें",
+      "addHint": "मोबाइल या स्टाफ़ कोड और PIN से फ़ोन ऐप पर साइन इन होता है।",
+      "editHeading": "व्यक्ति संपादित करें",
       "listHeading": "सभी ({{count}})",
+      "activeSummary": "{{active}} सक्रिय · {{total}} लोग",
+      "searchPlaceholder": "नाम, कोड या फ़ोन खोजें",
+      "filterAll": "सभी",
+      "filterActive": "सक्रिय",
+      "filterInactive": "निष्क्रिय",
       "emptyTitle": "अभी कोई स्टाफ़ नहीं",
-      "emptyHint": "ऊपर कोड और PIN के साथ किसी को जोड़ें वे फ़ोन ऐप पर साइन इन कर सकते हैं।"
+      "emptyHint": "स्टाफ़ कोड, मोबाइल और PIN के साथ किसी को जोड़ें।",
+      "emptySearchTitle": "कोई मेल नहीं",
+      "emptySearchHint": "दूसरा नाम, कोड या फ़ोन आज़माएँ।",
+      "noDetails": "मोबाइल या टीम नहीं"
     },
     "locations": {
       "eyebrow": "फार्म",
@@ -288,6 +306,7 @@
       "emptyPendingExpensesHint": "कर्मचारी के जमा खर्च यहाँ दिखेंगे।",
       "emptyPendingRequestsTitle": "कोई लंबित अनुरोध नहीं",
       "emptyPendingRequestsHint": "कर्मचारी के अनुरोध यहाँ दिखेंगे।",
+      "queueHeading": "फ़ैसला बाकी ({{count}})",
       "recentHeading": "हाल के फ़ैसले",
       "emptyRecentTitle": "अभी कोई फ़ैसला नहीं",
       "emptyRecentHint": "मंजूर और नामंजूर चीज़ें यहाँ दिखती हैं।",
@@ -327,6 +346,10 @@
       "milkToday": "आज कुल (ली)",
       "milk7d": "7 दिन कुल (ली)",
       "milkTrendHeading": "7 दिन लीटर",
+      "milkTrend30": "30 दिन का दूध",
+      "taskMix": "काम का हिसाब",
+      "spendHeading": "श्रेणी के हिसाब से खर्च",
+      "spendDaily": "दिन का मंजूर खर्च",
       "financeHeading": "वित्त",
       "financePending": "लंबित आइटम",
       "financeToday": "आज मंजूर",
@@ -472,17 +495,32 @@
       "staffCodePlaceholder": "e.g. EMP002",
       "fullNameLabel": "पूरा नाम",
       "fullNamePlaceholder": "e.g. Ramesh Kumar",
-      "phoneOptionalLabel": "फ़ोन (वैकल्पिक)",
+      "phoneOptionalLabel": "मोबाइल नंबर",
       "phonePlaceholder": "e.g. 9876543210",
+      "phoneHint": "10 अंक। इस नंबर और PIN से साइन इन होता है।",
       "teamOptionalLabel": "टीम (वैकल्पिक)",
       "teamPlaceholder": "e.g. Morning milking",
       "pinLabel": "लॉगिन PIN",
+      "pinHint": "4–6 अंक। कोड या मोबाइल के साथ।",
+      "pinEditLabel": "नया PIN",
+      "pinEditHint": "खाली छोड़ें तो पुराना PIN रहेगा।",
       "pinPlaceholder": "e.g. 123456",
+      "codeHint": "मोबाइल की जगह लिखने वाला छोटा कोड।",
       "roleLabel": "भूमिका",
-      "roleEmployee": "कर्मचारी फ़ोन ऐप",
-      "roleSupervisor": "सुपरवाइज़र काम देखें",
+      "roleEmployee": "कर्मचारी",
+      "roleEmployeeHint": "फ़ोन ऐप पर आज का काम देखता है।",
+      "roleSupervisor": "सुपरवाइज़र",
+      "roleSupervisorHint": "काम देखता है और मंज़ूरी देता है।",
+      "roleAdmin": "मालिक",
+      "roleAdminLocked": "यह व्यक्ति मालिक है। भूमिका नहीं बदलेगी।",
+      "sectionWho": "कौन हैं",
+      "sectionSignIn": "साइन इन कैसे",
+      "sectionFarm": "फ़ार्म पर",
+      "statusLabel": "स्थिति",
+      "statusActiveHint": "साइन इन कर सकते हैं।",
+      "statusInactiveHint": "सूची में रहेंगे, साइन इन नहीं होगा।",
       "submitAddEmployee": "व्यक्ति जोड़ें",
-      "phoneHint": "वैकल्पिक। कर्मचारी इस 10 अंकों के मोबाइल और अपने PIN से भी साइन इन कर सकते हैं।"
+      "submitSave": "बदलाव सहेजें"
     },
     "tasks": {
       "categoryNameLabel": "काम के प्रकार का नाम",
@@ -563,6 +601,7 @@
     "groupCreated": "समूह बन गया।",
     "locationCreated": "स्थान बन गया।",
     "employeeCreated": "व्यक्ति जोड़ा गया।",
+    "employeeUpdated": "बदलाव सहेज लिए गए।",
     "pinUpdated": "PIN अपडेट।",
     "categoryCreated": "काम का प्रकार जोड़ा गया।",
     "taskTemplateCreated": "दिनचर्या सेव हो गई।",
@@ -614,8 +653,11 @@
       "pinDigits": "PIN 4–6 अंकों का होना चाहिए।",
       "failedCreateEmployee": "कर्मचारी नहीं बना",
       "failedUpdatePin": "PIN अपडेट नहीं हुआ",
-      "phoneRequired": "10 अंकों का भारतीय मोबाइल लिखें, या खाली छोड़कर कर्मचारी कोड इस्तेमाल करें।",
-      "phoneTaken": "यह मोबाइल नंबर फार्म पर पहले से है।"
+      "phoneRequired": "10 अंकों का मोबाइल लिखें।",
+      "phoneTaken": "यह मोबाइल नंबर पहले से है।",
+      "codeTaken": "यह स्टाफ़ कोड पहले से है।",
+      "notFound": "यह व्यक्ति नहीं मिला।",
+      "failedUpdate": "बदलाव सहेजे नहीं जा सके।"
     },
     "location": {
       "nameRequired": "नाम ज़रूरी है।",
@@ -724,7 +766,7 @@
       "today": "आज",
       "tasks": "काम",
       "scan": "स्कैन",
-      "cows": "गायें",
+      "cows": "झुंड",
       "problems": "समस्या"
     },
     "settings": {
@@ -911,7 +953,7 @@
     "nav": {
       "home": "होम",
       "tasks": "काम",
-      "cows": "गायें",
+      "cows": "झुंड",
       "problems": "समस्याएँ"
     },
     "home": {

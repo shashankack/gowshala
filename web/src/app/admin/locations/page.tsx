@@ -4,7 +4,7 @@ import { PageHeader, PageShell, Panel } from "@/components/layout/page-shell";
 import { toggleLocationAction } from "@/app/admin/locations/actions";
 import { CreateLocationForm } from "@/features/cows/location-forms";
 import { getTranslator } from "@/i18n/server";
-import { requirePermissionMe } from "@/lib/api/auth";
+import { afterGate, requirePermissionMe } from "@/lib/api/auth";
 import { apiData } from "@/lib/api/data";
 
 export const dynamic = "force-dynamic";
@@ -12,10 +12,12 @@ export const dynamic = "force-dynamic";
 type LocationRow = { id: string; name: string; code: string | null; isActive: boolean };
 
 export default async function LocationsPage() {
-  await requirePermissionMe("settings.manage");
-
+  const locationsPromise = afterGate(
+    requirePermissionMe("settings.manage"),
+    apiData<LocationRow[]>("/api/v1/locations"),
+  );
   const t = await getTranslator();
-  const locations = await apiData<LocationRow[]>("/api/v1/locations");
+  const locations = await locationsPromise;
 
   return (
     <PageShell>

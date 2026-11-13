@@ -3,6 +3,13 @@
     "title": "Gowshala",
     "description": "Farm operations platform"
   },
+  "calendar": {
+    "today": "Today",
+    "prevDay": "Previous day",
+    "nextDay": "Next day",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month"
+  },
   "common": {
     "brand": "Gowshala",
     "tagline": "A little care. Every day.",
@@ -196,9 +203,19 @@
       "title": "People",
       "description": "Add staff and control who can sign in.",
       "addEmployeeHeading": "Add person",
+      "addHint": "They sign in on the phone app with their mobile or staff code, plus a PIN.",
+      "editHeading": "Edit person",
       "listHeading": "Everyone ({{count}})",
+      "activeSummary": "{{active}} active · {{total}} people",
+      "searchPlaceholder": "Search name, code, or phone",
+      "filterAll": "All",
+      "filterActive": "Active",
+      "filterInactive": "Inactive",
       "emptyTitle": "No staff yet",
-      "emptyHint": "Add someone above with a code and PIN they can sign in on the phone app."
+      "emptyHint": "Add someone with a staff code, mobile number, and PIN.",
+      "emptySearchTitle": "No one matches",
+      "emptySearchHint": "Try a different name, code, or phone number.",
+      "noDetails": "No mobile or team yet"
     },
     "locations": {
       "eyebrow": "Farm",
@@ -291,6 +308,7 @@
       "emptyPendingExpensesHint": "Staff submissions will show up here.",
       "emptyPendingRequestsTitle": "No pending requests",
       "emptyPendingRequestsHint": "Staff requests will show up here.",
+      "queueHeading": "Needs a decision ({{count}})",
       "recentHeading": "Recent decisions",
       "emptyRecentTitle": "No decisions yet",
       "emptyRecentHint": "Approved and rejected items appear here.",
@@ -330,6 +348,10 @@
       "milkToday": "Today total (L)",
       "milk7d": "7-day total (L)",
       "milkTrendHeading": "7-day litres",
+      "milkTrend30": "30-day litres",
+      "taskMix": "Task mix",
+      "spendHeading": "Spend by category",
+      "spendDaily": "Approved spend by day",
       "financeHeading": "Finance",
       "financePending": "Pending items",
       "financeToday": "Approved today",
@@ -340,6 +362,7 @@
   "audit": {
     "events": {
       "employee.created": "Employee created",
+      "employee.updated": "Employee updated",
       "employee.deactivated": "Employee deactivated",
       "cow.created": "Cow added",
       "cow.tag_changed": "Cow tag changed",
@@ -541,15 +564,30 @@
       "fullNamePlaceholder": "e.g. Ramesh Kumar",
       "phoneOptionalLabel": "Mobile number",
       "phonePlaceholder": "e.g. 9876543210",
-      "phoneHint": "Optional. Workers can also sign in with this 10-digit mobile number and their PIN.",
+      "phoneHint": "10-digit mobile. They can sign in with this number and their PIN.",
       "teamOptionalLabel": "Team (optional)",
       "teamPlaceholder": "e.g. Morning milking",
-      "pinLabel": "Login PIN (optional)",
+      "pinLabel": "Login PIN",
+      "pinHint": "4–6 digits. Used with their staff code or mobile number.",
+      "pinEditLabel": "New PIN",
+      "pinEditHint": "Leave blank to keep the current PIN.",
       "pinPlaceholder": "e.g. 123456",
+      "codeHint": "Short code they can type instead of a mobile number.",
       "roleLabel": "Role",
-      "roleEmployee": "Employee phone app",
-      "roleSupervisor": "Supervisor oversee work",
-      "submitAddEmployee": "Add person"
+      "roleEmployee": "Employee",
+      "roleEmployeeHint": "Sees today’s work on the phone app.",
+      "roleSupervisor": "Supervisor",
+      "roleSupervisorHint": "Can oversee work and approve requests.",
+      "roleAdmin": "Owner",
+      "roleAdminLocked": "This person is an owner. Their role stays as it is.",
+      "sectionWho": "Who they are",
+      "sectionSignIn": "How they sign in",
+      "sectionFarm": "On the farm",
+      "statusLabel": "Status",
+      "statusActiveHint": "They can sign in.",
+      "statusInactiveHint": "They stay on the list, but cannot sign in.",
+      "submitAddEmployee": "Add person",
+      "submitSave": "Save changes"
     },
     "tasks": {
       "categoryNameLabel": "Work type name",
@@ -630,6 +668,7 @@
     "groupCreated": "Group created.",
     "locationCreated": "Location created.",
     "employeeCreated": "Person added.",
+    "employeeUpdated": "Changes saved.",
     "pinUpdated": "PIN updated.",
     "categoryCreated": "Work type added.",
     "categoryUpdated": "Work type updated.",
@@ -678,11 +717,14 @@
     },
     "employee": {
       "codeNamePinRequired": "Fill staff code, name, and a 10-digit mobile number.",
-      "phoneRequired": "Add a 10-digit Indian mobile number, or leave blank and use the employee code.",
+      "phoneRequired": "Add a 10-digit Indian mobile number.",
       "phoneTaken": "That mobile number is already on the farm.",
+      "codeTaken": "That staff code is already in use.",
+      "notFound": "That person could not be found.",
       "pinDigits": "PIN must be 4–6 digits.",
-      "failedCreateEmployee": "Failed to create employee",
-      "failedUpdatePin": "Failed to update PIN"
+      "failedCreateEmployee": "Could not add this person.",
+      "failedUpdate": "Could not save these changes.",
+      "failedUpdatePin": "Could not update the PIN."
     },
     "location": {
       "nameRequired": "Name is required.",
@@ -791,7 +833,7 @@
       "today": "Today",
       "tasks": "Tasks",
       "scan": "Scan",
-      "cows": "Cows",
+      "cows": "Herd",
       "problems": "Problems"
     },
     "settings": {
@@ -978,7 +1020,7 @@
     "nav": {
       "home": "Home",
       "tasks": "Tasks",
-      "cows": "Cows",
+      "cows": "Herd",
       "problems": "Problems"
     },
     "home": {

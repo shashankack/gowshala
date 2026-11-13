@@ -5,11 +5,13 @@ import { Card } from "@/components/ui/card";
 import { StatusAlert } from "@/components/ui/status-alert";
 import { EmptyState } from "@/components/layout/empty-state";
 import { PageHeader, PageShell, Panel } from "@/components/layout/page-shell";
+import { DayCalendar } from "@/components/admin/day-calendar";
+import { ColumnChart } from "@/components/admin/charts";
 import { MilkStartSessionButton } from "@/features/milk/start-session-button";
-import { farmDateKey, toFarmParts } from "@/lib/formatting/farm-time";
+import { readFarmDate, toFarmParts } from "@/lib/formatting/farm-time";
 import { suggestMilkShift } from "@/lib/constants/milk";
 import { getTranslator } from "@/i18n/server";
-import { requirePermissionMe } from "@/lib/api/auth";
+import { afterGate, requirePermissionMe } from "@/lib/api/auth";
 import { apiGet } from "@/lib/api/client";
 import { apiData } from "@/lib/api/data";
 
@@ -46,21 +48,24 @@ function statusLabel(t: (key: string) => string, status: string) {
 export default async function AdminMilkPage({
   searchParams,
 }: {
-  searchParams?: Promise<{ error?: string }>;
+  searchParams?: Promise<{ error?: string; date?: string }>;
 }) {
-  await requirePermissionMe("milk.read");
-
+  const paramsPromise = searchParams ? searchParams : Promise.resolve({});
+  const early = await paramsPromise;
+  const farmDate = readFarmDate(early.date);
+  const milkPromise = afterGate(
+    requirePermissionMe("milk.read"),
+    Promise.all([
+      apiGet<{ summary: DaySummary }>("/api/v1/milk", { view: "day", date: farmDate }),
+      apiData<TrendDay[]>("/api/v1/milk", { view: "trend", days: "30" }),
+    ]),
+  );
   const t = await getTranslator();
-  const params = searchParams ? await searchParams : {};
-  const farmDate = farmDateKey();
-  const [day, trend] = await Promise.all([
-    apiGet<{ summary: DaySummary }>("/api/v1/milk", { view: "day", date: farmDate }),
-    apiData<TrendDay[]>("/api/v1/milk", { view: "trend", days: "7" }),
-  ]);
+  const params = early;
+  const [day, trend] = await milkPromise;
   const summary = day.summary;
   const defaultShift = suggestMilkShift(toFarmParts().hour);
   const errorKey = params.error?.startsWith("errors.") ? params.error : null;
-  const maxTrend = Math.max(...trend.map((d) => d.totalLitres), 1);
 
   return (
     <PageShell width="wide">
@@ -69,6 +74,12 @@ export default async function AdminMilkPage({
         title={t("admin.milk.title")}
         description={t("admin.milk.description", { farmDate })}
         actions={<MilkStartSessionButton defaultShift={defaultShift} returnTo="/admin/milk" />}
+      />
+
+      <DayCalendar
+        date={farmDate}
+        marked={trend.filter((day) => day.totalLitres > 0).map((day) => day.dateKey)}
+        preserve={{ error: params.error }}
       />
 
       {errorKey ? (
@@ -105,21 +116,8 @@ export default async function AdminMilkPage({
       </div>
 
       <Panel className="animate-rise-delay-1">
-        <h2 className="font-display text-lg font-semibold">{t("admin.milk.trendHeading")}</h2>
-        <div className="mt-4 flex items-end gap-2 h-28">
-          {trend.map((day) => (
-            <div key={day.dateKey} className="flex min-w-0 flex-1 flex-col items-center gap-1">
-              <div
-                className="w-full rounded-t-md bg-primary/80"
-                style={{ height: `${Math.max(4, (day.totalLitres / maxTrend) * 100)}%` }}
-                title={`${day.totalLitres.toFixed(1)} L`}
-              />
-              <span className="truncate text-[10px] text-muted-foreground">
-                {day.dateKey.slice(5)}
-              </span>
-            </div>
-          ))}
-        </div>
+        <h2 className="font-display text-lg font-semibold">{t("admin.reports.milkTrend30")}</h2>
+        <ColumnChart rows={trend} valueKey="totalLitres" format="litre" highlight={farmDate} />
       </Panel>
 
       <Panel className="!p-0 overflow-hidden animate-rise-delay-2">

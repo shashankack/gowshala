@@ -1,5 +1,6 @@
 import type { ComponentProps } from "react";
 
+import { DayCalendar } from "@/components/admin/day-calendar";
 import { OwnerBackBar } from "@/components/owner/shell";
 import { PageHeader, PageShell, Panel } from "@/components/layout/page-shell";
 import { StatusAlert } from "@/components/ui/status-alert";
@@ -7,9 +8,9 @@ import {
   AdminTasksWorkspace,
   type AdminTodayTask,
 } from "@/features/tasks/admin-tasks-workspace";
-import { farmDateKey } from "@/lib/formatting/farm-time";
+import { readFarmDate } from "@/lib/formatting/farm-time";
 import { getTranslator } from "@/i18n/server";
-import { requirePermissionMe } from "@/lib/api/auth";
+import { afterGate, requirePermissionMe } from "@/lib/api/auth";
 import { apiDataOr } from "@/lib/api/data";
 import type { FarmOpsTask } from "@/types/domain";
 
@@ -33,13 +34,23 @@ export default async function TasksAdminPage({
     deleted?: string;
     error?: string;
     activated?: string;
+    date?: string;
   }>;
 }) {
-  await requirePermissionMe("task_template.read");
+  const query = searchParams ? await searchParams : {};
+  const farmDate = readFarmDate(query.date);
+  const workspacePromise = afterGate(
+    requirePermissionMe("task_template.read"),
+    Promise.all([
+      apiDataOr<{ id: string; name: string; code: string }[]>("/api/v1/tasks", { view: "categories" }, []),
+      apiDataOr<WorkspaceProps["templates"]>("/api/v1/tasks", { view: "templates" }, []),
+      apiDataOr<WorkspaceProps["employees"]>("/api/v1/tasks", { view: "assignable" }, []),
+      apiDataOr<FarmOpsTask[]>("/api/v1/tasks", { view: "board", date: farmDate }, []),
+    ]),
+  );
 
   const t = await getTranslator();
-  const params = searchParams ? await searchParams : {};
-  const farmDate = farmDateKey();
+  const params = query;
   const deletedKey =
     params.deleted === "category"
       ? "admin.tasks.deletedCategoryBanner"
@@ -61,12 +72,7 @@ export default async function TasksAdminPage({
         ? t("errors.tasks.failedDeleteGeneric")
         : null;
 
-  const [categories, templates, employees, todayRaw] = await Promise.all([
-    apiDataOr<{ id: string; name: string; code: string }[]>("/api/v1/tasks", { view: "categories" }, []),
-    apiDataOr<WorkspaceProps["templates"]>("/api/v1/tasks", { view: "templates" }, []),
-    apiDataOr<WorkspaceProps["employees"]>("/api/v1/tasks", { view: "assignable" }, []),
-    apiDataOr<FarmOpsTask[]>("/api/v1/tasks", { view: "board", date: farmDate }, []),
-  ]);
+  const [categories, templates, employees, todayRaw] = await workspacePromise;
 
   const todayTasks: AdminTodayTask[] = todayRaw.map((task) => ({
     id: task.id,
@@ -115,6 +121,11 @@ export default async function TasksAdminPage({
             {errorMessage}
           </StatusAlert>
         ) : null}
+
+        <DayCalendar
+          date={farmDate}
+          preserve={{ deleted: params.deleted, error: params.error, activated: params.activated }}
+        />
 
         <div className="animate-rise-delay-1">
           <AdminTasksWorkspace

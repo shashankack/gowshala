@@ -1,10 +1,13 @@
 import Link from "next/link";
 
+import { DayCalendar } from "@/components/admin/day-calendar";
+import { CategoryBars, ColumnChart, StatusDonut } from "@/components/admin/charts";
 import { Button } from "@/components/ui/button";
 import { PageHeader, PageShell, Panel } from "@/components/layout/page-shell";
 import { getTranslator } from "@/i18n/server";
-import { requirePermissionMe } from "@/lib/api/auth";
+import { afterGate, requirePermissionMe } from "@/lib/api/auth";
 import { apiData } from "@/lib/api/data";
+import { readFarmDate } from "@/lib/formatting/farm-time";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +25,7 @@ type MilkReport = {
   dailyTotal: number;
   total7: number;
   trend7: TrendRow[];
+  trend30?: TrendRow[];
 };
 type FinanceReport = {
   pendingExpenses: number;
@@ -29,49 +33,28 @@ type FinanceReport = {
   todayApprovedTotal: number;
   approved7Total: number;
   approved30Total: number;
+  daily?: TrendRow[];
+  byCategory?: { name: string; total: number }[];
 };
 
-function TrendBars({
-  rows,
-  valueKey,
+export default async function AdminReportsPage({
+  searchParams,
 }: {
-  rows: { dateKey: string; [k: string]: string | number }[];
-  valueKey: string;
+  searchParams?: Promise<{ date?: string }>;
 }) {
-  const values = rows.map((r) => Number(r[valueKey] ?? 0));
-  const max = Math.max(...values, 1);
-  return (
-    <div className="flex h-28 items-end gap-1">
-      {rows.map((row) => {
-        const value = Number(row[valueKey] ?? 0);
-        const height = Math.max(4, Math.round((value / max) * 100));
-        return (
-          <div key={row.dateKey} className="flex min-w-0 flex-1 flex-col items-center gap-1">
-            <div
-              className="w-full rounded-t-md bg-primary/80"
-              style={{ height: `${height}%` }}
-              title={`${row.dateKey}: ${value}`}
-            />
-            <span className="truncate text-[10px] text-muted-foreground">
-              {String(row.dateKey).slice(5)}
-            </span>
-          </div>
-        );
-      })}
-    </div>
+  const query = searchParams ? await searchParams : {};
+  const date = readFarmDate(query.date);
+  const reportPromise = afterGate(
+    requirePermissionMe("report.read"),
+    Promise.all([
+      apiData<OpsReport>("/api/v1/reports", { view: "ops", date }),
+      apiData<MilkReport>("/api/v1/reports", { view: "milk", date }),
+      apiData<FinanceReport>("/api/v1/reports", { view: "finance" }),
+      apiData<TrendRow[]>("/api/v1/reports", { view: "opsTrend", days: "14", date }),
+    ]),
   );
-}
-
-export default async function AdminReportsPage() {
-  await requirePermissionMe("report.read");
-
   const t = await getTranslator();
-  const [ops, milk, finance, opsTrend] = await Promise.all([
-    apiData<OpsReport>("/api/v1/reports", { view: "ops" }),
-    apiData<MilkReport>("/api/v1/reports", { view: "milk" }),
-    apiData<FinanceReport>("/api/v1/reports", { view: "finance" }),
-    apiData<TrendRow[]>("/api/v1/reports", { view: "opsTrend", days: "7" }),
-  ]);
+  const [ops, milk, finance, opsTrend] = await reportPromise;
 
   return (
     <PageShell>
@@ -84,6 +67,11 @@ export default async function AdminReportsPage() {
             <Link href="/admin/audit">{t("nav.audit")}</Link>
           </Button>
         }
+      />
+
+      <DayCalendar
+        date={date}
+        marked={(milk.trend30 ?? milk.trend7).filter((row) => Number(row.totalLitres ?? 0) > 0).map((row) => row.dateKey)}
       />
 
       <section className="space-y-3 animate-rise-delay-1">
@@ -118,11 +106,23 @@ export default async function AdminReportsPage() {
             <p className="mt-2 font-display text-3xl font-semibold tabular-nums">{ops.pending}</p>
           </Panel>
         </div>
-        <Panel>
-          <p className="mb-3 text-sm font-semibold">{t("admin.reports.opsTrendHeading")}</p>
-          <TrendBars rows={opsTrend} valueKey="rate" />
-          <p className="mt-2 text-xs text-muted-foreground">{t("admin.reports.opsTrendHint")}</p>
-        </Panel>
+        <div className="grid gap-4 lg:grid-cols-2">
+          <Panel>
+            <p className="mb-3 text-sm font-semibold">{t("admin.reports.taskMix")}</p>
+            <StatusDonut
+              slices={[
+                { label: t("admin.reports.opsDone"), value: ops.done, tone: "primary" },
+                { label: t("admin.reports.opsOverdue"), value: ops.counts.overdue, tone: "danger" },
+                { label: t("admin.reports.opsPending"), value: Math.max(ops.pending - ops.counts.overdue, 0), tone: "accent" },
+              ]}
+            />
+          </Panel>
+          <Panel>
+            <p className="mb-3 text-sm font-semibold">{t("admin.reports.opsTrendHeading")}</p>
+            <ColumnChart rows={opsTrend} valueKey="rate" format="percent" highlight={date} />
+            <p className="mt-2 text-xs text-muted-foreground">{t("admin.reports.opsTrendHint")}</p>
+          </Panel>
+        </div>
       </section>
 
       <section className="space-y-3 animate-rise-delay-1">
@@ -162,8 +162,8 @@ export default async function AdminReportsPage() {
           </Panel>
         </div>
         <Panel>
-          <p className="mb-3 text-sm font-semibold">{t("admin.reports.milkTrendHeading")}</p>
-          <TrendBars rows={milk.trend7} valueKey="totalLitres" />
+          <p className="mb-1 text-sm font-semibold">{t("admin.reports.milkTrend30")}</p>
+          <ColumnChart rows={milk.trend30 ?? milk.trend7} valueKey="totalLitres" format="litre" highlight={date} />
         </Panel>
       </section>
 
@@ -201,6 +201,16 @@ export default async function AdminReportsPage() {
             <p className="mt-2 font-display text-3xl font-semibold tabular-nums">
               ₹{finance.approved30Total.toFixed(0)}
             </p>
+          </Panel>
+        </div>
+        <div className="grid gap-4 lg:grid-cols-2">
+          <Panel>
+            <p className="mb-3 text-sm font-semibold">{t("admin.reports.spendDaily")}</p>
+            <ColumnChart rows={finance.daily ?? []} valueKey="total" format="rupee" highlight={date} />
+          </Panel>
+          <Panel>
+            <p className="mb-3 text-sm font-semibold">{t("admin.reports.spendHeading")}</p>
+            <CategoryBars rows={finance.byCategory ?? []} />
           </Panel>
         </div>
       </section>

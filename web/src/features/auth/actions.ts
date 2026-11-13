@@ -5,8 +5,9 @@ import { z } from "zod";
 
 import { getTranslator } from "@/i18n/server";
 import type { Translator } from "@/i18n/get-dictionary";
+import { forgetCachedMe } from "@/lib/api/auth";
 import { apiPost } from "@/lib/api/client";
-import { clearWebSessionToken, setWebSessionToken } from "@/lib/api/session";
+import { clearWebSessionToken, getWebSessionToken, setWebSessionToken } from "@/lib/api/session";
 
 const adminSchema = z.object({
   email: z.string().email(),
@@ -119,6 +120,8 @@ export async function logoutAction() {
   } catch {
     // Token may already be invalid; clear the local session regardless.
   }
+  const token = await getWebSessionToken();
+  if (token) forgetCachedMe(token);
   await clearWebSessionToken();
   redirect("/login");
 }

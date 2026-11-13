@@ -52,6 +52,8 @@
 		"db:seed-farm:remote": "wrangler d1 execute gowshala --remote --file=./scripts/seed-farm.sql",
 		"db:seed-tasks:local": "wrangler d1 execute gowshala --local --file=./scripts/seed-tasks.sql",
 		"db:seed-tasks:remote": "wrangler d1 execute gowshala --remote --file=./scripts/seed-tasks.sql",
+		"db:seed:demo": "node ./scripts/seed-demo.mjs --remote",
+		"db:seed:demo:local": "node ./scripts/seed-demo.mjs",
 		"db:create-admin": "node ./scripts/create-admin.mjs",
 		"db:studio": "drizzle-kit studio"
 	}

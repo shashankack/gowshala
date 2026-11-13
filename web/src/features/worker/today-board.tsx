@@ -1,5 +1,6 @@
+import { ChevronRight, ScanLine } from "lucide-react";
 import Link from "next/link";
-import { IconChevronRight, IconPin, IconScan } from "@/components/icons";
+import { IconPin } from "@/components/icons";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -73,16 +74,16 @@ export function TodayBoard({
 
       <Link
         href="/employee/scan"
-        className="flex items-center gap-3 rounded-[1.4rem] border border-dashed border-primary/25 bg-secondary px-4 py-3 text-left"
+        className="flex items-center gap-3 rounded-[1.5rem] bg-accent px-3 py-2.5 text-left text-accent-foreground shadow-[0_16px_30px_-12px_hsl(46_70%_36%/0.8)]"
       >
-        <span className="grid size-11 place-items-center rounded-2xl bg-primary text-primary-foreground">
-          <IconScan className="size-5" />
+        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-primary text-primary-foreground">
+          <ScanLine className="size-6" strokeWidth={2.25} />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block font-semibold text-primary">{t("worker.today.scanCow")}</span>
-          <span className="block text-sm text-muted-foreground">{t("worker.scan.hint")}</span>
+          <span className="block text-base font-bold leading-tight">{t("worker.today.scanCow")}</span>
+          <span className="mt-0.5 block text-sm font-medium text-accent-foreground/75">{t("worker.scan.hint")}</span>
         </span>
-        <IconChevronRight className="size-5 text-primary" />
+        <ChevronRight className="size-5 shrink-0" />
       </Link>
 
       {day.current ? (

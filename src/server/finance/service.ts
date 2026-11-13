@@ -1,4 +1,4 @@
-import { and, asc, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq, gte } from "drizzle-orm";
 
 import { getDb } from "@/db/client";
 import {
@@ -12,7 +12,7 @@ import {
 } from "@/db/schema";
 import { DEFAULT_FARM_ID } from "@/lib/constants/farm";
 import type { RequestPriority } from "@/lib/constants/finance";
-import { farmDateKey } from "@/lib/formatting/farm-time";
+import { addFarmDays, farmDateKey } from "@/lib/formatting/farm-time";
 import { writeAuditLog } from "@/server/audit/service";
 
 function assertAmount(amount: number) {
@@ -618,6 +618,41 @@ export async function listRecentFinanceDecisions(farmId = DEFAULT_FARM_ID, limit
   return {
     expenses: decidedExpenses.filter((e) => e.status !== "SUBMITTED"),
     requests: decidedRequests.filter((r) => r.status !== "SUBMITTED"),
+  };
+}
+
+/** Approved spend for the last N farm days, by day and by category. */
+export async function getExpenseSpend(days = 30, farmId = DEFAULT_FARM_ID) {
+  const end = farmDateKey();
+  const start = addFarmDays(end, -(days - 1));
+  const db = getDb();
+  const rows = await db
+    .select({
+      expenseDate: expenses.expenseDate,
+      categoryName: expenseCategories.name,
+      amount: expenses.amount,
+    })
+    .from(expenses)
+    .innerJoin(expenseCategories, eq(expenses.categoryId, expenseCategories.id))
+    .where(
+      and(eq(expenses.farmId, farmId), eq(expenses.status, "APPROVED"), gte(expenses.expenseDate, start)),
+    )
+    .all();
+
+  const daily = new Map<string, number>();
+  for (let i = 0; i < days; i++) daily.set(addFarmDays(start, i), 0);
+  const byCategory = new Map<string, number>();
+  for (const row of rows) {
+    if (row.expenseDate > end) continue;
+    daily.set(row.expenseDate, (daily.get(row.expenseDate) ?? 0) + row.amount);
+    byCategory.set(row.categoryName, (byCategory.get(row.categoryName) ?? 0) + row.amount);
+  }
+
+  return {
+    daily: [...daily.entries()].map(([dateKey, total]) => ({ dateKey, total })),
+    byCategory: [...byCategory.entries()]
+      .map(([name, total]) => ({ name, total }))
+      .sort((a, b) => b.total - a.total),
   };
 }
 

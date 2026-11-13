@@ -25,17 +25,17 @@ export async function createEmployeeAction(
     .object({
       employeeCode: z.string().min(1),
       displayName: z.string().min(1),
-      phone: z.string().min(10),
+      phone: z.string().regex(/^[6-9]\d{9}$/),
       team: z.string().optional(),
-      pin: z.string().optional(),
+      pin: z.string().regex(/^\d{4,6}$/),
       role: z.enum(["EMPLOYEE", "SUPERVISOR"]).default("EMPLOYEE"),
     })
     .safeParse({
       employeeCode: formData.get("employeeCode"),
       displayName: formData.get("displayName"),
-      phone: formData.get("phone") || undefined,
-      team: formData.get("team") || undefined,
-      pin: String(formData.get("pin") ?? "") || undefined,
+      phone: String(formData.get("phone") ?? "").replace(/\D/g, "").slice(-10),
+      team: String(formData.get("team") ?? "") || undefined,
+      pin: String(formData.get("pin") ?? ""),
       role: formData.get("role") || "EMPLOYEE",
     });
 
@@ -98,4 +98,49 @@ export async function resetEmployeePinAction(
   }
   revalidatePath("/admin/employees");
   return { success: t("success.pinUpdated") };
+}
+
+export async function updateEmployeeAction(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const t = await getTranslator();
+  const pin = String(formData.get("pin") ?? "").trim();
+
+  const parsed = z
+    .object({
+      profileId: z.string().min(1),
+      employeeCode: z.string().trim().min(1),
+      displayName: z.string().trim().min(1),
+      phone: z.string().regex(/^[6-9]\d{9}$/),
+      team: z.string().optional(),
+      pin: z.string().regex(/^\d{4,6}$/).optional(),
+      role: z.enum(["EMPLOYEE", "SUPERVISOR"]),
+      employmentStatus: z.enum(["ACTIVE", "INACTIVE"]),
+    })
+    .safeParse({
+      profileId: formData.get("profileId"),
+      employeeCode: formData.get("employeeCode"),
+      displayName: formData.get("displayName"),
+      phone: String(formData.get("phone") ?? "").replace(/\D/g, "").slice(-10),
+      team: String(formData.get("team") ?? "") || undefined,
+      pin: pin || undefined,
+      role: formData.get("role") || "EMPLOYEE",
+      employmentStatus: formData.get("employmentStatus") || "ACTIVE",
+    });
+
+  if (!parsed.success) {
+    return { error: t("errors.employee.codeNamePinRequired") };
+  }
+
+  try {
+    await apiPost("/api/v1/employees", { action: "update", ...parsed.data });
+  } catch (error) {
+    if (isAuthError(error)) redirect("/login");
+    return {
+      error: translateActionError(apiErrorMessage(error), "errors.employee.failedUpdate", t),
+    };
+  }
+  revalidatePath("/admin/employees");
+  return { success: t("success.employeeUpdated") };
 }

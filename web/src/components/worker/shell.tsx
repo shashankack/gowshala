@@ -1,19 +1,11 @@
 "use client";
 
-import Link from "next/link";
+import { ClipboardList, House, PawPrint, ScanLine, TriangleAlert } from "lucide-react";
+import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import type { ComponentType } from "react";
 
-import {
-  IconAlert,
-  IconBack,
-  IconCow,
-  IconHome,
-  IconPerson,
-  IconScan,
-  IconTasks,
-  type IconProps,
-} from "@/components/icons";
+import { IconBack, IconPerson } from "@/components/icons";
 import { GowshalaMark } from "@/components/worker/mark";
 import { useT } from "@/i18n/locale-provider";
 import { cn } from "@/lib/utils";
@@ -25,7 +17,7 @@ export function WorkerChrome({ children }: { children: React.ReactNode }) {
   const showBrand = !HIDE_BRAND.test(pathname);
 
   return (
-    <div className="worker-app flex min-h-dvh flex-col bg-[hsl(var(--background))] text-[hsl(var(--foreground))] print:h-auto print:overflow-visible">
+    <div className="worker-app fixed inset-0 flex flex-col overflow-hidden bg-[hsl(var(--background))] text-[hsl(var(--foreground))] print:static print:inset-auto print:h-auto print:overflow-visible">
       {showBrand ? <WorkerHeader /> : null}
       <div className="mx-auto flex min-h-0 w-full max-w-xl flex-1 flex-col overflow-x-hidden overflow-y-auto print:h-auto print:max-w-none print:overflow-visible">
         {children}
@@ -60,29 +52,52 @@ function WorkerHeader() {
   );
 }
 
-const NAV = [
+type TabIcon = ComponentType<{ className?: string; strokeWidth?: number }>;
+
+const NAV: {
+  href: string;
+  key: string;
+  icon: TabIcon;
+  match: (path: string) => boolean;
+}[] = [
   {
     href: "/employee/today",
     key: "worker.nav.today",
-    icon: IconHome,
-    match: (path: string) => path.startsWith("/employee/today") || path.startsWith("/employee/history"),
+    icon: House,
+    match: (path) => path.startsWith("/employee/today") || path.startsWith("/employee/history"),
   },
   {
     href: "/employee/tasks",
     key: "worker.nav.tasks",
-    icon: IconTasks,
-    match: (path: string) => path.startsWith("/employee/tasks") || path.startsWith("/employee/task/"),
+    icon: ClipboardList,
+    match: (path) => path.startsWith("/employee/tasks") || path.startsWith("/employee/task/"),
   },
-] as const;
+  {
+    href: "/employee/cows",
+    key: "worker.nav.cows",
+    icon: PawPrint,
+    match: (path) => path.startsWith("/employee/cows"),
+  },
+  {
+    href: "/employee/problems",
+    key: "worker.nav.problems",
+    icon: TriangleAlert,
+    match: (path) => path.startsWith("/employee/problems"),
+  },
+];
 
 export function WorkerNav() {
   const t = useT();
   const pathname = usePathname() ?? "/employee/today";
 
+  const [today, tasks, herd, problems] = NAV;
+
+  const onScan = pathname.startsWith("/employee/scan");
+
   return (
-    <nav className="relative z-40 mx-auto w-full max-w-xl shrink-0 overflow-visible border-t border-primary/10 bg-[hsl(var(--card))] print:hidden">
-      <div className="grid grid-cols-5 items-end px-2 pb-[max(0.4rem,env(safe-area-inset-bottom))] pt-1">
-        {NAV.slice(0, 2).map((item) => (
+    <nav className="mx-auto w-full max-w-xl shrink-0 px-3 pb-[max(0.7rem,env(safe-area-inset-bottom))] pt-2 print:hidden">
+      <div className="grid grid-cols-5 gap-1 rounded-[1.75rem] bg-card/95 p-1.5 shadow-[0_18px_40px_-20px_hsl(153_28%_12%/0.5)] ring-1 ring-foreground/10 backdrop-blur-xl">
+        {[today, tasks].map((item) => (
           <NavLink
             key={item.href}
             href={item.href}
@@ -93,29 +108,32 @@ export function WorkerNav() {
         ))}
         <Link
           href="/employee/scan"
-          className="relative -mt-5 flex flex-col items-center justify-end"
           aria-label={t("worker.nav.scan")}
+          className={cn(
+            "flex min-w-0 flex-col items-center justify-center gap-1 rounded-[1.25rem] px-1 py-2 text-[0.62rem] font-bold leading-none",
+            onScan ? "bg-primary text-primary-foreground" : "bg-accent text-accent-foreground",
+          )}
         >
-          <span className="grid size-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/25 transition hover:scale-[1.03]">
-            <IconScan className="size-6" />
-          </span>
-          <span className="mt-1 text-[0.65rem] font-semibold text-primary">{t("worker.nav.scan")}</span>
+          <ScanButtonIcon />
+          <span className="max-w-full truncate">{t("worker.nav.scan")}</span>
         </Link>
-        <NavLink
-          href="/employee/cows"
-          label={t("worker.nav.cows")}
-          active={pathname.startsWith("/employee/cows")}
-          icon={IconCow}
-        />
-        <NavLink
-          href="/employee/problems"
-          label={t("worker.nav.problems")}
-          active={pathname.startsWith("/employee/problems")}
-          icon={IconAlert}
-        />
+        {[herd, problems].map((item) => (
+          <NavLink
+            key={item.href}
+            href={item.href}
+            label={t(item.key)}
+            active={item.match(pathname)}
+            icon={item.icon}
+          />
+        ))}
       </div>
     </nav>
   );
+}
+
+function ScanButtonIcon() {
+  const { pending } = useLinkStatus();
+  return <ScanLine className={cn("size-5", pending && "opacity-60")} strokeWidth={2.25} />;
 }
 
 function NavLink({
@@ -127,19 +145,26 @@ function NavLink({
   href: string;
   label: string;
   active: boolean;
-  icon: ComponentType<IconProps>;
+  icon: TabIcon;
 }) {
   return (
     <Link
       href={href}
       className={cn(
-        "flex flex-col items-center gap-1 py-2 text-[0.65rem] font-semibold transition",
-        active ? "text-primary" : "text-muted-foreground",
+        "flex min-w-0 flex-col items-center justify-center gap-1 rounded-[1.25rem] px-1 py-2 text-[0.62rem] font-semibold leading-none",
+        active ? "bg-primary text-primary-foreground" : "text-muted-foreground",
       )}
     >
-      <Icon className="size-6" filled={active} strokeWidth={active ? 2.1 : 1.85} />
-      {label}
+      <WorkerNavIcon active={active} icon={Icon} />
+      <span className="max-w-full truncate">{label}</span>
     </Link>
+  );
+}
+
+function WorkerNavIcon({ active, icon: Icon }: { active: boolean; icon: TabIcon }) {
+  const { pending } = useLinkStatus();
+  return (
+    <Icon className={cn("size-5", pending && "opacity-50")} strokeWidth={active ? 2.25 : 1.75} />
   );
 }
 

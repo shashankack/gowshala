@@ -5,7 +5,7 @@ import { employeeRequests, expenses, taskInstances } from "@/db/schema";
 import { DEFAULT_FARM_ID } from "@/lib/constants/farm";
 import { addFarmDays, farmDateKey, farmLocalToUtc, listFarmDateKeys } from "@/lib/formatting/farm-time";
 import { getFarmMilkDaySummary, getFarmMilkTrend } from "@/server/milk/service";
-import { getFinanceSummary } from "@/server/finance/service";
+import { getExpenseSpend, getFinanceSummary } from "@/server/finance/service";
 import { listInstancesForFarmDate } from "@/server/tasks/service";
 
 export async function getOpsDayReport(dateKey = farmDateKey(), farmId = DEFAULT_FARM_ID) {
@@ -59,12 +59,11 @@ export async function getOpsDayReport(dateKey = farmDateKey(), farmId = DEFAULT_
   };
 }
 
-export async function getMilkReport(farmId = DEFAULT_FARM_ID) {
-  const today = farmDateKey();
+export async function getMilkReport(farmId = DEFAULT_FARM_ID, dateKey = farmDateKey()) {
   const [todaySummary, trend7, trend30] = await Promise.all([
-    getFarmMilkDaySummary(today, farmId),
-    getFarmMilkTrend(7, farmId),
-    getFarmMilkTrend(30, farmId),
+    getFarmMilkDaySummary(dateKey, farmId),
+    getFarmMilkTrend(7, farmId, dateKey),
+    getFarmMilkTrend(30, farmId, dateKey),
   ]);
 
   const morningLitres = todaySummary.morning?.totalLitres ?? 0;
@@ -73,7 +72,7 @@ export async function getMilkReport(farmId = DEFAULT_FARM_ID) {
     rows.reduce((acc, row) => acc + row.totalLitres, 0);
 
   return {
-    dateKey: today,
+    dateKey,
     morningLitres,
     eveningLitres,
     dailyTotal: todaySummary.dailyTotal,
@@ -91,7 +90,7 @@ export async function getFinanceReport(farmId = DEFAULT_FARM_ID) {
   const start30 = addFarmDays(today, -29);
   const db = getDb();
 
-  const [summary, approved7, approved30, requestsApproved30] = await Promise.all([
+  const [summary, approved7, approved30, requestsApproved30, spend] = await Promise.all([
     getFinanceSummary(farmId),
     db
       .select({
@@ -134,6 +133,7 @@ export async function getFinanceReport(farmId = DEFAULT_FARM_ID) {
         ),
       )
       .get(),
+    getExpenseSpend(30, farmId),
   ]);
 
   return {
@@ -146,6 +146,8 @@ export async function getFinanceReport(farmId = DEFAULT_FARM_ID) {
     approved30Total: approved30?.total ?? 0,
     approved30Count: approved30?.count ?? 0,
     requestsApproved30: requestsApproved30?.count ?? 0,
+    daily: spend.daily,
+    byCategory: spend.byCategory,
   };
 }
 
@@ -159,13 +161,12 @@ export async function getReportsDashboard(farmId = DEFAULT_FARM_ID) {
 }
 
 /** Lightweight completion rate over last N farm days (by dueStartAt day). */
-export async function getOpsCompletionTrend(days = 7, farmId = DEFAULT_FARM_ID) {
-  const today = farmDateKey();
-  const start = addFarmDays(today, -(days - 1));
+export async function getOpsCompletionTrend(days = 7, farmId = DEFAULT_FARM_ID, endKey = farmDateKey()) {
+  const start = addFarmDays(endKey, -(days - 1));
   const keys = listFarmDateKeys(start, days - 1);
   const db = getDb();
   const rangeStart = farmLocalToUtc(start, "00:00").toISOString();
-  const rangeEnd = farmLocalToUtc(addFarmDays(today, 1), "00:00").toISOString();
+  const rangeEnd = farmLocalToUtc(addFarmDays(endKey, 1), "00:00").toISOString();
 
   const rows = await db
     .select({

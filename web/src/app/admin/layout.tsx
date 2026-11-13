@@ -6,15 +6,22 @@ import { requireOwnerMe } from "@/lib/api/auth";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminLayout({ children }: { children: ReactNode }) {
-  await requireOwnerMe();
+const FARM_TTL_MS = 5 * 60_000;
+let farmCache: { at: number; name: string } | null = null;
 
-  let farmName = "Gowshala";
+async function loadFarmName() {
+  if (farmCache && Date.now() - farmCache.at < FARM_TTL_MS) return farmCache.name;
   try {
     const res = await apiGet<{ data: { name: string } }>("/api/v1/owner", { view: "settings" });
-    farmName = res.data.name || farmName;
+    const name = res.data.name || "Gowshala";
+    farmCache = { at: Date.now(), name };
+    return name;
   } catch {
-    /* chrome still renders if the API is briefly unavailable */
+    return farmCache?.name ?? "Gowshala";
   }
+}
+
+export default async function AdminLayout({ children }: { children: ReactNode }) {
+  const [, farmName] = await Promise.all([requireOwnerMe(), loadFarmName()]);
   return <OwnerChrome farmName={farmName}>{children}</OwnerChrome>;
 }

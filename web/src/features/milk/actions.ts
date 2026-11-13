@@ -105,9 +105,9 @@ export async function saveMilkEntryAction(
 
   const parsed = z
     .object({
-      sessionId: z.string().uuid(),
-      cowId: z.string().uuid(),
-      litres: z.coerce.number().positive(),
+      sessionId: z.string().min(1),
+      cowId: z.string().min(1),
+      litres: z.coerce.number().positive().max(80),
       notes: z.string().optional(),
     })
     .safeParse({
@@ -117,7 +117,10 @@ export async function saveMilkEntryAction(
       notes: String(formData.get("notes") ?? "") || undefined,
     });
 
-  if (!parsed.success) return { error: t("errors.milk.invalidLitres") };
+  if (!parsed.success) {
+    const litresInvalid = parsed.error.issues.some((issue) => issue.path[0] === "litres");
+    return { error: t(litresInvalid ? "errors.milk.invalidLitres" : "errors.milk.failedSaveEntry") };
+  }
 
   try {
     await apiPost("/api/v1/milk", {

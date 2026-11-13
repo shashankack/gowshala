@@ -52,6 +52,23 @@ export async function POST(request: Request) {
         await deactivateEmployee(String(body.profileId), user.id);
         return jsonOk({ ok: true });
       }
+      case "update": {
+        const user = await requirePermission("employee.update");
+        const parsed = z
+          .object({
+            profileId: z.string().min(1),
+            employeeCode: z.string().min(1),
+            displayName: z.string().min(1),
+            phone: z.string().min(1),
+            team: z.string().optional(),
+            pin: z.string().regex(/^\d{4,6}$/).optional(),
+            role: z.enum(["EMPLOYEE", "SUPERVISOR"]),
+            employmentStatus: z.enum(["ACTIVE", "INACTIVE"]),
+          })
+          .parse(body);
+        await updateEmployee(parsed.profileId, { ...parsed, actorId: user.id });
+        return jsonOk({ ok: true });
+      }
       case "resetPin": {
         await requirePermission("employee.update");
         const parsed = z

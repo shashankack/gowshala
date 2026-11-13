@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
 import { StatusAlert } from "@/components/ui/status-alert";
-import { PageHeader, PageShell, Panel } from "@/components/layout/page-shell";
+import { PageHeader, PageShell } from "@/components/layout/page-shell";
 import { MilkCowBoard } from "@/features/milk/forms";
 import {
   completeMilkSessionAction,
@@ -102,16 +102,11 @@ export default async function AdminMilkSessionPage({
         </div>
       ) : null}
 
-      <Panel className="animate-rise-delay-1">
-        <MilkCowBoard
-          sessionId={sessionId}
-          sessionOpen={sessionOpen && canWrite}
-          recorded={board.recorded}
-          pending={board.pending}
-          totalLitres={board.totalLitres}
-          board={board.board}
-        />
-      </Panel>
+      <MilkCowBoard
+        sessionId={sessionId}
+        sessionOpen={sessionOpen && canWrite}
+        board={board.board}
+      />
     </PageShell>
   );
 }

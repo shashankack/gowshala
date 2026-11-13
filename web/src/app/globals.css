@@ -167,6 +167,16 @@ body {
   background: hsl(var(--primary) / 0.85);
 }
 
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  height: 0;
+  width: 0;
+}
+
 h1,
 h2,
 h3,
@@ -216,6 +226,30 @@ h3,
 
 .animate-rise-delay-2 {
   animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.nav-progress {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 80;
+  height: 2px;
+  transform-origin: left center;
+  background: #214b3a;
+  animation: nav-progress 0.9s ease-out forwards;
+}
+
+@keyframes nav-progress {
+  0% {
+    transform: scaleX(0.08);
+  }
+  40% {
+    transform: scaleX(0.45);
+  }
+  100% {
+    transform: scaleX(0.86);
+  }
 }
 
 .glass-panel {
@@ -400,6 +434,7 @@ select.field-control option:disabled {
   .animate-rise,
   .animate-rise-delay-1,
   .animate-rise-delay-2,
+  .nav-progress,
   .stat-tile {
     animation: none !important;
     transition: none !important;

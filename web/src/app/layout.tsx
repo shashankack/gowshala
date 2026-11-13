@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter, Mukta, Noto_Sans_Kannada } from "next/font/google";
 
+import { NavigationProgress } from "@/components/layout/navigation-progress";
 import {
   ThemeProvider,
   themeBootScript,
@@ -74,7 +75,10 @@ export default async function RootLayout({
       </head>
       <body className="min-h-dvh antialiased" style={fontVars}>
         <LocaleProvider locale={locale} dictionary={dictionary}>
-          <ThemeProvider>{children}</ThemeProvider>
+          <ThemeProvider>
+            <NavigationProgress />
+            {children}
+          </ThemeProvider>
         </LocaleProvider>
       </body>
     </html>

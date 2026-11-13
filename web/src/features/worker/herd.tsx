@@ -1,8 +1,9 @@
 "use client";
 
+import { ChevronRight, ScanLine } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { IconChevronRight, IconScan, IconSearch } from "@/components/icons";
+import { IconSearch } from "@/components/icons";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -44,14 +45,16 @@ export function HerdGrid({
     <div className="space-y-4">
       <h1 className="font-display text-4xl font-semibold text-primary">{title ?? t("worker.cow.list")}</h1>
       {showScan ? (
-        <Button asChild size="lg" className="h-12 w-full justify-between md:h-12">
-          <Link href="/employee/scan">
-            <span className="inline-flex items-center gap-2">
-              <IconScan className="size-5" /> {t("worker.today.scanCow")}
-            </span>
-            <IconChevronRight className="size-5" />
-          </Link>
-        </Button>
+        <Link
+          href="/employee/scan"
+          className="flex items-center gap-3 rounded-[1.5rem] bg-accent px-3 py-2.5 text-accent-foreground shadow-[0_16px_30px_-12px_hsl(46_70%_36%/0.8)]"
+        >
+          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-primary text-primary-foreground">
+            <ScanLine className="size-6" strokeWidth={2.25} />
+          </span>
+          <span className="min-w-0 flex-1 text-left text-base font-bold leading-tight">{t("worker.today.scanCow")}</span>
+          <ChevronRight className="size-5 shrink-0" />
+        </Link>
       ) : null}
       <div className="relative">
         <IconSearch className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />

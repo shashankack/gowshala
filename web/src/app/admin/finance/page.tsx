@@ -1,13 +1,14 @@
 import type { ComponentProps } from "react";
 import { redirect } from "next/navigation";
 
+import { CategoryBars, ColumnChart } from "@/components/admin/charts";
 import { Card } from "@/components/ui/card";
 import { StatusAlert } from "@/components/ui/status-alert";
 import { EmptyState } from "@/components/layout/empty-state";
 import { PageHeader, PageShell, Panel } from "@/components/layout/page-shell";
 import { DecisionButtons, AdminExpenseSetup } from "@/features/finance/forms";
 import { getTranslator } from "@/i18n/server";
-import { hasPermission, requireMe } from "@/lib/api/auth";
+import { afterGate, hasPermission, requireMe } from "@/lib/api/auth";
 import { apiGet } from "@/lib/api/client";
 
 export const dynamic = "force-dynamic";
@@ -59,6 +60,10 @@ type AdminFinanceResponse = {
   categories: SetupProps["categories"];
   presets: SetupProps["presets"];
   settings: { expenseCustomAllowed: boolean };
+  spend?: {
+    daily: { dateKey: string; total: number }[];
+    byCategory: { name: string; total: number }[];
+  };
 };
 
 function statusLabel(t: (key: string) => string, status: string) {
@@ -67,13 +72,25 @@ function statusLabel(t: (key: string) => string, status: string) {
   return label === key ? status : label;
 }
 
+function statusClass(status: string) {
+  if (status === "APPROVED") return "bg-primary/10 text-primary";
+  if (status === "REJECTED") return "bg-destructive/10 text-destructive";
+  return "bg-secondary text-secondary-foreground";
+}
+
 export default async function AdminFinancePage({
   searchParams,
 }: {
   searchParams?: Promise<{ error?: string }>;
 }) {
-  const me = await requireMe();
+  const session = requireMe();
+  const financePromise = afterGate(
+    session,
+    apiGet<AdminFinanceResponse>("/api/v1/finance", { view: "admin" }),
+  );
+  const me = await session;
   if (!hasPermission(me, "expense.read") && !hasPermission(me, "request.read")) {
+    void financePromise.catch(() => undefined);
     redirect("/login");
   }
 
@@ -87,8 +104,9 @@ export default async function AdminFinancePage({
   const canRejectRequest = hasPermission(me, "request.reject");
   const canManageSetup = hasPermission(me, "settings.manage") || canApproveExpense;
 
-  const { summary, pendingExpenses, pendingRequests, recent, categories, presets, settings } =
-    await apiGet<AdminFinanceResponse>("/api/v1/finance", { view: "admin" });
+  const { summary, pendingExpenses, pendingRequests, recent, categories, presets, settings, spend } =
+    await financePromise;
+  const waiting = pendingExpenses.length + pendingRequests.length;
 
   return (
     <PageShell width="wide">
@@ -129,13 +147,14 @@ export default async function AdminFinancePage({
         </Card>
       </div>
 
-      <Panel className="!p-0 overflow-hidden animate-rise-delay-1">
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(18rem,0.8fr)]">
+      <Panel className="!p-0 overflow-hidden">
         <div className="border-b border-border/60 px-4 py-3 sm:px-6">
           <h2 className="font-display text-lg font-semibold">
-            {t("admin.finance.pendingExpensesHeading", { count: pendingExpenses.length })}
+            {t("admin.finance.queueHeading", { count: waiting })}
           </h2>
         </div>
-        {pendingExpenses.length === 0 ? (
+        {waiting === 0 ? (
           <div className="px-4 py-6 sm:px-6">
             <EmptyState
               title={t("admin.finance.emptyPendingExpensesTitle")}
@@ -145,13 +164,19 @@ export default async function AdminFinancePage({
         ) : (
           <ul className="divide-y divide-border/50">
             {pendingExpenses.map((item) => (
-              <li key={item.id} className="space-y-3 px-4 py-3.5 sm:px-6">
-                <div>
-                  <p className="font-medium">
-                    ₹{item.amount.toFixed(2)} · {item.categoryName}
-                  </p>
-                  <p className="text-sm text-muted-foreground">
-                    {item.submitterName} · {item.expenseDate} · {item.description}
+              <li key={item.id} className="space-y-3 px-4 py-4 sm:px-6">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                      {t("finance.kindExpense")} · {item.categoryName}
+                    </p>
+                    <p className="mt-1 font-medium">{item.description}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {item.submitterName} · {item.expenseDate}
+                    </p>
+                  </div>
+                  <p className="shrink-0 font-display text-2xl font-semibold tabular-nums">
+                    ₹{Math.round(item.amount)}
                   </p>
                 </div>
                 {canApproveExpense || canRejectExpense ? (
@@ -159,35 +184,23 @@ export default async function AdminFinancePage({
                 ) : null}
               </li>
             ))}
-          </ul>
-        )}
-      </Panel>
-
-      <Panel className="!p-0 overflow-hidden">
-        <div className="border-b border-border/60 px-4 py-3 sm:px-6">
-          <h2 className="font-display text-lg font-semibold">
-            {t("admin.finance.pendingRequestsHeading", { count: pendingRequests.length })}
-          </h2>
-        </div>
-        {pendingRequests.length === 0 ? (
-          <div className="px-4 py-6 sm:px-6">
-            <EmptyState
-              title={t("admin.finance.emptyPendingRequestsTitle")}
-              hint={t("admin.finance.emptyPendingRequestsHint")}
-            />
-          </div>
-        ) : (
-          <ul className="divide-y divide-border/50">
             {pendingRequests.map((item) => (
-              <li key={item.id} className="space-y-3 px-4 py-3.5 sm:px-6">
-                <div>
-                  <p className="font-medium">
-                    {item.title} · {item.typeName}
-                    {item.amount != null ? ` · ₹${item.amount.toFixed(2)}` : ""}
-                  </p>
-                  <p className="text-sm text-muted-foreground">
-                    {item.submitterName} · {t(`finance.priority.${item.priority}`)} · {item.description}
-                  </p>
+              <li key={item.id} className="space-y-3 px-4 py-4 sm:px-6">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                      {t("finance.kindRequest")} · {item.typeName} · {t(`finance.priority.${item.priority}`)}
+                    </p>
+                    <p className="mt-1 font-medium">{item.title}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {item.submitterName} · {item.description}
+                    </p>
+                  </div>
+                  {item.amount != null ? (
+                    <p className="shrink-0 font-display text-2xl font-semibold tabular-nums">
+                      ₹{Math.round(item.amount)}
+                    </p>
+                  ) : null}
                 </div>
                 {canApproveRequest || canRejectRequest ? (
                   <DecisionButtons kind="request" id={item.id} />
@@ -198,52 +211,78 @@ export default async function AdminFinancePage({
         )}
       </Panel>
 
-      <Panel className="!p-0 overflow-hidden">
-        <div className="border-b border-border/60 px-4 py-3 sm:px-6">
-          <h2 className="font-display text-lg font-semibold">{t("admin.finance.recentHeading")}</h2>
-        </div>
-        {recent.expenses.length === 0 && recent.requests.length === 0 ? (
-          <div className="px-4 py-6 sm:px-6">
-            <EmptyState
-              title={t("admin.finance.emptyRecentTitle")}
-              hint={t("admin.finance.emptyRecentHint")}
-            />
+      <div className="space-y-4">
+        <Panel>
+          <h2 className="font-display text-lg font-semibold">{t("admin.reports.spendHeading")}</h2>
+          <div className="mt-4">
+            <CategoryBars rows={spend?.byCategory ?? []} />
           </div>
-        ) : (
-          <ul className="divide-y divide-border/50">
-            {recent.expenses.slice(0, 8).map((item) => (
-              <li key={`e-${item.id}`} className="px-4 py-3 sm:px-6">
-                <p className="font-medium">
-                  {t("finance.kindExpense")} · ₹{item.amount.toFixed(2)} · {statusLabel(t, item.status)}
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  {item.submitterName} · {item.categoryName} · {item.description}
-                </p>
-              </li>
-            ))}
-            {recent.requests.slice(0, 8).map((item) => (
-              <li key={`r-${item.id}`} className="px-4 py-3 sm:px-6">
-                <p className="font-medium">
-                  {t("finance.kindRequest")} · {item.title} · {statusLabel(t, item.status)}
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  {item.submitterName} · {item.typeName}
-                  {item.amount != null ? ` · ₹${item.amount.toFixed(2)}` : ""}
-                </p>
-              </li>
-            ))}
-          </ul>
-        )}
-      </Panel>
+        </Panel>
+        <Panel>
+          <h2 className="font-display text-lg font-semibold">{t("admin.reports.spendDaily")}</h2>
+          <ColumnChart rows={(spend?.daily ?? []).slice(-14)} valueKey="total" format="rupee" />
+        </Panel>
+        <Panel className="!p-0 overflow-hidden">
+          <div className="border-b border-border/60 px-4 py-3 sm:px-6">
+            <h2 className="font-display text-lg font-semibold">{t("admin.finance.recentHeading")}</h2>
+          </div>
+          {recent.expenses.length === 0 && recent.requests.length === 0 ? (
+            <div className="px-4 py-6 sm:px-6">
+              <EmptyState
+                title={t("admin.finance.emptyRecentTitle")}
+                hint={t("admin.finance.emptyRecentHint")}
+              />
+            </div>
+          ) : (
+            <ul className="divide-y divide-border/50">
+              {recent.expenses.slice(0, 6).map((item) => (
+                <li key={`e-${item.id}`} className="flex items-start justify-between gap-3 px-4 py-3 sm:px-6">
+                  <div className="min-w-0">
+                    <p className="truncate font-medium">{item.description}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {item.submitterName} · {item.categoryName}
+                    </p>
+                  </div>
+                  <div className="shrink-0 text-right">
+                    <p className="font-semibold tabular-nums">₹{Math.round(item.amount)}</p>
+                    <span className={`mt-1 inline-flex rounded-full px-2 py-0.5 text-[0.65rem] font-semibold ${statusClass(item.status)}`}>
+                      {statusLabel(t, item.status)}
+                    </span>
+                  </div>
+                </li>
+              ))}
+              {recent.requests.slice(0, 4).map((item) => (
+                <li key={`r-${item.id}`} className="flex items-start justify-between gap-3 px-4 py-3 sm:px-6">
+                  <div className="min-w-0">
+                    <p className="truncate font-medium">{item.title}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {item.submitterName} · {item.typeName}
+                    </p>
+                  </div>
+                  <span className={`shrink-0 rounded-full px-2 py-0.5 text-[0.65rem] font-semibold ${statusClass(item.status)}`}>
+                    {statusLabel(t, item.status)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Panel>
+      </div>
+      </div>
 
       {canManageSetup ? (
-        <Panel className="animate-rise-delay-1">
-          <AdminExpenseSetup
-            categories={categories}
-            presets={presets}
-            customAllowed={settings.expenseCustomAllowed}
-          />
-        </Panel>
+        <details className="rounded-[1.4rem] bg-card px-4 py-3 ring-1 ring-foreground/10 sm:px-6">
+          <summary className="cursor-pointer font-display text-lg font-semibold">
+            {t("admin.finance.setupHeading")}
+          </summary>
+          <div className="pt-4">
+            <AdminExpenseSetup
+              categories={categories}
+              presets={presets}
+              customAllowed={settings.expenseCustomAllowed}
+            />
+          </div>
+        </details>
       ) : null}
     </PageShell>
   );

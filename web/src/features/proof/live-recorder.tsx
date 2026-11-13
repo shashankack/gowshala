@@ -33,6 +33,7 @@ export function LiveProofRecorder({
   autoOpenCamera = false,
   variant = "card",
   proofPhase = "PRIMARY",
+  compact = false,
 }: {
   taskId: string;
   minSeconds: number;
@@ -41,6 +42,7 @@ export function LiveProofRecorder({
   autoOpenCamera?: boolean;
   variant?: "card" | "plain";
   proofPhase?: "PRIMARY" | "BEFORE" | "AFTER";
+  compact?: boolean;
 }) {
   const t = useT();
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -333,9 +335,11 @@ export function LiveProofRecorder({
           : "space-y-3"
       }
     >
-      <p className="text-sm text-muted-foreground">
-        {t("proof.recorder.hint", { min: minSeconds, max: maxSeconds })}
-      </p>
+      {compact ? null : (
+        <p className="text-sm text-muted-foreground">
+          {t("proof.recorder.hint", { min: minSeconds, max: maxSeconds })}
+        </p>
+      )}
 
       {showPreview ? (
         <video
@@ -343,7 +347,7 @@ export function LiveProofRecorder({
           muted
           autoPlay
           playsInline
-          className="aspect-[3/4] w-full rounded-lg bg-black object-cover"
+          className={compact ? "aspect-[3/4] w-full rounded-xl bg-black object-cover" : "aspect-[3/4] w-full rounded-lg bg-black object-cover"}
         />
       ) : null}
 

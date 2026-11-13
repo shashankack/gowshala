@@ -15,6 +15,12 @@ export function toFarmParts(date = new Date()) {
   };
 }
 
+/** A `YYYY-MM-DD` query value, or today when it is missing or not a date. */
+export function readFarmDate(value: string | string[] | undefined, today = farmDateKey()) {
+  const raw = Array.isArray(value) ? value[0] : value;
+  return raw && /^\d{4}-\d{2}-\d{2}$/.test(raw) ? raw : today;
+}
+
 export function farmDateKey(date = new Date()) {
   const p = toFarmParts(date);
   return `${p.year}-${String(p.month).padStart(2, "0")}-${String(p.day).padStart(2, "0")}`;

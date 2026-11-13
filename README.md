@@ -27,10 +27,13 @@ pnpm dev:web
 
 Point `API_BASE_URL` and `NEXT_PUBLIC_API_BASE_URL` in `web/.env.local` at `http://127.0.0.1:8787`.
 
-### Demo accounts (after `pnpm db:seed:local`)
+### Demo accounts (after `pnpm db:seed:demo`)
+
+PIN `123456` for every staff account.
 
 - Admin: `admin@gowshala.local` / `Admin123!`
-- Worker: `9876543210` or `EMP001` / PIN `123456`
+- Supervisor: `SUP001` or `9811100111` (Suresh)
+- Employees: `EMP001` Ramesh, `EMP002` Paras, `EMP003` Santosh
 
 ## API
 

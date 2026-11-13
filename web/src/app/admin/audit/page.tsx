@@ -1,7 +1,7 @@
 import { EmptyState } from "@/components/layout/empty-state";
 import { PageHeader, PageShell, Panel } from "@/components/layout/page-shell";
 import { getTranslator } from "@/i18n/server";
-import { requirePermissionMe } from "@/lib/api/auth";
+import { afterGate, requirePermissionMe } from "@/lib/api/auth";
 import { apiData } from "@/lib/api/data";
 
 export const dynamic = "force-dynamic";
@@ -32,10 +32,12 @@ function eventLabel(t: (key: string) => string, event: string) {
 }
 
 export default async function AdminAuditPage() {
-  await requirePermissionMe("audit.read");
-
+  const logsPromise = afterGate(
+    requirePermissionMe("audit.read"),
+    apiData<AuditLog[]>("/api/v1/audit", { limit: "150" }),
+  );
   const t = await getTranslator();
-  const logs = await apiData<AuditLog[]>("/api/v1/audit", { limit: "150" });
+  const logs = await logsPromise;
 
   return (
     <PageShell>

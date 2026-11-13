@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, gte, inArray, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gte, inArray, lte, sql } from "drizzle-orm";
 
 import { getDb } from "@/db/client";
 import { cows, milkEntries, milkSessions, users } from "@/db/schema";
@@ -291,10 +291,9 @@ export async function getFarmMilkDaySummary(dateKey = farmDateKey(), farmId = DE
   return { dateKey, sessions, morning, evening, custom, dailyTotal };
 }
 
-/** Last N farm days of total litres (inclusive of today). */
-export async function getFarmMilkTrend(days = 7, farmId = DEFAULT_FARM_ID) {
-  const today = farmDateKey();
-  const start = addFarmDays(today, -(days - 1));
+/** Last N farm days of total litres, inclusive of `endKey`. */
+export async function getFarmMilkTrend(days = 7, farmId = DEFAULT_FARM_ID, endKey = farmDateKey()) {
+  const start = addFarmDays(endKey, -(days - 1));
   const db = getDb();
 
   const rows = await db
@@ -304,7 +303,13 @@ export async function getFarmMilkTrend(days = 7, farmId = DEFAULT_FARM_ID) {
     })
     .from(milkSessions)
     .leftJoin(milkEntries, eq(milkEntries.sessionId, milkSessions.id))
-    .where(and(eq(milkSessions.farmId, farmId), gte(milkSessions.farmDate, start)))
+    .where(
+      and(
+        eq(milkSessions.farmId, farmId),
+        gte(milkSessions.farmDate, start),
+        lte(milkSessions.farmDate, endKey),
+      ),
+    )
     .groupBy(milkSessions.farmDate)
     .orderBy(asc(milkSessions.farmDate))
     .all();

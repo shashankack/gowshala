@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { Video } from "lucide-react";
+import { useState, type ReactNode } from "react";
 import Link from "next/link";
-import { IconChevronRight, IconPin } from "@/components/icons";
+import { IconPin } from "@/components/icons";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -69,7 +70,7 @@ export function TaskWorkspace({ task, error }: { task: WorkerTask; error?: strin
     <div className="space-y-4">
       <div className="overflow-hidden rounded-[1.4rem]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={categoryImage(task.categoryName)} alt="" className="h-40 w-full object-cover" />
+        <img src={categoryImage(task.categoryName)} alt="" className="h-60 w-full object-cover" />
       </div>
       <div className="flex items-start justify-between gap-3">
         <div>
@@ -100,34 +101,61 @@ export function TaskWorkspace({ task, error }: { task: WorkerTask; error?: strin
       ) : null}
 
       {needsVideo && !done ? (
-        <section className="grid gap-3">
-          <ProofSlot
-            title={t("worker.task.before")}
-            ready={Boolean(beforeId)}
-            actionLabel={t("worker.task.recordBefore")}
-            onOpen={() => void openRecorder("BEFORE")}
-          />
-          <ProofSlot
-            title={t("worker.task.after")}
-            ready={Boolean(afterId)}
-            actionLabel={t("worker.task.recordAfter")}
-            onOpen={() => void openRecorder("AFTER")}
-          />
-          {recording ? (
-            <LiveProofRecorder
-              key={recording}
-              taskId={task.id}
-              minSeconds={task.proofMinSeconds}
-              maxSeconds={task.proofMaxSeconds}
-              proofPhase={recording}
-              autoOpenCamera
-              onConfirmed={(proofId) => {
-                if (recording === "BEFORE") setBeforeId(proofId ?? "saved");
-                if (recording === "AFTER") setAfterId(proofId ?? "saved");
-                setRecording(null);
-              }}
-            />
-          ) : null}
+        <section className="space-y-3">
+          <div className="grid grid-cols-2 gap-3">
+            <ProofCard
+              title={t("worker.task.before")}
+              ready={Boolean(beforeId)}
+              proofId={beforeId}
+              active={recording === "BEFORE"}
+              actionLabel={t("worker.task.recordBefore")}
+              retakeLabel={t("proof.recorder.retake")}
+              onOpen={() => void openRecorder("BEFORE")}
+            >
+              {recording === "BEFORE" ? (
+                <LiveProofRecorder
+                  key="BEFORE"
+                  taskId={task.id}
+                  minSeconds={task.proofMinSeconds}
+                  maxSeconds={task.proofMaxSeconds}
+                  proofPhase="BEFORE"
+                  autoOpenCamera
+                  compact
+                  variant="plain"
+                  onConfirmed={(proofId) => {
+                    setBeforeId(proofId ?? "saved");
+                    setRecording(null);
+                  }}
+                />
+              ) : null}
+            </ProofCard>
+            <ProofCard
+              title={t("worker.task.after")}
+              ready={Boolean(afterId)}
+              proofId={afterId}
+              active={recording === "AFTER"}
+              actionLabel={t("worker.task.recordAfter")}
+              retakeLabel={t("proof.recorder.retake")}
+              onOpen={() => void openRecorder("AFTER")}
+            >
+              {recording === "AFTER" ? (
+                <LiveProofRecorder
+                  key="AFTER"
+                  taskId={task.id}
+                  minSeconds={task.proofMinSeconds}
+                  maxSeconds={task.proofMaxSeconds}
+                  proofPhase="AFTER"
+                  autoOpenCamera
+                  compact
+                  variant="plain"
+                  onConfirmed={(proofId) => {
+                    setAfterId(proofId ?? "saved");
+                    setRecording(null);
+                  }}
+                />
+              ) : null}
+            </ProofCard>
+          </div>
           <p className="text-sm text-muted-foreground">
             {t("worker.video.hint", { min: task.proofMinSeconds, max: task.proofMaxSeconds })}
           </p>
@@ -195,30 +223,64 @@ export function TaskWorkspace({ task, error }: { task: WorkerTask; error?: strin
   );
 }
 
-function ProofSlot({
+function ProofCard({
   title,
   ready,
+  proofId,
+  active,
   actionLabel,
+  retakeLabel,
   onOpen,
+  children,
 }: {
   title: string;
   ready: boolean;
+  proofId: string | null;
+  active: boolean;
   actionLabel: string;
+  retakeLabel: string;
   onOpen: () => void;
+  children?: ReactNode;
 }) {
+  const savedClip = proofId && proofId !== "saved" ? proofId : null;
+
   return (
-    <Button
-      type="button"
-      variant="outline"
-      onClick={onOpen}
-      className="h-auto justify-between whitespace-normal rounded-2xl px-4 py-3 text-left font-normal"
-    >
-      <span>
-        <span className="block text-sm text-muted-foreground">{title}</span>
-        <span className="block font-semibold text-primary">{ready ? "✓" : actionLabel}</span>
-      </span>
-      <IconChevronRight className="size-5 text-muted-foreground" />
-    </Button>
+    <Card className={`gap-3 rounded-[1.4rem] p-3 shadow-none ${active ? "ring-2 ring-primary" : ""}`}>
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="text-sm font-semibold text-primary">{title}</h2>
+        {ready ? <span className="text-xs font-semibold text-primary">✓</span> : null}
+      </div>
+      {children ?? (
+        savedClip ? (
+          <video
+            key={savedClip}
+            controls
+            playsInline
+            className="aspect-[3/4] w-full rounded-xl bg-black object-cover"
+            src={`/api/v1/proofs/${savedClip}/media`}
+          />
+        ) : (
+          <button
+            type="button"
+            onClick={onOpen}
+            className="grid aspect-[3/4] w-full place-items-center rounded-xl bg-secondary text-primary"
+          >
+            <Video className="size-8" strokeWidth={1.75} />
+          </button>
+        )
+      )}
+      {children ? null : (
+        <Button
+          type="button"
+          size="sm"
+          variant={ready ? "secondary" : "default"}
+          className="h-auto min-h-9 w-full whitespace-normal px-2 py-2 text-center leading-tight"
+          onClick={onOpen}
+        >
+          {ready ? retakeLabel : actionLabel}
+        </Button>
+      )}
+    </Card>
   );
 }
 
