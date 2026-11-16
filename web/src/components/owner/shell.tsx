@@ -170,7 +170,7 @@ export function OwnerChrome({
 
         <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto">{children}</div>
 
-        <nav className="shrink-0 px-3 pb-[max(0.7rem,env(safe-area-inset-bottom))] pt-2 md:hidden">
+        <nav className="dock-pad shrink-0 px-3 pt-2 md:hidden">
           <div className="grid grid-cols-4 gap-1 rounded-[1.75rem] bg-card/95 p-1.5 shadow-[0_18px_40px_-20px_hsl(153_28%_12%/0.5)] ring-1 ring-foreground/10 backdrop-blur-xl">
             {MOBILE_TABS.map((tab) => (
               <NavLink

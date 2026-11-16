@@ -125,6 +125,7 @@
 html {
   color-scheme: light;
   scroll-behavior: smooth;
+  background: #f4efe6;
 }
 
 html.dark {
@@ -134,7 +135,7 @@ html.dark {
 body {
   margin: 0;
   min-height: 100dvh;
-  background: #e8e0d0;
+  background: #f4efe6;
   color: hsl(var(--foreground));
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
@@ -332,6 +333,11 @@ h3,
   background: hsl(var(--card));
   border: 1px solid hsl(var(--border));
   box-shadow: 0 -8px 28px hsl(var(--glass-shadow));
+}
+
+/* Clears the system navigation bar when Android reports no safe-area inset. */
+.dock-pad {
+  padding-bottom: max(0.7rem, env(safe-area-inset-bottom, 0px), var(--dock-bottom, 0px));
 }
 
 select.field-control {

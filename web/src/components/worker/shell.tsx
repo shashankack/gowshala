@@ -95,7 +95,7 @@ export function WorkerNav() {
   const onScan = pathname.startsWith("/employee/scan");
 
   return (
-    <nav className="mx-auto w-full max-w-xl shrink-0 px-3 pb-[max(0.7rem,env(safe-area-inset-bottom))] pt-2 print:hidden">
+    <nav className="dock-pad mx-auto w-full max-w-xl shrink-0 px-3 pt-2 print:hidden">
       <div className="grid grid-cols-5 gap-1 rounded-[1.75rem] bg-card/95 p-1.5 shadow-[0_18px_40px_-20px_hsl(153_28%_12%/0.5)] ring-1 ring-foreground/10 backdrop-blur-xl">
         {[today, tasks].map((item) => (
           <NavLink
