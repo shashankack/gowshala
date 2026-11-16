@@ -50,9 +50,8 @@ export default async function AdminMilkPage({
 }: {
   searchParams?: Promise<{ error?: string; date?: string }>;
 }) {
-  const paramsPromise = searchParams ? searchParams : Promise.resolve({});
-  const early = await paramsPromise;
-  const farmDate = readFarmDate(early.date);
+  const params = (await searchParams) ?? {};
+  const farmDate = readFarmDate(params.date);
   const milkPromise = afterGate(
     requirePermissionMe("milk.read"),
     Promise.all([
@@ -61,7 +60,6 @@ export default async function AdminMilkPage({
     ]),
   );
   const t = await getTranslator();
-  const params = early;
   const [day, trend] = await milkPromise;
   const summary = day.summary;
   const defaultShift = suggestMilkShift(toFarmParts().hour);
