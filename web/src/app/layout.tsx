@@ -4,6 +4,7 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter, Mukta, Noto_Sans_Kannada } from "next/font/google";
 
 import { NavigationProgress } from "@/components/layout/navigation-progress";
+import { RegisterServiceWorker } from "@/components/pwa/register-sw";
 import {
   ThemeProvider,
   themeBootScript,
@@ -39,15 +40,28 @@ const kannada = Noto_Sans_Kannada({
 });
 
 export const metadata: Metadata = {
+  applicationName: "Gowshala",
   title: "Gowshala - Your gowshala, every day",
   description: "Daily gowshala work, cow-wise records, every day.",
+  appleWebApp: {
+    capable: true,
+    title: "Gowshala",
+    statusBarStyle: "default",
+  },
+  icons: {
+    icon: [
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
+  },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#f6f0e4",
+  themeColor: "#F4EFE6",
 };
 
 export default async function RootLayout({
@@ -70,11 +84,13 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <meta name="apple-mobile-web-app-capable" content="yes" />
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>
       <body className="min-h-dvh antialiased" style={fontVars}>
         <LocaleProvider locale={locale} dictionary={dictionary}>
           <ThemeProvider>
+            <RegisterServiceWorker />
             <NavigationProgress />
             {children}
           </ThemeProvider>

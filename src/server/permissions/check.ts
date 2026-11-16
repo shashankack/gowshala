@@ -5,7 +5,14 @@ import { permissions, rolePermissions, roles, userRoles } from "@/db/schema";
 import type { PermissionCode, RoleCode } from "@/lib/constants/permissions";
 import { getSessionUser, requireUser, type SessionUser } from "@/server/auth/session";
 
+const ACCESS_CACHE_MS = 60_000;
+const roleCache = new Map<string, { at: number; roles: RoleCode[] }>();
+const permissionCache = new Map<string, { at: number; permissions: PermissionCode[] }>();
+
 export async function getUserRoles(userId: string): Promise<RoleCode[]> {
+  const hit = roleCache.get(userId);
+  if (hit && Date.now() - hit.at < ACCESS_CACHE_MS) return hit.roles;
+
   const db = getDb();
   const rows = await db
     .select({ code: roles.code })
@@ -14,10 +21,16 @@ export async function getUserRoles(userId: string): Promise<RoleCode[]> {
     .where(eq(userRoles.userId, userId))
     .all();
 
-  return rows.map((r) => r.code as RoleCode);
+  const roleList = rows.map((r) => r.code as RoleCode);
+  if (roleCache.size > 200) roleCache.clear();
+  roleCache.set(userId, { at: Date.now(), roles: roleList });
+  return roleList;
 }
 
 export async function getUserPermissions(userId: string): Promise<PermissionCode[]> {
+  const hit = permissionCache.get(userId);
+  if (hit && Date.now() - hit.at < ACCESS_CACHE_MS) return hit.permissions;
+
   const db = getDb();
   const rows = await db
     .select({ code: permissions.code })
@@ -27,7 +40,10 @@ export async function getUserPermissions(userId: string): Promise<PermissionCode
     .where(eq(userRoles.userId, userId))
     .all();
 
-  return [...new Set(rows.map((r) => r.code as PermissionCode))];
+  const permissionList = [...new Set(rows.map((r) => r.code as PermissionCode))];
+  if (permissionCache.size > 200) permissionCache.clear();
+  permissionCache.set(userId, { at: Date.now(), permissions: permissionList });
+  return permissionList;
 }
 
 export async function userHasPermission(userId: string, permission: PermissionCode) {
