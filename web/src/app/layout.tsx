@@ -12,6 +12,7 @@ import {
 import { getDictionary } from "@/i18n/get-dictionary";
 import { LocaleProvider } from "@/i18n/locale-provider";
 import { getLocale } from "@/i18n/server";
+import { getSiteUrl, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "@/lib/seo";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -40,12 +41,36 @@ const kannada = Noto_Sans_Kannada({
 });
 
 export const metadata: Metadata = {
-  applicationName: "Gowshala",
-  title: "Gowshala - Your gowshala, every day",
-  description: "Daily gowshala work, cow-wise records, every day.",
+  metadataBase: new URL(getSiteUrl()),
+  applicationName: SITE_NAME,
+  title: {
+    absolute: SITE_NAME,
+  },
+  description: SITE_DESCRIPTION,
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [
+      {
+        url: "/icons/icon-512.png",
+        width: 512,
+        height: 512,
+        alt: SITE_NAME,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary",
+    images: ["/icons/icon-512.png"],
+  },
   appleWebApp: {
     capable: true,
-    title: "Gowshala",
+    title: SITE_NAME,
     statusBarStyle: "default",
   },
   icons: {

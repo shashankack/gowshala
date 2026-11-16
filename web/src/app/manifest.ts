@@ -5,7 +5,8 @@ export default function manifest(): MetadataRoute.Manifest {
     id: "/",
     name: "Gowshala",
     short_name: "Gowshala",
-    description: "Daily gowshala work, cow-wise records, every day.",
+    description:
+      "Daily gaushala work in one place. Record milk, tasks, the herd, and expenses.",
     start_url: "/",
     scope: "/",
     display: "standalone",
