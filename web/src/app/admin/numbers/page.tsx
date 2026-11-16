@@ -27,16 +27,32 @@ export default async function NumbersPage({
     <>
       <OwnerBackBar title={t("owner.numbers.title")} />
       <OwnerMain>
-        <section className="grid grid-cols-2 gap-3">
-          <Tile label={t("owner.numbers.milk")} value={`${data.litres.toFixed(1)} L`} />
-          <Tile label={t("owner.numbers.income")} value={rupees(data.income)} />
-          <Tile label={t("owner.numbers.expenses")} value={rupees(data.expenses)} />
-          <Tile label={t("owner.numbers.balance")} value={rupees(data.balance)} />
+        <section className="rounded-[1.4rem] bg-primary p-5 text-primary-foreground">
+          <p className="text-sm text-primary-foreground/75">{t("owner.numbers.balance")}</p>
+          <p className="mt-1 font-display text-5xl font-semibold">{rupees(data.balance)}</p>
+          <div className="mt-4 flex gap-6">
+            <div>
+              <p className="text-xs text-primary-foreground/70">{t("owner.numbers.income")}</p>
+              <p className="text-lg font-semibold">{rupees(data.income)}</p>
+            </div>
+            <div>
+              <p className="text-xs text-primary-foreground/70">{t("owner.numbers.expenses")}</p>
+              <p className="text-lg font-semibold">− {rupees(data.expenses)}</p>
+            </div>
+          </div>
         </section>
-        <p className="text-sm text-muted-foreground">
-          {t("owner.finance.rate")} ₹{data.milkRate} {t("owner.finance.perLitre")}
-        </p>
-        <p className="text-sm text-muted-foreground">{t("owner.finance.note")}</p>
+        <div className="flex items-center justify-between rounded-[1.4rem] bg-card px-4 py-3 ring-1 ring-foreground/10">
+          <div>
+            <p className="text-sm text-muted-foreground">{t("owner.finance.rate")}</p>
+            <p className="font-semibold text-primary">
+              {rupees(data.milkRate)} / {t("owner.finance.perLitre")}
+            </p>
+          </div>
+          <div className="text-right">
+            <p className="text-sm text-muted-foreground">{t("owner.numbers.milk")}</p>
+            <p className="font-semibold text-primary">{data.litres.toFixed(1)} L</p>
+          </div>
+        </div>
         {query.saved ? <StatusAlert tone="success">{t("owner.settings.saved")}</StatusAlert> : null}
         {query.error?.startsWith("errors.") ? (
           <StatusAlert tone="error">{t(query.error)}</StatusAlert>
@@ -60,9 +76,12 @@ export default async function NumbersPage({
               {data.milkByCow.map((row, index) => (
                 <li key={row.cowId}>
                   {index > 0 ? <Separator className="mb-2" /> : null}
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="font-semibold text-primary">{row.name}</span>
-                    <span>{row.litres.toFixed(1)} L</span>
+                  <div className="flex items-center justify-between gap-3 text-sm">
+                    <span className="min-w-0">
+                      <span className="block font-semibold text-primary">{row.name}</span>
+                      <span className="text-muted-foreground">{row.litres.toFixed(1)} L</span>
+                    </span>
+                    <span className="font-semibold text-primary">{rupees(row.litres * data.milkRate)}</span>
                   </div>
                 </li>
               ))}
@@ -71,14 +90,5 @@ export default async function NumbersPage({
         </Card>
       </OwnerMain>
     </>
-  );
-}
-
-function Tile({ label, value }: { label: string; value: string }) {
-  return (
-    <Card className="gap-0 px-3 py-4">
-      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{label}</p>
-      <p className="mt-1 font-display text-2xl font-semibold text-primary">{value}</p>
-    </Card>
   );
 }

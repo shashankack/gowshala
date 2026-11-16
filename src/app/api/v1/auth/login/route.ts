@@ -25,7 +25,7 @@ export async function POST(request: Request) {
       return jsonError(new Error("errors.auth.loginFailed"));
     }
 
-    // Do not set Worker cookie — Vercel BFF holds the token.
+    // Do not set Worker cookie  Vercel BFF holds the token.
     const opts = { setCookie: false as const };
     const result =
       parsed.data.mode === "admin"

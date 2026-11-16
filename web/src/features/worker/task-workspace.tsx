@@ -13,7 +13,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { LiveProofRecorder } from "@/features/proof/live-recorder";
 import { SpeakButton } from "@/features/worker/speak-button";
 import { spokenTask } from "@/i18n/spoken-task";
-import { categoryImage, farmTimeLabel, instructionSteps, isTaskDone } from "@/features/worker/format";
+import { categoryImage, farmTimeLabel, instructionSteps, isTaskDone, splitTaskNote } from "@/features/worker/format";
 import {
   completeWorkerTaskAction,
   ensureTaskStartedAction,
@@ -32,6 +32,9 @@ export function TaskWorkspace({ task, error }: { task: WorkerTask; error?: strin
   const [listening, setListening] = useState(false);
   const ready = !needsVideo || Boolean((beforeId && afterId) || task.primaryProofId);
   const steps = instructionSteps(task.instructions);
+  const savedNote = splitTaskNote(task.note);
+  const [qty, setQty] = useState(savedNote.quantity);
+  const needsCow = /milk|cow|health/i.test(`${task.categoryName} ${task.name}`);
 
   async function openRecorder(phase: "BEFORE" | "AFTER") {
     await ensureTaskStartedAction(task.id);
@@ -169,20 +172,46 @@ export function TaskWorkspace({ task, error }: { task: WorkerTask; error?: strin
           <Label htmlFor="task-note" className="font-semibold text-primary">
             {t("worker.task.addNote")}
           </Label>
+          {task.quantityRequired ? (
+            <div>
+              <p className="text-sm font-semibold text-primary">{t("worker.task.enterData")}</p>
+              <div className="mt-2 flex items-center gap-2">
+                <Button
+                  type="button"
+                  variant="secondary"
+                  className="size-12 rounded-full text-xl text-primary"
+                  onClick={() => setQty((value) => bumpQty(value, -1, task.quantityUnit))}
+                >
+                  −
+                </Button>
+                <input
+                  name="quantity"
+                  inputMode="decimal"
+                  value={qty}
+                  onChange={(event) => setQty(event.target.value.replace(/[^\d.]/g, ""))}
+                  className="h-12 w-24 rounded-2xl bg-secondary text-center font-display text-2xl text-primary outline-none"
+                />
+                <Button
+                  type="button"
+                  variant="secondary"
+                  className="size-12 rounded-full text-xl text-primary"
+                  onClick={() => setQty((value) => bumpQty(value, 1, task.quantityUnit))}
+                >
+                  +
+                </Button>
+                {task.quantityUnit ? <span className="text-sm text-muted-foreground">{task.quantityUnit}</span> : null}
+                <input type="hidden" name="unit" value={task.quantityUnit ?? ""} />
+              </div>
+            </div>
+          ) : null}
           <Textarea
             id="task-note"
             name="body"
-            defaultValue={task.note ?? ""}
+            defaultValue={savedNote.text}
             rows={3}
             className="bg-secondary text-sm"
             placeholder={t("worker.media.typeOrSpeak")}
           />
-          {task.quantityRequired ? (
-            <p className="text-xs text-muted-foreground">
-              {t("worker.task.enterData")}
-              {task.quantityUnit ? ` (${task.quantityUnit})` : ""}
-            </p>
-          ) : null}
           <div className="flex gap-2">
             <Button
               type="button"
@@ -216,6 +245,11 @@ export function TaskWorkspace({ task, error }: { task: WorkerTask; error?: strin
         </form>
       )}
 
+      {needsCow ? (
+        <Link href="/employee/scan" className="block text-center text-sm font-semibold text-primary">
+          {t("worker.today.scanCow")}
+        </Link>
+      ) : null}
       <Link href={`/employee/problems?task=${task.id}`} className="block text-center text-sm font-semibold text-destructive">
         {t("worker.task.reportProblem")}
       </Link>
@@ -282,6 +316,12 @@ function ProofCard({
       )}
     </Card>
   );
+}
+
+function bumpQty(value: string, direction: number, unit: string | null) {
+  const step = unit && /l|litre|ली/i.test(unit) ? 0.5 : 1;
+  const next = Math.max(0, (Number(value) || 0) + direction * step);
+  return String(Math.round(next * 10) / 10);
 }
 
 type DictationSession = {

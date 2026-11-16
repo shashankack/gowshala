@@ -85,7 +85,7 @@ export function OwnerChrome({
 
   return (
     <div className="owner-app fixed inset-0 flex overflow-hidden bg-[hsl(var(--background))] text-[hsl(var(--foreground))] print:static print:inset-auto print:h-auto print:overflow-visible">
-      {/* Desktop sidebar — stays on screen; the page column scrolls on its own. */}
+      {/* Desktop sidebar  stays on screen; the page column scrolls on its own. */}
       <aside className="hidden h-full w-60 shrink-0 flex-col border-r border-[hsl(var(--border))] bg-[hsl(var(--card))] md:flex">
         <div className="flex items-center gap-3 px-4 py-5">
           <GowshalaMark className="size-9 shrink-0" />

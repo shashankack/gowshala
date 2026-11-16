@@ -98,7 +98,7 @@ export function OwnerHome({ data }: { data: OwnerDashboard }) {
             {storyAreas.map((area) => (
               <Link
                 key={area.name}
-                href="/admin/stories"
+                href={`/admin/stories?play=story&area=${encodeURIComponent(area.name)}`}
                 className="flex w-[72px] shrink-0 flex-col items-center gap-1.5"
               >
                 <span className="rounded-full bg-gradient-to-tr from-accent via-primary/60 to-primary p-[2.5px]">
@@ -118,7 +118,7 @@ export function OwnerHome({ data }: { data: OwnerDashboard }) {
       </Card>
 
       {data.stories.length > 0 ? (
-        <Link href="/admin/stories" className="relative block h-52 w-full overflow-hidden rounded-[1.25rem] text-left">
+        <Link href="/admin/stories?play=recap" className="relative block h-52 w-full overflow-hidden rounded-[1.25rem] text-left">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/feeding.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/20" />

@@ -3,7 +3,7 @@ import { ChevronDown } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
-/** Native select styled like shadcn — works with FormData / uncontrolled forms. */
+/** Native select styled like shadcn  works with FormData / uncontrolled forms. */
 export type SelectProps = React.SelectHTMLAttributes<HTMLSelectElement>;
 
 const Select = React.forwardRef<HTMLSelectElement, SelectProps>(

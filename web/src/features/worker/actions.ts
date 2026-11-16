@@ -33,16 +33,21 @@ export async function completeWorkerTaskAction(formData: FormData) {
   revalidatePath("/employee/today");
   revalidatePath("/employee/tasks");
   revalidatePath("/employee/history");
-  redirect("/employee/today");
+  redirect("/employee/today?done=1");
 }
 
 export async function saveTaskNoteAction(formData: FormData) {
   const taskId = String(formData.get("taskId") ?? "");
+  const quantity = String(formData.get("quantity") ?? "").trim();
+  const unit = String(formData.get("unit") ?? "").trim();
+  const text = String(formData.get("body") ?? "").trim();
+  const measured = quantity ? `${quantity}${unit ? ` ${unit}` : ""}` : "";
+  const body = [measured, text].filter(Boolean).join("\n");
   try {
     await apiPost("/api/v1/worker", {
       action: "saveNote",
       taskId,
-      body: String(formData.get("body") ?? ""),
+      body,
     });
   } catch (error) {
     if (isAuthError(error)) redirect("/login");

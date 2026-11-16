@@ -75,8 +75,8 @@
     "problems": "Problems"
   },
   "home": {
-    "tagline": "Your gaushala. Visible every day.",
-    "heroLine1": "Your gaushala.",
+    "tagline": "Your gowshala. Visible every day.",
+    "heroLine1": "Your gowshala.",
     "heroLine2": "Visible every day.",
     "guestSubtitle": "A good day starts with care tasks, milk, and approvals for the farm.",
     "welcomeBack": "Welcome back, {{displayName}}.",
@@ -87,11 +87,11 @@
     "welcomeEyebrow": "Welcome to Gowshala",
     "intro": "Login to see today’s work.",
     "introDevBypass": "Login to see today’s work (dev bypass is on for employee PIN on desktop).",
-    "heroLine1": "Your gaushala.",
+    "heroLine1": "Your gowshala.",
     "heroLine2": "Visible every day.",
     "sectionAdminEyebrow": "Management",
     "sectionAdminTitle": "Management login",
-    "sectionAdminHint": "A closer look at your gaushala.",
+    "sectionAdminHint": "A closer look at your gowshala.",
     "sectionEmployeeEyebrow": "Worker",
     "sectionEmployeeTitlePin": "Worker login",
     "sectionEmployeeTitlePhoneRequired": "Phone required",
@@ -841,7 +841,7 @@
       "worker": "Signed in as",
       "qrSheet": "Print cow QR codes",
       "about": "About",
-      "aboutBody": "Daily gaushala work, cow records, and problems for the people who look after the herd.",
+      "aboutBody": "Daily gowshala work, cow records, and problems for the people who look after the herd.",
       "logout": "Log out"
     },
     "today": {
@@ -1027,7 +1027,7 @@
       "morning": "Good morning",
       "afternoon": "Good afternoon",
       "evening": "Good evening",
-      "subtitle": "A little closer to your gaushala, wherever you are.",
+      "subtitle": "A little closer to your gowshala, wherever you are.",
       "details": "Details"
     },
     "common": {
@@ -1064,7 +1064,7 @@
       "rate": "Milk rate",
       "perLitre": "per litre",
       "milkByCow": "Milk by cow",
-      "note": "Income is milk × rate. Expenses are logged at the gaushala.",
+      "note": "Income is milk × rate. Expenses are logged at the gowshala.",
       "addExpense": "Add expense",
       "expenseName": "What for?"
     },
@@ -1095,7 +1095,8 @@
       "subtitle": "Your day of care, in one simple story.",
       "watch": "Watch today's recap",
       "moments": "moments",
-      "seconds": "seconds"
+      "seconds": "seconds",
+      "finished": "Back to the farm"
     },
     "activity": {
       "title": "Latest activity",
@@ -1175,7 +1176,7 @@
       "title": "Fodder",
       "manage": "Manage fodder",
       "viewStock": "View stock",
-      "subtitle": "Feed stock across the gaushala.",
+      "subtitle": "Feed stock across the gowshala.",
       "inStock": "In stock",
       "low": "Running low",
       "days": "days left"
@@ -1184,7 +1185,7 @@
       "title": "Settings",
       "milkRate": "Milk rate (₹/L)",
       "about": "About",
-      "aboutText": "This owner app shows what your workers record each day at the gaushala.",
+      "aboutText": "This owner app shows what your workers record each day at the gowshala.",
       "save": "Save",
       "saved": "Saved"
     },

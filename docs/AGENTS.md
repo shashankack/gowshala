@@ -8,8 +8,8 @@ Build a production-ready, responsive, online-only web application for managing d
 
 The product is split by deploy target (explicitly approved):
 
-- **UI** — Next.js App Router in `web/`, deployed on **Vercel**
-- **API** — Cloudflare Worker (vinext) in root `src/`, with **D1** + **R2**
+- **UI**  Next.js App Router in `web/`, deployed on **Vercel**
+- **API**  Cloudflare Worker (vinext) in root `src/`, with **D1** + **R2**
 
 The UI talks to the Worker over `/api/v1/*` using Bearer tokens (Vercel BFF holds an httpOnly session cookie and proxies/forwards Authorization). Do not call D1/R2 from the Vercel app.
 
@@ -44,8 +44,8 @@ Do not introduce NestJS, Express, Redis, BullMQ, PostgreSQL, Docker, Kubernetes,
 
 ```text
 Browser
-  └── Vercel (web/) — pages, layouts, BFF server actions, /api proxy
-        └── Bearer → Cloudflare Worker (src/) — /api/v1/*
+  └── Vercel (web/)  pages, layouts, BFF server actions, /api proxy
+        └── Bearer → Cloudflare Worker (src/)  /api/v1/*
               ├── src/server/* business logic
               ├── Drizzle → D1
               └── R2 media

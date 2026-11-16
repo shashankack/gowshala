@@ -1,4 +1,5 @@
 import { WorkerMain } from "@/components/worker/shell";
+import { DoneSplash } from "@/features/worker/done-splash";
 import { TodayBoard } from "@/features/worker/today-board";
 import { farmDayLabel } from "@/features/worker/format";
 import { farmDateKey } from "@/lib/formatting/farm-time";
@@ -16,7 +17,11 @@ type TodayResponse = {
   displayName: string;
 };
 
-export default async function EmployeeTodayPage() {
+export default async function EmployeeTodayPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ done?: string }>;
+}) {
   const farmDate = farmDateKey();
   const session = requirePermissionMe("task_instance.read");
   const todayPromise = afterGate(
@@ -25,6 +30,7 @@ export default async function EmployeeTodayPage() {
   );
   const me = await session;
   const t = await getTranslator();
+  const query = searchParams ? await searchParams : {};
   const loaded = await todayPromise;
 
   const today: TodayResponse = loaded ?? {
@@ -38,6 +44,7 @@ export default async function EmployeeTodayPage() {
 
   return (
     <WorkerMain>
+      {query.done === "1" ? <DoneSplash message={t("worker.task.done")} /> : null}
       <TodayBoard
         tasks={today.tasks}
         greeting={t(today.greetingKey)}

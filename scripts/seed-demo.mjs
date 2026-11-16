@@ -335,7 +335,7 @@ const routines = [
     id: "vet",
     categoryId: "tcat_vet",
     categoryName: "Veterinary",
-    name: "Vet visit — herd check",
+    name: "Vet visit  herd check",
     instructions: "Walk the vet through lactating and dry cows.",
     assignee: SURESH,
     proof: "NONE",

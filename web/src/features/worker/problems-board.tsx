@@ -97,6 +97,19 @@ export function ProblemsBoard({
           </Select>
           <Label htmlFor="problem-note">{t("worker.problem.note")}</Label>
           <Textarea id="problem-note" name="note" rows={3} placeholder={t("worker.problem.detailHint")} />
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            className="rounded-full text-primary"
+            onClick={(event) => {
+              const form = event.currentTarget.form;
+              const field = form?.elements.namedItem("note");
+              if (field instanceof HTMLTextAreaElement) dictateNote(field);
+            }}
+          >
+            {t("worker.voice.tap")}
+          </Button>
           <Label htmlFor="problem-photo">{t("worker.media.photo")}</Label>
           <Input id="problem-photo" name="photo" type="file" accept="image/*" capture="environment" className="h-auto text-sm" />
           <Button type="submit" size="lg" className="h-12 w-full md:h-12">
@@ -147,4 +160,28 @@ export function ProblemsBoard({
       </section>
     </div>
   );
+}
+
+function dictateNote(target: HTMLTextAreaElement) {
+  const speechWindow = window as Window & {
+    SpeechRecognition?: new () => {
+      lang: string;
+      start: () => void;
+      onresult: ((event: { results: { [index: number]: { [index: number]: { transcript: string } } } }) => void) | null;
+    };
+    webkitSpeechRecognition?: new () => {
+      lang: string;
+      start: () => void;
+      onresult: ((event: { results: { [index: number]: { [index: number]: { transcript: string } } } }) => void) | null;
+    };
+  };
+  const Recognition = speechWindow.SpeechRecognition ?? speechWindow.webkitSpeechRecognition;
+  if (!Recognition) return;
+  const recognition = new Recognition();
+  recognition.lang = "hi-IN";
+  recognition.onresult = (event) => {
+    const said = event.results[0]?.[0]?.transcript ?? "";
+    target.value = `${target.value} ${said}`.trim();
+  };
+  recognition.start();
 }

@@ -16,12 +16,12 @@ pnpm install
 cp .dev.vars.example .dev.vars          # set SESSION_SECRET
 cp web/.env.example web/.env.local
 
-# Terminal 1 — API (http://127.0.0.1:8787)
+# Terminal 1  API (http://127.0.0.1:8787)
 pnpm dev:api
 # If Windows blocks workerd.exe:
 pnpm dev:api:remote
 
-# Terminal 2 — UI (http://localhost:3000)
+# Terminal 2  UI (http://localhost:3000)
 pnpm dev:web
 ```
 

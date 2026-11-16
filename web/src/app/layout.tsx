@@ -1,3 +1,4 @@
+import "./global.css";
 import type { CSSProperties, ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter, Mukta, Noto_Sans_Kannada } from "next/font/google";
@@ -10,8 +11,6 @@ import {
 import { getDictionary } from "@/i18n/get-dictionary";
 import { LocaleProvider } from "@/i18n/locale-provider";
 import { getLocale } from "@/i18n/server";
-
-import "./globals.css";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -40,8 +39,8 @@ const kannada = Noto_Sans_Kannada({
 });
 
 export const metadata: Metadata = {
-  title: "Gowshala - Your gaushala, every day",
-  description: "Daily gaushala work, cow-wise records, every day.",
+  title: "Gowshala - Your gowshala, every day",
+  description: "Daily gowshala work, cow-wise records, every day.",
 };
 
 export const viewport: Viewport = {

@@ -26,6 +26,19 @@ export function farmDayLabel(dateKey: string) {
   });
 }
 
+/** A saved task note may start with a measured amount, then the spoken text. */
+export function splitTaskNote(note: string | null) {
+  if (!note) return { quantity: "", amount: "", text: "" };
+  const [first, ...rest] = note.split("\n");
+  const match = first.trim().match(/^(\d+(?:\.\d+)?)(?:\s+(\S+))?$/);
+  if (!match) return { quantity: "", amount: "", text: note };
+  return {
+    quantity: match[1] ?? "",
+    amount: match[2] ? `${match[1]} ${match[2]}` : match[1] ?? "",
+    text: rest.join("\n").trim(),
+  };
+}
+
 export function shortDate(iso: string) {
   return new Date(iso).toLocaleDateString("en-IN", {
     day: "numeric",

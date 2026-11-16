@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent, type ReactNode } from "react";
+import { Loader2 } from "lucide-react";
 
 import { GowshalaMark } from "@/components/worker/mark";
 import { Button } from "@/components/ui/button";
@@ -21,7 +22,9 @@ function redirectForRoles(roles: string[]) {
 
 export function WorkerLogin({ showEmployee }: { showEmployee: boolean }) {
   const t = useT();
-  const [tab, setTab] = useState<"employee" | "admin">(showEmployee ? "employee" : "admin");
+  const [tab, setTab] = useState<"employee" | "admin">(
+    showEmployee ? "employee" : "admin",
+  );
   const [identifier, setIdentifier] = useState("");
   const [pin, setPin] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -91,7 +94,11 @@ export function WorkerLogin({ showEmployee }: { showEmployee: boolean }) {
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ mode: "admin", email: adminEmail, password: adminPassword }),
+        body: JSON.stringify({
+          mode: "admin",
+          email: adminEmail,
+          password: adminPassword,
+        }),
       });
       const data = (await res.json().catch(() => ({}))) as {
         error?: string;
@@ -115,8 +122,12 @@ export function WorkerLogin({ showEmployee }: { showEmployee: boolean }) {
   }
 
   const showDialCode = /^\d/.test(identifier.trim());
-  const heading = tab === "admin" ? t("login.sectionAdminTitle") : t("login.sectionEmployeeTitlePin");
-  const hint = tab === "admin" ? t("login.sectionAdminHint") : t("worker.login.sub");
+  const heading =
+    tab === "admin"
+      ? t("login.sectionAdminTitle")
+      : t("login.sectionEmployeeTitlePin");
+  const hint =
+    tab === "admin" ? t("login.sectionAdminHint") : t("worker.login.sub");
 
   return (
     <div className="relative flex min-h-dvh bg-background">
@@ -125,10 +136,18 @@ export function WorkerLogin({ showEmployee }: { showEmployee: boolean }) {
       </div>
 
       <section className="hidden w-[min(26rem,38vw)] shrink-0 flex-col justify-center bg-[#214b3a] px-12 text-[#f7f2e8] md:flex lg:w-[30rem] lg:px-16">
-        <GowshalaMark className="size-14 ring-1 ring-white/20" />
-        <h1 className="mt-6 font-display text-3xl font-semibold tracking-tight">{t("common.brand")}</h1>
-        <p className="mt-3 max-w-[16rem] text-lg leading-snug text-[#f7f2e8]/88">{t("common.tagline")}</p>
-        <p className="mt-6 max-w-[16rem] text-sm leading-relaxed text-[#f7f2e8]/60">{t("login.intro")}</p>
+        <div className="w-fit rounded-full bg-[hsl(40_38%_93%)] p-2">
+          <GowshalaMark className="size-14 ring-1 ring-white/20" />
+        </div>
+        <h1 className="mt-6 font-display text-3xl font-semibold tracking-tight">
+          {t("common.brand")}
+        </h1>
+        <p className="mt-3 max-w-[16rem] text-lg leading-snug text-[#f7f2e8]/88">
+          {t("common.tagline")}
+        </p>
+        <p className="mt-6 max-w-[16rem] text-sm leading-relaxed text-[#f7f2e8]/60">
+          {t("login.intro")}
+        </p>
       </section>
 
       <main className="flex flex-1 items-start justify-center px-6 pt-24 pb-12 md:items-center md:py-16">
@@ -136,13 +155,21 @@ export function WorkerLogin({ showEmployee }: { showEmployee: boolean }) {
           <div className="mb-8 flex items-center gap-3 md:hidden">
             <GowshalaMark className="size-11" />
             <div>
-              <p className="font-display text-xl font-semibold leading-none">{t("common.brand")}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{t("common.tagline")}</p>
+              <p className="font-display text-xl font-semibold leading-none">
+                {t("common.brand")}
+              </p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {t("common.tagline")}
+              </p>
             </div>
           </div>
 
-          <h2 className="font-display text-[1.75rem] font-semibold tracking-tight text-foreground">{heading}</h2>
-          <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{hint}</p>
+          <h2 className="font-display text-[1.75rem] font-semibold tracking-tight text-foreground">
+            {heading}
+          </h2>
+          <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+            {hint}
+          </p>
 
           <div className="mt-7 grid h-11 grid-cols-2 rounded-xl bg-foreground/[0.06] p-1">
             <button
@@ -152,7 +179,9 @@ export function WorkerLogin({ showEmployee }: { showEmployee: boolean }) {
               onClick={() => switchTab("employee")}
               className={cn(
                 "rounded-lg text-sm font-semibold transition disabled:opacity-40",
-                tab === "employee" ? "bg-[#214b3a] text-[#f7f2e8]" : "text-foreground/60 hover:text-foreground",
+                tab === "employee"
+                  ? "bg-[#214b3a] text-[#f7f2e8]"
+                  : "text-foreground/60 hover:text-foreground",
               )}
             >
               {t("login.tabWorker")}
@@ -163,7 +192,9 @@ export function WorkerLogin({ showEmployee }: { showEmployee: boolean }) {
               onClick={() => switchTab("admin")}
               className={cn(
                 "rounded-lg text-sm font-semibold transition",
-                tab === "admin" ? "bg-[#214b3a] text-[#f7f2e8]" : "text-foreground/60 hover:text-foreground",
+                tab === "admin"
+                  ? "bg-[#214b3a] text-[#f7f2e8]"
+                  : "text-foreground/60 hover:text-foreground",
               )}
             >
               {t("login.tabAdmin")}
@@ -183,7 +214,9 @@ export function WorkerLogin({ showEmployee }: { showEmployee: boolean }) {
                   <Field id="worker-id" label={t("worker.login.mobile")}>
                     <div className="flex h-12 items-center rounded-xl border border-input bg-card px-3 transition focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50">
                       {showDialCode ? (
-                        <span className="mr-2 shrink-0 text-sm text-muted-foreground">+91</span>
+                        <span className="mr-2 shrink-0 text-sm text-muted-foreground">
+                          +91
+                        </span>
                       ) : null}
                       <input
                         id="worker-id"
@@ -208,16 +241,32 @@ export function WorkerLogin({ showEmployee }: { showEmployee: boolean }) {
                       required
                       placeholder={t("worker.login.pinPlaceholder")}
                       value={pin}
-                      onChange={(event) => setPin(event.target.value.replace(/\D/g, "").slice(0, 6))}
+                      onChange={(event) =>
+                        setPin(
+                          event.target.value.replace(/\D/g, "").slice(0, 6),
+                        )
+                      }
                       className="tracking-[0.22em]"
                     />
                   </Field>
-                  <Button type="submit" disabled={pending} className="h-11 w-full">
-                    {pending ? t("common.signingIn") : t("login.submitEmployee")}
+                  <Button
+                    type="submit"
+                    disabled={pending}
+                    aria-busy={pending}
+                    className="h-11 w-full"
+                  >
+                    {pending ? (
+                      <Loader2 className="size-4 animate-spin" aria-hidden />
+                    ) : null}
+                    {pending
+                      ? t("common.signingIn")
+                      : t("login.submitEmployee")}
                   </Button>
                 </form>
               ) : (
-                <p className="text-sm text-muted-foreground">{t("login.sectionEmployeeBlockedBody")}</p>
+                <p className="text-sm text-muted-foreground">
+                  {t("login.sectionEmployeeBlockedBody")}
+                </p>
               )
             ) : (
               <form onSubmit={submitAdmin} className="space-y-4">
@@ -244,7 +293,15 @@ export function WorkerLogin({ showEmployee }: { showEmployee: boolean }) {
                     placeholder={t("login.passwordPlaceholder")}
                   />
                 </Field>
-                <Button type="submit" disabled={pending} className="h-11 w-full">
+                <Button
+                  type="submit"
+                  disabled={pending}
+                  aria-busy={pending}
+                  className="h-11 w-full"
+                >
+                  {pending ? (
+                    <Loader2 className="size-4 animate-spin" aria-hidden />
+                  ) : null}
                   {pending ? t("common.signingIn") : t("login.submitAdmin")}
                 </Button>
               </form>
@@ -256,7 +313,15 @@ export function WorkerLogin({ showEmployee }: { showEmployee: boolean }) {
   );
 }
 
-function Field({ id, label, children }: { id: string; label: string; children: ReactNode }) {
+function Field({
+  id,
+  label,
+  children,
+}: {
+  id: string;
+  label: string;
+  children: ReactNode;
+}) {
   return (
     <div className="space-y-1.5">
       <Label htmlFor={id}>{label}</Label>

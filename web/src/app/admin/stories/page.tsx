@@ -3,6 +3,7 @@ import Link from "next/link";
 import { OwnerBackBar, OwnerMain } from "@/components/owner/shell";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { MomentPlayer } from "@/features/owner/moment-player";
 import { categoryTone, farmTimeLabel } from "@/features/worker/format";
 import { getTranslator } from "@/i18n/server";
 import { requireOwnerMe } from "@/lib/api/auth";
@@ -11,14 +12,21 @@ import type { OwnerStory } from "@/types/domain";
 
 export const dynamic = "force-dynamic";
 
-export default async function StoriesPage() {
+export default async function StoriesPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ play?: string; area?: string }>;
+}) {
   await requireOwnerMe();
   const t = await getTranslator();
+  const query = searchParams ? await searchParams : {};
   const stories = await apiData<OwnerStory[]>("/api/v1/owner", { view: "stories" });
   const seconds = stories.reduce((sum, story) => sum + (story.durationSeconds ?? 0), 0);
+  const play = query.play === "recap" || query.play === "story" ? query.play : null;
 
   return (
     <>
+      {play ? <MomentPlayer stories={stories} mode={play} area={query.area} /> : null}
       <OwnerBackBar title={t("owner.stories.title")} />
       <OwnerMain>
         <p className="text-sm text-muted-foreground">{t("owner.stories.subtitle")}</p>

@@ -6,7 +6,7 @@ import { StatusScreen } from "@/components/layout/status-screen";
 import { Button } from "@/components/ui/button";
 import { themeBootScript } from "@/components/theme/theme-provider";
 
-import "./globals.css";
+import "./global.css";
 
 export default function GlobalError({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (

@@ -15,7 +15,7 @@ pnpm dev
 
 1. Set Root Directory to `web`
 2. Env vars:
-   - `API_BASE_URL` — production Worker URL (no trailing slash)
-   - `NEXT_PUBLIC_APP_URL` — this deployment URL
-   - `NEXT_PUBLIC_API_BASE_URL` — same as API (optional; used if client ever calls Worker directly)
+   - `API_BASE_URL`  production Worker URL (no trailing slash)
+   - `NEXT_PUBLIC_APP_URL`  this deployment URL
+   - `NEXT_PUBLIC_API_BASE_URL`  same as API (optional; used if client ever calls Worker directly)
 3. Add the Vercel origin to Worker `CORS_ORIGINS` in `wrangler.jsonc` / dashboard vars

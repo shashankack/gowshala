@@ -20,10 +20,14 @@ export function CowProfileView({
   profile,
   error,
   saved,
+  readOnly = false,
+  problems = [],
 }: {
   profile: CowProfile;
   error?: string | null;
   saved?: string | null;
+  readOnly?: boolean;
+  problems?: { id: string; title: string; detail: string }[];
 }) {
   const t = useT();
   const { cow } = profile;
@@ -51,12 +55,7 @@ export function CowProfileView({
       </Card>
 
       <Card className="gap-0 rounded-[1.5rem] p-4 shadow-none">
-        <div className="flex items-start justify-between gap-3">
-          <h2 className="font-semibold text-primary">{t("worker.cow.milkTrend")}</h2>
-          <p className="text-xs text-muted-foreground">
-            {t("worker.cow.avg")} {profile.averageLitres} {t("worker.common.litres")}
-          </p>
-        </div>
+        <h2 className="font-semibold text-primary">{t("worker.cow.milkTrend")}</h2>
         <div className="mt-4 flex h-28 items-end gap-2">
           {profile.series.map((point) => (
             <div key={point.dateKey} className="flex flex-1 flex-col items-center gap-1">
@@ -71,15 +70,23 @@ export function CowProfileView({
             </div>
           ))}
         </div>
-        <div className="mt-3 flex items-center justify-between rounded-2xl bg-secondary px-3 py-3 text-sm">
-          <span>{t("worker.cow.todaysMilk")}</span>
-          <span className="font-semibold">
-            {profile.todayLitres} {t("worker.common.litres")}
-          </span>
+        <div className="mt-3 flex items-end justify-between rounded-2xl bg-secondary px-3 py-3">
+          <div>
+            <p className="text-xs text-muted-foreground">{t("worker.cow.todaysMilk")}</p>
+            <p className="font-display text-4xl font-semibold text-primary">
+              {profile.todayLitres} <span className="text-base font-normal text-muted-foreground">{t("worker.common.litres")}</span>
+            </p>
+          </div>
+          <div className="text-right">
+            <p className="text-xs text-muted-foreground">{t("worker.cow.avg")}</p>
+            <p className="font-display text-2xl font-semibold text-primary">{profile.averageLitres}</p>
+          </div>
         </div>
-        <Button type="button" size="lg" className="mt-3 h-12 w-full md:h-12" onClick={() => setSheet("milk")}>
-          <IconMilk className="size-4" /> {t("worker.cow.logMilk")}
-        </Button>
+        {readOnly ? null : (
+          <Button type="button" size="lg" className="mt-3 h-12 w-full md:h-12" onClick={() => setSheet("milk")}>
+            <IconMilk className="size-4" /> {t("worker.cow.logMilk")}
+          </Button>
+        )}
       </Card>
 
       <Card className="gap-3 rounded-[1.5rem] p-4 shadow-none">
@@ -94,17 +101,32 @@ export function CowProfileView({
           <IconCalendar className="size-5 text-muted-foreground" />
         </div>
         <p className="text-sm text-muted-foreground">{t("worker.cow.monthlyHint")}</p>
-        <Button type="button" variant="destructive" size="lg" className="h-12 w-full md:h-12" onClick={() => setSheet("emergency")}>
-          <IconAlert className="size-4" /> {t("worker.cow.reportEmergency")}
-        </Button>
-        <div className="grid grid-cols-2 gap-2">
-          <Button type="button" variant="outline" className="h-auto rounded-2xl px-3 py-4 text-primary" onClick={() => setSheet("report")}>
-            {t("worker.cow.addReport")}
-          </Button>
-          <Button type="button" variant="outline" className="h-auto rounded-2xl px-3 py-4 text-primary" onClick={() => setSheet("checkup")}>
-            {t("worker.cow.addCheckup")}
-          </Button>
-        </div>
+        {readOnly ? null : (
+          <>
+            <Button type="button" variant="destructive" size="lg" className="h-12 w-full md:h-12" onClick={() => setSheet("emergency")}>
+              <IconAlert className="size-4" /> {t("worker.cow.reportEmergency")}
+            </Button>
+            <div className="grid grid-cols-2 gap-2">
+              <Button type="button" variant="outline" className="h-auto rounded-2xl px-3 py-4 text-primary" onClick={() => setSheet("report")}>
+                {t("worker.cow.addReport")}
+              </Button>
+              <Button type="button" variant="outline" className="h-auto rounded-2xl px-3 py-4 text-primary" onClick={() => setSheet("checkup")}>
+                {t("worker.cow.addCheckup")}
+              </Button>
+            </div>
+          </>
+        )}
+        {problems.length > 0 ? (
+          <div className="space-y-2">
+            <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">{t("owner.attention.title")}</h3>
+            {problems.map((problem) => (
+              <div key={problem.id} className="rounded-2xl bg-destructive/10 px-3 py-2">
+                <p className="font-semibold text-primary">{problem.title}</p>
+                <p className="text-sm text-muted-foreground">{problem.detail}</p>
+              </div>
+            ))}
+          </div>
+        ) : null}
         <h3 className="pt-2 text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">{t("worker.cow.medicalHistory")}</h3>
         {profile.records.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t("worker.cow.noMedical")}</p>

@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { WorkerBackBar, WorkerMain } from "@/components/worker/shell";
 import { Card } from "@/components/ui/card";
-import { farmTimeLabel, isTaskDone } from "@/features/worker/format";
+import { farmTimeLabel, isTaskDone, splitTaskNote } from "@/features/worker/format";
 import { getTranslator } from "@/i18n/server";
 import { requirePermissionMe } from "@/lib/api/auth";
 import { apiDataOr } from "@/lib/api/data";
@@ -26,16 +26,42 @@ export default async function HistoryPage() {
           </Card>
         ) : (
           <ul className="space-y-2">
-            {tasks.map((task) => (
-              <li key={task.id}>
-                <Link href={`/employee/task/${task.id}`} className="block">
-                  <Card className="gap-0 px-4 py-3 transition-colors hover:bg-secondary">
-                    <p className="font-semibold text-primary">{task.name}</p>
-                    <p className="text-sm text-muted-foreground">{farmTimeLabel(task.dueStartAt)}</p>
-                  </Card>
-                </Link>
-              </li>
-            ))}
+            {tasks.map((task) => {
+              const note = splitTaskNote(task.note);
+              const clips = [task.beforeProofId, task.afterProofId ?? task.primaryProofId].filter(
+                (id): id is string => Boolean(id),
+              );
+              return (
+                <li key={task.id}>
+                  <Link href={`/employee/task/${task.id}`} className="block">
+                    <Card className="gap-0 px-4 py-3 transition-colors hover:bg-secondary">
+                      <p className="font-semibold text-primary">{task.name}</p>
+                      <p className="text-sm text-muted-foreground">{farmTimeLabel(task.dueStartAt)}</p>
+                      {note.amount || note.text ? (
+                        <p className="mt-1 text-sm text-foreground/80">
+                          {note.amount}
+                          {note.amount && note.text ? " · " : ""}
+                          {note.text}
+                        </p>
+                      ) : null}
+                      {clips.length > 0 ? (
+                        <div className="mt-2 flex gap-2">
+                          {clips.map((id) => (
+                            <video
+                              key={id}
+                              muted
+                              playsInline
+                              className="h-14 w-14 rounded-lg bg-black object-cover"
+                              src={`/api/v1/proofs/${id}/media`}
+                            />
+                          ))}
+                        </div>
+                      ) : null}
+                    </Card>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         )}
       </WorkerMain>
