@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { getTranslator } from "@/i18n/server";
 import { getApiBaseUrl } from "@/lib/api/config";
+import { employeeLoginRequired } from "@/lib/auth/employee-login";
 import { setWebSessionToken } from "@/lib/api/session";
 
 export const dynamic = "force-dynamic";
@@ -16,6 +17,10 @@ const bodySchema = z.discriminatedUnion("mode", [
     mode: z.literal("employee"),
     identifier: z.string().min(1),
     pin: z.string().regex(/^\d{4,6}$/),
+  }),
+  z.object({
+    mode: z.literal("employee-card"),
+    userId: z.string().min(1),
   }),
 ]);
 
@@ -46,6 +51,10 @@ export async function POST(request: Request) {
   const parsed = bodySchema.safeParse(json);
   if (!parsed.success) {
     return Response.json({ error: t("errors.auth.loginFailed") }, { status: 400 });
+  }
+
+  if (parsed.data.mode === "employee-card" && employeeLoginRequired()) {
+    return Response.json({ error: t("errors.auth.loginFailed") }, { status: 403 });
   }
 
   let upstream: Response;

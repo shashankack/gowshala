@@ -3,6 +3,8 @@ import { redirect } from "next/navigation";
 
 import { WorkerLogin } from "@/features/auth/worker-login";
 import { getMe } from "@/lib/api/auth";
+import { getApiBaseUrl } from "@/lib/api/config";
+import { employeeLoginRequired, type EmployeeCard } from "@/lib/auth/employee-login";
 import { getSiteUrl, SITE_DESCRIPTION, SITE_NAME } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -26,6 +28,25 @@ export default async function LoginPage() {
     redirect("/employee/today");
   }
 
+  let requireEmployeeLogin = employeeLoginRequired();
+  let cards: EmployeeCard[] = [];
+  if (!requireEmployeeLogin) {
+    try {
+      const res = await fetch(`${getApiBaseUrl()}/api/v1/auth/staff`, {
+        cache: "no-store",
+        headers: { Accept: "application/json" },
+      });
+      if (res.ok) {
+        const body = (await res.json()) as { data?: EmployeeCard[] };
+        cards = body.data ?? [];
+      } else {
+        requireEmployeeLogin = true;
+      }
+    } catch {
+      requireEmployeeLogin = true;
+    }
+  }
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
@@ -42,7 +63,11 @@ export default async function LoginPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <WorkerLogin showEmployee />
+      <WorkerLogin
+        showEmployee
+        employeeLoginRequired={requireEmployeeLogin}
+        cards={cards}
+      />
     </>
   );
 }

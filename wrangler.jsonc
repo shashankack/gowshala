@@ -28,6 +28,7 @@
 	"upload_source_maps": true,
 	"vars": {
 		"FARM_TIMEZONE": "Asia/Kolkata",
+		"EMPLOYEE_LOGIN_REQUIRED": "false",
 		"CORS_ORIGINS": "http://localhost:3000,http://127.0.0.1:3000"
 	},
 	"d1_databases": [

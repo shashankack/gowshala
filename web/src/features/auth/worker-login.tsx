@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { StatusAlert } from "@/components/ui/status-alert";
 import { LocaleSwitcher } from "@/i18n/locale-switcher";
 import { useT } from "@/i18n/locale-provider";
+import type { EmployeeCard } from "@/lib/auth/employee-login";
 import { cn } from "@/lib/utils";
 
 function redirectForRoles(roles: string[]) {
@@ -20,7 +21,20 @@ function redirectForRoles(roles: string[]) {
   window.location.assign("/employee/today");
 }
 
-export function WorkerLogin({ showEmployee }: { showEmployee: boolean }) {
+function initials(name: string) {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  return (parts[0]?.[0] ?? "").concat(parts[1]?.[0] ?? "").toUpperCase();
+}
+
+export function WorkerLogin({
+  showEmployee,
+  employeeLoginRequired = true,
+  cards = [],
+}: {
+  showEmployee: boolean;
+  employeeLoginRequired?: boolean;
+  cards?: EmployeeCard[];
+}) {
   const t = useT();
   const [tab, setTab] = useState<"employee" | "admin">(
     showEmployee ? "employee" : "admin",
@@ -29,6 +43,7 @@ export function WorkerLogin({ showEmployee }: { showEmployee: boolean }) {
   const [pin, setPin] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  const [openingId, setOpeningId] = useState<string | null>(null);
   const [adminEmail, setAdminEmail] = useState("");
   const [adminPassword, setAdminPassword] = useState("");
 
@@ -86,6 +101,38 @@ export function WorkerLogin({ showEmployee }: { showEmployee: boolean }) {
     }
   }
 
+  async function openCard(userId: string) {
+    setPending(true);
+    setOpeningId(userId);
+    setError(null);
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mode: "employee-card", userId }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        roles?: string[];
+        redirectTo?: string;
+      };
+      if (!res.ok) {
+        setError(data.error || t("errors.auth.loginFailed"));
+        return;
+      }
+      if (data.redirectTo) {
+        window.location.assign(data.redirectTo);
+        return;
+      }
+      redirectForRoles(data.roles ?? []);
+    } catch {
+      setError(t("errors.auth.loginFailed"));
+    } finally {
+      setPending(false);
+      setOpeningId(null);
+    }
+  }
+
   async function submitAdmin(event: FormEvent) {
     event.preventDefault();
     setPending(true);
@@ -125,9 +172,15 @@ export function WorkerLogin({ showEmployee }: { showEmployee: boolean }) {
   const heading =
     tab === "admin"
       ? t("login.sectionAdminTitle")
-      : t("login.sectionEmployeeTitlePin");
+      : employeeLoginRequired
+        ? t("login.sectionEmployeeTitlePin")
+        : t("login.sectionEmployeeTitleCards");
   const hint =
-    tab === "admin" ? t("login.sectionAdminHint") : t("worker.login.sub");
+    tab === "admin"
+      ? t("login.sectionAdminHint")
+      : employeeLoginRequired
+        ? t("worker.login.sub")
+        : t("login.cardHint");
 
   return (
     <div className="relative flex min-h-dvh bg-background">
@@ -151,7 +204,7 @@ export function WorkerLogin({ showEmployee }: { showEmployee: boolean }) {
       </section>
 
       <main className="flex flex-1 items-start justify-center px-6 pt-24 pb-12 md:items-center md:py-16">
-        <div className="w-full max-w-[22.5rem]">
+        <div className={cn("w-full", employeeLoginRequired ? "max-w-[22.5rem]" : "max-w-[26rem]")}>
           <div className="mb-8 flex items-center gap-3 md:hidden">
             <GowshalaMark className="size-11" />
             <div>
@@ -209,7 +262,43 @@ export function WorkerLogin({ showEmployee }: { showEmployee: boolean }) {
 
           <div className="mt-5">
             {tab === "employee" ? (
-              showEmployee ? (
+              showEmployee && !employeeLoginRequired ? (
+                cards.length === 0 ? (
+                  <p className="text-sm text-muted-foreground">{t("login.cardEmpty")}</p>
+                ) : (
+                  <ul className="space-y-2">
+                    {cards.map((card) => {
+                      const opening = openingId === card.userId;
+                      return (
+                        <li key={card.userId}>
+                          <button
+                            type="button"
+                            disabled={pending}
+                            onClick={() => openCard(card.userId)}
+                            className="flex w-full items-center gap-3 rounded-2xl border border-border/70 bg-card px-3.5 py-3 text-left transition hover:border-primary/40 disabled:opacity-60"
+                          >
+                            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#214b3a] text-sm font-semibold text-[#f7f2e8]">
+                              {opening ? (
+                                <Loader2 className="size-4 animate-spin" aria-hidden />
+                              ) : (
+                                initials(card.displayName) || "•"
+                              )}
+                            </span>
+                            <span className="min-w-0 flex-1">
+                              <span className="block truncate font-display text-lg font-semibold leading-tight">
+                                {card.displayName}
+                              </span>
+                              <span className="mt-0.5 block truncate text-sm text-muted-foreground">
+                                {[card.employeeCode, card.team].filter(Boolean).join(" · ")}
+                              </span>
+                            </span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )
+              ) : showEmployee ? (
                 <form onSubmit={submitEmployee} className="space-y-4">
                   <Field id="worker-id" label={t("worker.login.mobile")}>
                     <div className="flex h-12 items-center rounded-xl border border-input bg-card px-3 transition focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50">

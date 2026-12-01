@@ -94,10 +94,16 @@ const historyStart = addDays(today, -27);
 const horizonEnd = addDays(today, 6);
 const todayStartIso = at(today, "00:00");
 
-stmt(`DELETE FROM task_worker_notes WHERE id LIKE 'demo_%'`);
-stmt(`DELETE FROM task_proofs WHERE id LIKE 'demo_%'`);
-stmt(`DELETE FROM task_assignments WHERE id LIKE 'demo_%'`);
-stmt(`DELETE FROM task_instances WHERE id LIKE 'demo_%'`);
+stmt(`DELETE FROM task_worker_notes WHERE id LIKE 'demo_%' OR task_instance_id IN (
+  SELECT id FROM task_instances WHERE id LIKE 'demo_%' OR template_id LIKE 'ttpl_demo_%'
+)`);
+stmt(`DELETE FROM task_proofs WHERE id LIKE 'demo_%' OR task_instance_id IN (
+  SELECT id FROM task_instances WHERE id LIKE 'demo_%' OR template_id LIKE 'ttpl_demo_%'
+)`);
+stmt(`DELETE FROM task_assignments WHERE id LIKE 'demo_%' OR task_instance_id IN (
+  SELECT id FROM task_instances WHERE id LIKE 'demo_%' OR template_id LIKE 'ttpl_demo_%'
+)`);
+stmt(`DELETE FROM task_instances WHERE id LIKE 'demo_%' OR template_id LIKE 'ttpl_demo_%'`);
 stmt(`DELETE FROM milk_entries WHERE id LIKE 'demo_%' OR session_id LIKE 'demo_%'`);
 stmt(`DELETE FROM milk_sessions WHERE id LIKE 'demo_%'`);
 stmt(`DELETE FROM milk_ledger_entries WHERE id LIKE 'demo_%'`);
@@ -117,28 +123,28 @@ stmt(`UPDATE task_instances
 
 stmt(`UPDATE farms SET milk_rate_per_litre = ${RATE}, name = 'Gowshala' WHERE id = ${q(FARM)}`);
 
-stmt(`UPDATE users SET is_active = 1, pin_hash = ${q(PIN_HASH)}, display_name = 'Ramesh', phone = '9876543210' WHERE id = ${q(RAMESH)}`);
-stmt(`UPDATE employee_profiles SET employee_code = 'EMP001', team = 'Milking', employment_status = 'ACTIVE', joining_date = '2024-04-01' WHERE user_id = ${q(RAMESH)}`);
+stmt(`UPDATE users SET is_active = 0, pin_hash = ${q(PIN_HASH)}, display_name = 'Ramesh', phone = '9876543210' WHERE id = ${q(RAMESH)}`);
+stmt(`UPDATE employee_profiles SET employee_code = 'EMP001', team = 'Milking', employment_status = 'INACTIVE', joining_date = '2024-04-01' WHERE user_id = ${q(RAMESH)}`);
 
 stmt(`UPDATE users SET is_active = 1, pin_hash = ${q(PIN_HASH)}, display_name = 'Paras', phone = '8829010215' WHERE id = ${q(PARAS)}`);
 stmt(`UPDATE employee_profiles SET employee_code = 'EMP002', team = 'Feeding', employment_status = 'ACTIVE', joining_date = '2024-08-12' WHERE user_id = ${q(PARAS)}`);
 
-stmt(`UPDATE users SET is_active = 1, pin_hash = ${q(PIN_HASH)}, display_name = 'Santosh', phone = '9709870743' WHERE id = ${q(SANTOSH)}`);
-stmt(`UPDATE employee_profiles SET employee_code = 'EMP003', team = 'Shed', employment_status = 'ACTIVE', joining_date = '2025-01-06' WHERE user_id = ${q(SANTOSH)}`);
+stmt(`UPDATE users SET is_active = 0, pin_hash = ${q(PIN_HASH)}, display_name = 'Santosh', phone = '9709870743' WHERE id = ${q(SANTOSH)}`);
+stmt(`UPDATE employee_profiles SET employee_code = 'EMP003', team = 'Shed', employment_status = 'INACTIVE', joining_date = '2025-01-06' WHERE user_id = ${q(SANTOSH)}`);
 
 stmt(`INSERT INTO users (id, phone, display_name, pin_hash, is_active)
-  VALUES (${q(SURESH)}, '9811100111', 'Suresh', ${q(PIN_HASH)}, 1)
+  VALUES (${q(SURESH)}, '9811100111', 'Suresh', ${q(PIN_HASH)}, 0)
   ON CONFLICT(id) DO UPDATE SET
     phone = excluded.phone,
     display_name = excluded.display_name,
     pin_hash = excluded.pin_hash,
-    is_active = 1`);
+    is_active = 0`);
 stmt(`INSERT INTO employee_profiles (id, user_id, farm_id, employee_code, team, joining_date, employment_status)
-  VALUES ('emp_suresh', ${q(SURESH)}, ${q(FARM)}, 'SUP001', 'Supervision', '2023-11-01', 'ACTIVE')
+  VALUES ('emp_suresh', ${q(SURESH)}, ${q(FARM)}, 'SUP001', 'Supervision', '2023-11-01', 'INACTIVE')
   ON CONFLICT(id) DO UPDATE SET
     employee_code = 'SUP001',
     team = 'Supervision',
-    employment_status = 'ACTIVE'`);
+    employment_status = 'INACTIVE'`);
 stmt(`INSERT OR IGNORE INTO user_roles (user_id, role_id) VALUES (${q(SURESH)}, 'role_supervisor')`);
 stmt(`DELETE FROM user_roles WHERE user_id = ${q(SURESH)} AND role_id != 'role_supervisor'`);
 
@@ -147,9 +153,18 @@ stmt(`UPDATE fodder_items SET quantity = 260, unit = 'kg', days_left = 4 WHERE i
 stmt(`UPDATE fodder_items SET quantity = 180, unit = 'kg', days_left = 9 WHERE id = '3483455f-5731-440b-b62e-9cd4a8590551'`);
 
 stmt(`INSERT OR IGNORE INTO task_categories (id, farm_id, code, name, sort_order) VALUES
+  ('tcat_shed', ${q(FARM)}, 'SHED', 'Shed Cleaning', 3),
   ('tcat_watering', ${q(FARM)}, 'WATERING', 'Watering', 6),
   ('tcat_field', ${q(FARM)}, 'FIELD', 'Crop / Field Work', 7),
-  ('tcat_vet', ${q(FARM)}, 'VET', 'Veterinary', 8)`);
+  ('tcat_vet', ${q(FARM)}, 'VET', 'Veterinary', 8),
+  ('tcat_fodder', ${q(FARM)}, 'FODDER', 'Fodder / Grass', 9),
+  ('tcat_cowcare', ${q(FARM)}, 'COW_CARE', 'Cow Care', 10)`);
+
+stmt(`INSERT OR IGNORE INTO farm_locations (id, farm_id, name, code, sort_order) VALUES
+  ('loc_all_sheds', ${q(FARM)}, 'All sheds', 'ALL', 10),
+  ('loc_shed_c', ${q(FARM)}, 'Shed C', 'SHED-C', 11),
+  ('loc_milk_room', ${q(FARM)}, 'Milk room', 'MILK-R', 12),
+  ('loc_feed_store', ${q(FARM)}, 'Feed store', 'FEED-S', 13)`);
 
 stmt(`INSERT OR IGNORE INTO cow_groups (id, farm_id, name, code, description) VALUES
   ('grp_bulls', ${q(FARM)}, 'Bulls', 'BULL', 'Breeding bulls')`);
@@ -359,6 +374,96 @@ const routines = [
     location: "loc_calf_shed",
     startDate: addDays(today, 3),
   },
+  {
+    id: "dung",
+    categoryId: "tcat_gobar",
+    categoryName: "Gobar / Waste",
+    name: "Collect dung (gobar)",
+    instructions: "Collect dung from every shed and take it to the pit.",
+    assignee: PARAS,
+    proof: "NONE",
+    schedule: "DAILY",
+    start: "09:00",
+    end: "09:30",
+    location: "loc_all_sheds",
+    scopeType: "LOCATION",
+    startDate: historyStart,
+  },
+  {
+    id: "clean_shed",
+    categoryId: "tcat_shed",
+    categoryName: "Shed Cleaning",
+    name: "Clean the shed",
+    instructions: "Sweep the floors and clear leftover dung after collection.",
+    assignee: PARAS,
+    proof: "NONE",
+    schedule: "DAILY",
+    start: "09:30",
+    end: "10:00",
+    location: "loc_all_sheds",
+    scopeType: "LOCATION",
+    startDate: historyStart,
+  },
+  {
+    id: "cow_health",
+    categoryId: "tcat_cowcare",
+    categoryName: "Cow Care",
+    name: "Check cow health",
+    instructions: "Look over the cows in Shed C. Note any that are off feed or limping.",
+    assignee: PARAS,
+    proof: "NONE",
+    schedule: "DAILY",
+    start: "10:30",
+    end: "11:00",
+    location: "loc_shed_c",
+    scopeType: "LOCATION",
+    startDate: historyStart,
+  },
+  {
+    id: "fodder_stock",
+    categoryId: "tcat_fodder",
+    categoryName: "Fodder / Grass",
+    name: "Fodder stock check",
+    instructions: "Check dry fodder, green fodder, and concentrate. Note what is running low.",
+    assignee: PARAS,
+    proof: "NONE",
+    schedule: "DAILY",
+    start: "13:00",
+    end: "13:30",
+    location: "loc_feed_store",
+    scopeType: "LOCATION",
+    startDate: historyStart,
+  },
+  {
+    id: "milk_collect",
+    categoryId: "tcat_milking",
+    categoryName: "Milking",
+    name: "Evening milk collection",
+    instructions: "Collect the evening milk in the milk room and check the cans.",
+    assignee: PARAS,
+    proof: "NONE",
+    schedule: "DAILY",
+    start: "17:00",
+    end: "17:45",
+    location: "loc_milk_room",
+    scopeType: "LOCATION",
+    startDate: historyStart,
+  },
+  {
+    id: "feed_pm",
+    categoryId: "tcat_feeding",
+    categoryName: "Feeding",
+    name: "Evening feeding",
+    instructions: "Feed every shed. Dry fodder first, then green.",
+    assignee: PARAS,
+    proof: "NONE",
+    schedule: "DAILY",
+    start: "18:00",
+    end: "18:45",
+    location: "loc_all_sheds",
+    scopeType: "LOCATION",
+    startDate: historyStart,
+  },
 ];
 
 for (const routine of routines) {
@@ -376,18 +481,22 @@ for (const routine of routines) {
       instructions = excluded.instructions,
       is_active = 1,
       current_version_id = excluded.current_version_id`);
+  const scopeType = routine.scopeType ?? "GENERAL";
+  const scopeId = scopeType === "LOCATION" ? routine.location : null;
   stmt(`INSERT INTO task_template_versions (
       id, template_id, version_number, name, category_id, category_name, instructions,
-      scope_type, assignee_type, assignee_id, proof_type, proof_min_seconds, proof_max_seconds
+      scope_type, scope_id, assignee_type, assignee_id, proof_type, proof_min_seconds, proof_max_seconds
     ) VALUES (
       ${q(versionId)}, ${q(templateId)}, 1, ${q(routine.name)}, ${q(routine.categoryId)}, ${q(routine.categoryName)},
-      ${q(routine.instructions)}, 'GENERAL', 'USER', ${q(routine.assignee)}, ${q(routine.proof)}, 5, 10
+      ${q(routine.instructions)}, ${q(scopeType)}, ${q(scopeId)}, 'USER', ${q(routine.assignee)}, ${q(routine.proof)}, 5, 10
     )
     ON CONFLICT(id) DO UPDATE SET
       name = excluded.name,
       instructions = excluded.instructions,
       assignee_id = excluded.assignee_id,
-      proof_type = excluded.proof_type`);
+      proof_type = excluded.proof_type,
+      scope_type = excluded.scope_type,
+      scope_id = excluded.scope_id`);
   stmt(`INSERT INTO task_schedule_rules (
       id, template_id, schedule_type, window_start, window_end, interval_days, weekdays_json,
       start_date, grace_minutes, is_active
@@ -436,13 +545,15 @@ for (const routine of routines) {
 
     const id = `demo_task_${routine.id}_${cursor}`;
     const done = status === "COMPLETED" || status === "VERIFIED" || status === "REJECTED";
+    const scopePart = routine.scopeType === "LOCATION" ? routine.location : "GENERAL";
+    const people = routine.assignees?.length ? routine.assignees : [routine.assignee];
     instances.push({
       id,
       farm_id: FARM,
       template_id: `ttpl_demo_${routine.id}`,
       template_version_id: `ttver_demo_${routine.id}`,
       schedule_rule_id: `tsched_demo_${routine.id}`,
-      occurrence_key: `ttver_demo_${routine.id}:tsched_demo_${routine.id}:${dueStart}:GENERAL`,
+      occurrence_key: `ttver_demo_${routine.id}:tsched_demo_${routine.id}:${dueStart}:${scopePart}`,
       name: routine.name,
       instructions: routine.instructions,
       category_name: routine.categoryName,
@@ -459,11 +570,13 @@ for (const routine of routines) {
       started_at: status === "ASSIGNED" || status === "CANCELLED" || status === "SKIPPED" ? null : dueStart,
       completed_at: done ? dueEnd : null,
     });
-    assignments.push({
-      id: `demo_asg_${routine.id}_${cursor}`,
-      task_instance_id: id,
-      user_id: routine.assignee,
-      assigned_at: dueStart,
+    people.forEach((userId, personIndex) => {
+      assignments.push({
+        id: personIndex === 0 ? `demo_asg_${routine.id}_${cursor}` : `demo_asg_${routine.id}_${cursor}_${personIndex}`,
+        task_instance_id: id,
+        user_id: userId,
+        assigned_at: dueStart,
+      });
     });
     if (routine.proof === "VIDEO" && (status === "VERIFIED" || status === "COMPLETED")) {
       proofs.push({

@@ -1,7 +1,11 @@
 import { z } from "zod";
 
 import { jsonError, jsonOk, readJson } from "@/server/api/http";
-import { loginWithEmailPassword, loginWithEmployeePin } from "@/server/auth/login";
+import {
+  loginWithEmailPassword,
+  loginWithEmployeeCard,
+  loginWithEmployeePin,
+} from "@/server/auth/login";
 import { getUserRoles } from "@/server/permissions/check";
 
 const bodySchema = z.discriminatedUnion("mode", [
@@ -14,6 +18,10 @@ const bodySchema = z.discriminatedUnion("mode", [
     mode: z.literal("employee"),
     identifier: z.string().min(1),
     pin: z.string().regex(/^\d{4,6}$/),
+  }),
+  z.object({
+    mode: z.literal("employee-card"),
+    userId: z.string().min(1),
   }),
 ]);
 
@@ -30,7 +38,9 @@ export async function POST(request: Request) {
     const result =
       parsed.data.mode === "admin"
         ? await loginWithEmailPassword(parsed.data.email, parsed.data.password, opts)
-        : await loginWithEmployeePin(parsed.data.identifier, parsed.data.pin, opts);
+        : parsed.data.mode === "employee-card"
+          ? await loginWithEmployeeCard(parsed.data.userId, opts)
+          : await loginWithEmployeePin(parsed.data.identifier, parsed.data.pin, opts);
 
     const roles = await getUserRoles(result.userId);
     let redirectTo = "/employee/today";
