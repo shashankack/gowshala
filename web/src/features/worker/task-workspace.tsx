@@ -10,6 +10,8 @@ import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { StatusAlert } from "@/components/ui/status-alert";
 import { Textarea } from "@/components/ui/textarea";
+import { MilkCowBoard } from "@/features/milk/forms";
+import type { TaskMilkBoard } from "@/features/milk/for-task";
 import { LiveProofRecorder } from "@/features/proof/live-recorder";
 import { SpeakButton } from "@/features/worker/speak-button";
 import { spokenTask } from "@/i18n/spoken-task";
@@ -22,7 +24,15 @@ import {
 import { useT } from "@/i18n/locale-provider";
 import type { WorkerTask } from "@/types/domain";
 
-export function TaskWorkspace({ task, error }: { task: WorkerTask; error?: string | null }) {
+export function TaskWorkspace({
+  task,
+  error,
+  milk = null,
+}: {
+  task: WorkerTask;
+  error?: string | null;
+  milk?: TaskMilkBoard | null;
+}) {
   const t = useT();
   const done = isTaskDone(task.status);
   const needsVideo = task.proofType === "VIDEO";
@@ -30,7 +40,9 @@ export function TaskWorkspace({ task, error }: { task: WorkerTask; error?: strin
   const [afterId, setAfterId] = useState(task.afterProofId);
   const [recording, setRecording] = useState<"BEFORE" | "AFTER" | null>(null);
   const [listening, setListening] = useState(false);
-  const ready = !needsVideo || Boolean((beforeId && afterId) || task.primaryProofId);
+  const videosReady = !needsVideo || Boolean((beforeId && afterId) || task.primaryProofId);
+  const milkReady = !milk || milk.recorded > 0 || !milk.sessionOpen;
+  const ready = videosReady && milkReady;
   const steps = instructionSteps(task.instructions);
   const savedNote = splitTaskNote(task.note);
   const [qty, setQty] = useState(savedNote.quantity);
@@ -101,6 +113,20 @@ export function TaskWorkspace({ task, error }: { task: WorkerTask; error?: strin
             ))}
           </ol>
         </Card>
+      ) : null}
+
+      {milk && !done ? (
+        <section className="space-y-3">
+          <div>
+            <h2 className="font-semibold text-primary">{t("worker.task.recordMilk")}</h2>
+            <p className="mt-1 text-sm text-muted-foreground">{t("worker.task.milkHint")}</p>
+          </div>
+          <MilkCowBoard
+            sessionId={milk.sessionId}
+            sessionOpen={milk.sessionOpen}
+            board={milk.board}
+          />
+        </section>
       ) : null}
 
       {needsVideo && !done ? (
@@ -240,12 +266,16 @@ export function TaskWorkspace({ task, error }: { task: WorkerTask; error?: strin
         <form action={completeWorkerTaskAction}>
           <input type="hidden" name="taskId" value={task.id} />
           <Button type="submit" size="lg" disabled={!ready} className="h-12 w-full md:h-12">
-            {ready ? t("worker.task.markDone") : t("worker.task.needBoth")}
+            {ready
+              ? t("worker.task.markDone")
+              : videosReady
+                ? t("worker.task.needMilk")
+                : t("worker.task.needBoth")}
           </Button>
         </form>
       )}
 
-      {needsCow ? (
+      {needsCow && !milk ? (
         <Link href="/employee/scan" className="block text-center text-sm font-semibold text-primary">
           {t("worker.today.scanCow")}
         </Link>

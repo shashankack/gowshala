@@ -18,6 +18,7 @@ function translateActionError(message: string, fallbackKey: string, t: (key: str
 function revalidateMilk(sessionId?: string) {
   revalidatePath("/admin/milk");
   revalidatePath("/employee/milk");
+  revalidatePath("/employee/task", "layout");
   revalidatePath("/supervisor");
   if (sessionId) {
     revalidatePath(`/admin/milk/${sessionId}`);

@@ -1,4 +1,5 @@
 import { WorkerBackBar, WorkerMain } from "@/components/worker/shell";
+import { milkBoardForTask } from "@/features/milk/for-task";
 import { TaskWorkspace } from "@/features/worker/task-workspace";
 import { getTranslator } from "@/i18n/server";
 import { requirePermissionMe } from "@/lib/api/auth";
@@ -32,12 +33,13 @@ export default async function EmployeeTaskPage({
   }
 
   const error = query.error?.startsWith("errors.") ? query.error : null;
+  const milk = await milkBoardForTask(task);
 
   return (
     <>
       <WorkerBackBar title={t("worker.nav.tasks")} href="/employee/tasks" />
       <WorkerMain>
-        <TaskWorkspace task={task} error={error} />
+        <TaskWorkspace task={task} error={error} milk={milk} />
       </WorkerMain>
     </>
   );

@@ -874,6 +874,9 @@
       "done": "Task completed",
       "late": "Overdue",
       "needBoth": "Record both videos first",
+      "recordMilk": "Record the milk",
+      "needMilk": "Record the milk first",
+      "milkHint": "Litres saved here are this shift's milk record.",
       "speakLead": "Task: {{name}}.",
       "speakPlace": "Place: {{place}}."
     },
