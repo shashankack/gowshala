@@ -5,7 +5,7 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 /** Hop-by-hop and credential headers that must not be forwarded as-is. */
-const SKIP_HEADERS = new Set([
+const SKIP_REQUEST_HEADERS = new Set([
   "connection",
   "keep-alive",
   "proxy-authenticate",
@@ -25,6 +25,23 @@ const SKIP_HEADERS = new Set([
   "x-forwarded-proto",
 ]);
 
+/**
+ * Response hop-by-hop headers. Content-Length, Accept-Ranges, and Content-Range
+ * stay so Safari can play video.
+ */
+const SKIP_RESPONSE_HEADERS = new Set([
+  "connection",
+  "keep-alive",
+  "proxy-authenticate",
+  "proxy-authorization",
+  "te",
+  "trailer",
+  "transfer-encoding",
+  "upgrade",
+  "content-encoding",
+  "set-cookie",
+]);
+
 type RouteContext = { params: Promise<{ path: string[] }> };
 
 async function forward(request: Request, context: RouteContext) {
@@ -36,7 +53,7 @@ async function forward(request: Request, context: RouteContext) {
 
   const headers = new Headers();
   request.headers.forEach((value, key) => {
-    if (!SKIP_HEADERS.has(key.toLowerCase())) headers.set(key, value);
+    if (!SKIP_REQUEST_HEADERS.has(key.toLowerCase())) headers.set(key, value);
   });
 
   const token = await getWebSessionToken();
@@ -56,7 +73,7 @@ async function forward(request: Request, context: RouteContext) {
 
   const responseHeaders = new Headers();
   upstream.headers.forEach((value, key) => {
-    if (!SKIP_HEADERS.has(key.toLowerCase())) responseHeaders.set(key, value);
+    if (!SKIP_RESPONSE_HEADERS.has(key.toLowerCase())) responseHeaders.set(key, value);
   });
 
   return new Response(upstream.body, {
@@ -67,6 +84,7 @@ async function forward(request: Request, context: RouteContext) {
 }
 
 export const GET = forward;
+export const HEAD = forward;
 export const POST = forward;
 export const PUT = forward;
 export const PATCH = forward;

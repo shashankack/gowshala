@@ -1,4 +1,5 @@
-import { and, asc, eq, gte, inArray, lte } from "drizzle-orm";
+import { waitUntil } from "cloudflare:workers";
+import { and, asc, eq, gte, inArray, lt, lte } from "drizzle-orm";
 
 import { getDb } from "@/db/client";
 import {
@@ -612,95 +613,62 @@ export async function generateTasks(options?: {
   return { created, daysAhead: maxDaysAhead };
 }
 
-/** Drop duplicate open slots (same routine + due start), keeping the current-version row when possible. */
-async function dedupeOpenUpcomingInstances(farmId = DEFAULT_FARM_ID) {
-  const db = getDb();
-  const todayStart = farmLocalToUtc(farmDateKey(), "00:00").toISOString();
-  const open = await db
-    .select({
-      id: taskInstances.id,
-      templateId: taskInstances.templateId,
-      templateVersionId: taskInstances.templateVersionId,
-      dueStartAt: taskInstances.dueStartAt,
-      createdAt: taskInstances.createdAt,
-    })
-    .from(taskInstances)
-    .where(
-      and(
-        eq(taskInstances.farmId, farmId),
-        inArray(taskInstances.status, ["SCHEDULED", "ASSIGNED", "OVERDUE"]),
-        gte(taskInstances.dueStartAt, todayStart),
-      ),
-    )
-    .all();
+const UPCOMING_GAP_MS = 10 * 60 * 1000;
+const OVERDUE_GAP_MS = 60 * 1000;
+let upcomingCheckedAt = 0;
+let overdueCheckedAt = 0;
 
-  if (open.length < 2) return;
-
-  const templates = await db
-    .select({ id: taskTemplates.id, currentVersionId: taskTemplates.currentVersionId })
-    .from(taskTemplates)
-    .where(eq(taskTemplates.farmId, farmId))
-    .all();
-  const currentByTemplate = new Map(templates.map((t) => [t.id, t.currentVersionId]));
-
-  const groups = new Map<string, typeof open>();
-  for (const row of open) {
-    const key = `${row.templateId}:${row.dueStartAt}`;
-    const list = groups.get(key) ?? [];
-    list.push(row);
-    groups.set(key, list);
-  }
-
-  const toDelete: string[] = [];
-  for (const rows of groups.values()) {
-    if (rows.length < 2) continue;
-    const currentVersionId = currentByTemplate.get(rows[0]!.templateId);
-    const keep =
-      rows.find((r) => r.templateVersionId === currentVersionId) ??
-      [...rows].sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0]!;
-    for (const row of rows) {
-      if (row.id !== keep.id) toDelete.push(row.id);
-    }
-  }
-
-  await hardDeleteTaskInstances(toDelete);
-}
-
-/** Cheap safety net on page load: fill only today's missing slots. */
+/** Fill today only when it has no tasks yet, and at most once every 10 minutes. */
 export async function ensureUpcomingTasks(farmId = DEFAULT_FARM_ID) {
+  const nowMs = Date.now();
+  if (nowMs - upcomingCheckedAt < UPCOMING_GAP_MS) return { created: 0, daysAhead: 0 };
+  upcomingCheckedAt = nowMs;
   try {
-    await dedupeOpenUpcomingInstances(farmId);
+    const db = getDb();
+    const today = farmDateKey();
+    const start = farmLocalToUtc(today, "00:00").toISOString();
+    const end = farmLocalToUtc(listFarmDateKeys(today, 1)[1]!, "00:00").toISOString();
+    const existing = await db
+      .select({ id: taskInstances.id })
+      .from(taskInstances)
+      .where(
+        and(
+          eq(taskInstances.farmId, farmId),
+          gte(taskInstances.dueStartAt, start),
+          lt(taskInstances.dueStartAt, end),
+        ),
+      )
+      .limit(1)
+      .get();
+    if (existing) return { created: 0, daysAhead: 0 };
     return await generateTasks({ farmId, daysAhead: 0 });
   } catch {
+    upcomingCheckedAt = 0;
     return { created: 0, daysAhead: 0 };
   }
 }
 
-export async function reconcileOverdue(farmId = DEFAULT_FARM_ID) {
+/** One update for every task past its grace window. Does not block the response. */
+export function reconcileOverdue(farmId = DEFAULT_FARM_ID) {
+  const nowMs = Date.now();
+  if (nowMs - overdueCheckedAt < OVERDUE_GAP_MS) return 0;
+  overdueCheckedAt = nowMs;
+  const now = new Date(nowMs).toISOString();
   const db = getDb();
-  const now = new Date().toISOString();
-  const open = await db
-    .select()
-    .from(taskInstances)
-    .where(
-      and(
-        eq(taskInstances.farmId, farmId),
-        inArray(taskInstances.status, ["SCHEDULED", "ASSIGNED", "IN_PROGRESS"]),
-      ),
-    )
-    .all();
-
-  let updated = 0;
-  for (const task of open) {
-    if (task.graceUntilAt < now) {
-      await db
-        .update(taskInstances)
-        .set({ status: "OVERDUE", updatedAt: now })
-        .where(eq(taskInstances.id, task.id));
-      updated += 1;
-    }
-  }
-  return updated;
+  waitUntil(
+    db
+      .update(taskInstances)
+      .set({ status: "OVERDUE", updatedAt: now })
+      .where(
+        and(
+          eq(taskInstances.farmId, farmId),
+          inArray(taskInstances.status, ["SCHEDULED", "ASSIGNED", "IN_PROGRESS"]),
+          lt(taskInstances.graceUntilAt, now),
+        ),
+      )
+      .then(() => undefined),
+  );
+  return 0;
 }
 
 export async function listInstancesForFarmDate(dateKey = farmDateKey(), farmId = DEFAULT_FARM_ID) {
@@ -713,14 +681,18 @@ export async function listInstancesForFarmDate(dateKey = farmDateKey(), farmId =
     "00:00",
   ).toISOString();
 
-  const rows = await db
+  return db
     .select()
     .from(taskInstances)
-    .where(eq(taskInstances.farmId, farmId))
+    .where(
+      and(
+        eq(taskInstances.farmId, farmId),
+        gte(taskInstances.dueStartAt, start),
+        lt(taskInstances.dueStartAt, endExclusive),
+      ),
+    )
     .orderBy(asc(taskInstances.dueStartAt))
     .all();
-
-  return rows.filter((r) => r.dueStartAt >= start && r.dueStartAt < endExclusive);
 }
 
 export async function listTasksForUser(userId: string, dateKey = farmDateKey()) {
@@ -746,11 +718,17 @@ export async function listTasksForUser(userId: string, dateKey = farmDateKey()) 
     })
     .from(taskAssignments)
     .innerJoin(taskInstances, eq(taskAssignments.taskInstanceId, taskInstances.id))
-    .where(eq(taskAssignments.userId, userId))
+    .where(
+      and(
+        eq(taskAssignments.userId, userId),
+        gte(taskInstances.dueStartAt, start),
+        lt(taskInstances.dueStartAt, endExclusive),
+      ),
+    )
     .orderBy(asc(taskInstances.dueStartAt))
     .all();
 
-  return rows.filter((r) => r.dueStartAt >= start && r.dueStartAt < endExclusive);
+  return rows;
 }
 
 export function bucketTasks<T extends { status: string; dueStartAt: string; dueEndAt: string; graceUntilAt: string }>(

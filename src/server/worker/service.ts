@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gte, inArray, lt, sql } from "drizzle-orm";
 
 import { getDb } from "@/db/client";
 import { cows, farmLocations } from "@/db/schema";
@@ -59,12 +59,6 @@ export type WorkerCatalogItem = {
   done: boolean;
 };
 
-function inFarmDay(iso: string, dateKey: string) {
-  const start = farmLocalToUtc(dateKey, "00:00").toISOString();
-  const endExclusive = farmLocalToUtc(listFarmDateKeys(dateKey, 1)[1]!, "00:00").toISOString();
-  return iso >= start && iso < endExclusive;
-}
-
 async function attachProofsAndNotes(tasks: Omit<WorkerTask, "beforeProofId" | "afterProofId" | "primaryProofId" | "note" | "bucket">[], userId: string): Promise<WorkerTask[]> {
   if (tasks.length === 0) return [];
   const db = getDb();
@@ -109,8 +103,10 @@ async function attachProofsAndNotes(tasks: Omit<WorkerTask, "beforeProofId" | "a
 
 export async function listWorkerDay(userId: string, dateKey = farmDateKey()): Promise<WorkerTask[]> {
   await ensureUpcomingTasks();
-  await reconcileOverdue();
+  reconcileOverdue();
   const db = getDb();
+  const start = farmLocalToUtc(dateKey, "00:00").toISOString();
+  const endExclusive = farmLocalToUtc(listFarmDateKeys(dateKey, 1)[1]!, "00:00").toISOString();
   const rows = await db
     .select({
       id: taskInstances.id,
@@ -135,17 +131,21 @@ export async function listWorkerDay(userId: string, dateKey = farmDateKey()): Pr
     .innerJoin(taskInstances, eq(taskAssignments.taskInstanceId, taskInstances.id))
     .leftJoin(farmLocations, eq(taskInstances.locationId, farmLocations.id))
     .leftJoin(taskScheduleRules, eq(taskInstances.scheduleRuleId, taskScheduleRules.id))
-    .where(eq(taskAssignments.userId, userId))
+    .where(
+      and(
+        eq(taskAssignments.userId, userId),
+        gte(taskInstances.dueStartAt, start),
+        lt(taskInstances.dueStartAt, endExclusive),
+      ),
+    )
     .orderBy(asc(taskInstances.dueStartAt))
     .all();
 
-  const today = rows
-    .filter((row) => inFarmDay(row.dueStartAt, dateKey))
-    .map((row) => ({
-      ...row,
-      scheduleType: row.scheduleType ?? "DAILY",
-      intervalDays: row.intervalDays ?? null,
-    }));
+  const today = rows.map((row) => ({
+    ...row,
+    scheduleType: row.scheduleType ?? "DAILY",
+    intervalDays: row.intervalDays ?? null,
+  }));
 
   return attachProofsAndNotes(today, userId);
 }

@@ -155,11 +155,14 @@ export function LiveProofRecorder({
   }
 
   function pickMimeType() {
+    // H.264 MP4 plays on iPhone and Mac. WebM does not.
     const candidates = [
+      "video/mp4;codecs=avc1.42E01E,mp4a.40.2",
+      "video/mp4;codecs=avc1.42E01E",
+      "video/mp4",
       "video/webm;codecs=vp8,opus",
       "video/webm;codecs=vp8",
       "video/webm",
-      "video/mp4",
     ];
     for (const type of candidates) {
       if (typeof MediaRecorder !== "undefined" && MediaRecorder.isTypeSupported(type)) {
@@ -196,7 +199,8 @@ export function LiveProofRecorder({
     };
     startedAtRef.current = Date.now();
     setElapsed(0);
-    recorder.start(500);
+    // One complete file. Timesliced chunks leave the MP4 index at a place Safari cannot play.
+    recorder.start();
     setPhase("recording");
     if (maxTimerRef.current) clearTimeout(maxTimerRef.current);
     maxTimerRef.current = setTimeout(() => {

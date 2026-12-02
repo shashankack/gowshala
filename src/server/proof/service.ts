@@ -507,10 +507,23 @@ export async function getProofForAccess(proofId: string) {
   return db.select().from(taskProofs).where(eq(taskProofs.id, proofId)).get();
 }
 
-export async function getProofObject(proofId: string) {
+export async function getProofHead(proofId: string) {
   const proof = await getProofForAccess(proofId);
   if (!proof?.r2ObjectKey) return null;
-  const object = await getR2().get(proof.r2ObjectKey);
+  const object = await getR2().head(proof.r2ObjectKey);
+  if (!object) return null;
+  return { proof, object };
+}
+
+export async function getProofObject(
+  proofId: string,
+  range?: { offset: number; length: number },
+) {
+  const proof = await getProofForAccess(proofId);
+  if (!proof?.r2ObjectKey) return null;
+  const object = range
+    ? await getR2().get(proof.r2ObjectKey, { range })
+    : await getR2().get(proof.r2ObjectKey);
   if (!object) return null;
   return { proof, object };
 }
