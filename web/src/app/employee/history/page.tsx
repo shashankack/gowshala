@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { WorkerBackBar, WorkerMain } from "@/components/worker/shell";
 import { Card } from "@/components/ui/card";
+import { ProofVideo } from "@/features/proof/proof-video";
 import { farmTimeLabel, isTaskDone, splitTaskNote } from "@/features/worker/format";
 import { getTranslator } from "@/i18n/server";
 import { requirePermissionMe } from "@/lib/api/auth";
@@ -47,12 +48,12 @@ export default async function HistoryPage() {
                       {clips.length > 0 ? (
                         <div className="mt-2 flex gap-2">
                           {clips.map((id) => (
-                            <video
+                            <ProofVideo
                               key={id}
+                              proofId={id}
                               muted
-                              playsInline
+                              controls={false}
                               className="h-14 w-14 rounded-lg bg-black object-cover"
-                              src={`/api/v1/proofs/${id}/media`}
                             />
                           ))}
                         </div>

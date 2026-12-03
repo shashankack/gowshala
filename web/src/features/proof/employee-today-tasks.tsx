@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Modal } from "@/components/ui/modal";
 import { EmployeeTaskActions } from "@/features/proof/employee-task-actions";
+import { ProofVideo } from "@/features/proof/proof-video";
 import { useT } from "@/i18n/locale-provider";
 import { cn } from "@/lib/utils";
 
@@ -193,11 +194,10 @@ function CompletedTaskRow({ task }: { task: EmployeeTodayTask }) {
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary/80">
                 {t("proof.watch")}
               </p>
-              <video
+              <ProofVideo
+                proofId={task.confirmedProofId}
                 controls
-                playsInline
                 className="aspect-[3/4] w-full rounded-lg bg-black object-contain"
-                src={`/api/v1/proofs/${task.confirmedProofId}/media`}
               />
             </div>
           ) : (

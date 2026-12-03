@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { PendingButton } from "@/components/ui/pending-button";
 import { Modal } from "@/components/ui/modal";
+import { ProofVideo } from "@/features/proof/proof-video";
 import { verifyTaskAction } from "@/features/tasks/actions";
 import { useT } from "@/i18n/locale-provider";
 import { cn } from "@/lib/utils";
@@ -125,11 +126,10 @@ function OpsTaskRow({
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary/80">
                 {t("proof.watch")}
               </p>
-              <video
+              <ProofVideo
+                proofId={task.proofId}
                 controls
-                playsInline
                 className="aspect-video w-full rounded-lg bg-black object-contain"
-                src={`/api/v1/proofs/${task.proofId}/media`}
               />
             </div>
           ) : task.proofType === "VIDEO" ? (

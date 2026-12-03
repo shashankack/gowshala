@@ -1,6 +1,7 @@
 import { corsPreflight, withCors } from "@/server/api/http";
 import { requireUser } from "@/server/auth/session";
 import { userHasPermission } from "@/server/permissions/check";
+import { verifyMediaTicket } from "@/server/proof/media-ticket";
 import { getProofHead, getProofObject } from "@/server/proof/service";
 
 export function OPTIONS(request: Request) {
@@ -23,7 +24,8 @@ function parseByteRange(
 ): { start: number; end: number } | "invalid" | null {
   if (!header) return null;
   if (size <= 0) return "invalid";
-  const match = /^bytes=(\d*)-(\d*)$/i.exec(header.trim());
+  // iOS sometimes sends more than one range. The first one is enough.
+  const match = /^bytes=(\d*)-(\d*)$/i.exec(header.split(",")[0]!.trim());
   if (!match) return "invalid";
   const startRaw = match[1] ?? "";
   const endRaw = match[2] ?? "";
@@ -47,9 +49,11 @@ function mediaHeaders(contentType: string, size: number, range?: { start: number
   const headers = new Headers();
   headers.set("Content-Type", contentType);
   headers.set("Accept-Ranges", "bytes");
-  // Safari refuses to play media responses marked no-store.
-  headers.set("Cache-Control", "private, max-age=3600");
+  // no-store and gzip both make iOS refuse the file. no-transform stops a proxy from compressing it.
+  headers.set("Cache-Control", "private, max-age=3600, no-transform");
   headers.set("Content-Disposition", "inline");
+  headers.set("Access-Control-Allow-Origin", "*");
+  headers.set("Access-Control-Expose-Headers", "Content-Length, Content-Range, Accept-Ranges");
   if (range) {
     headers.set("Content-Range", `bytes ${range.start}-${range.end}/${size}`);
     headers.set("Content-Length", String(range.end - range.start + 1));
@@ -60,14 +64,18 @@ function mediaHeaders(contentType: string, size: number, range?: { start: number
 }
 
 async function serve(request: Request, proofId: string, method: "GET" | "HEAD") {
-  const user = await requireUser();
+  const ticket = new URL(request.url).searchParams.get("ticket");
+  const ticketOk = ticket ? await verifyMediaTicket(proofId, ticket) : false;
   const head = await getProofHead(proofId);
   if (!head) {
     return withCors(request, Response.json({ error: "errors.proof.notFound" }, { status: 404 }));
   }
-  const canReadAll = await userHasPermission(user.id, "proof.read");
-  if (!canReadAll && head.proof.userId !== user.id) {
-    return withCors(request, Response.json({ error: "errors.proof.forbidden" }, { status: 403 }));
+  if (!ticketOk) {
+    const user = await requireUser();
+    const canReadAll = await userHasPermission(user.id, "proof.read");
+    if (!canReadAll && head.proof.userId !== user.id) {
+      return withCors(request, Response.json({ error: "errors.proof.forbidden" }, { status: 403 }));
+    }
   }
 
   const size = head.object.size;
@@ -81,7 +89,10 @@ async function serve(request: Request, proofId: string, method: "GET" | "HEAD") 
   }
 
   if (method === "HEAD") {
-    return withCors(request, new Response(null, { status: range ? 206 : 200, headers: mediaHeaders(contentType, size, range ?? undefined) }));
+    return new Response(null, {
+      status: range ? 206 : 200,
+      headers: mediaHeaders(contentType, size, range ?? undefined),
+    });
   }
 
   const result = await getProofObject(
@@ -92,13 +103,10 @@ async function serve(request: Request, proofId: string, method: "GET" | "HEAD") 
     return withCors(request, Response.json({ error: "errors.proof.notFound" }, { status: 404 }));
   }
 
-  return withCors(
-    request,
-    new Response(result.object.body, {
-      status: range ? 206 : 200,
-      headers: mediaHeaders(contentType, size, range ?? undefined),
-    }),
-  );
+  return new Response(result.object.body, {
+    status: range ? 206 : 200,
+    headers: mediaHeaders(contentType, size, range ?? undefined),
+  });
 }
 
 export async function GET(

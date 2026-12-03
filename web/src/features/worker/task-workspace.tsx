@@ -13,6 +13,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { MilkCowBoard } from "@/features/milk/forms";
 import type { TaskMilkBoard } from "@/features/milk/for-task";
 import { LiveProofRecorder } from "@/features/proof/live-recorder";
+import { ProofVideo } from "@/features/proof/proof-video";
 import { SpeakButton } from "@/features/worker/speak-button";
 import { spokenTask } from "@/i18n/spoken-task";
 import { categoryImage, farmTimeLabel, instructionSteps, isTaskDone, splitTaskNote } from "@/features/worker/format";
@@ -316,12 +317,10 @@ function ProofCard({
       </div>
       {children ?? (
         savedClip ? (
-          <video
-            key={savedClip}
+          <ProofVideo
+            proofId={savedClip}
             controls
-            playsInline
             className="aspect-[3/4] w-full rounded-xl bg-black object-cover"
-            src={`/api/v1/proofs/${savedClip}/media`}
           />
         ) : (
           <button

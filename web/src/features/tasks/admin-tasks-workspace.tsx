@@ -9,6 +9,7 @@ import { Panel } from "@/components/layout/page-shell";
 import { Button } from "@/components/ui/button";
 import { PendingButton } from "@/components/ui/pending-button";
 import { Modal } from "@/components/ui/modal";
+import { ProofVideo } from "@/features/proof/proof-video";
 import {
   deleteCategoryAction,
   deleteTaskInstanceAction,
@@ -171,11 +172,10 @@ function TodayTaskRow({
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary/80">
                 {t("proof.watch")}
               </p>
-              <video
+              <ProofVideo
+                proofId={task.proofId}
                 controls
-                playsInline
                 className="aspect-video w-full rounded-lg bg-black object-contain"
-                src={`/api/v1/proofs/${task.proofId}/media`}
               />
             </div>
           ) : task.proofType === "VIDEO" ? (

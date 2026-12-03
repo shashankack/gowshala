@@ -7,6 +7,7 @@ import { PendingButton } from "@/components/ui/pending-button";
 import { Modal } from "@/components/ui/modal";
 import { StatusAlert } from "@/components/ui/status-alert";
 import { LiveProofRecorder } from "@/features/proof/live-recorder";
+import { ProofVideo } from "@/features/proof/proof-video";
 import { completeTaskAction, startTaskAction } from "@/features/tasks/actions";
 import { useT } from "@/i18n/locale-provider";
 
@@ -167,13 +168,11 @@ export function EmployeeTaskActions({
       >
         <p className="mb-3 text-sm text-muted-foreground">{t("proof.watchHint")}</p>
         {proofId ? (
-          <video
-            key={proofId}
+          <ProofVideo
+            proofId={proofId}
             controls
-            playsInline
             autoPlay
             className="aspect-[3/4] w-full rounded-lg bg-black object-contain"
-            src={`/api/v1/proofs/${proofId}/media`}
           />
         ) : null}
       </Modal>

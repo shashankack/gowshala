@@ -4,6 +4,7 @@ import { X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 
+import { ProofVideo } from "@/features/proof/proof-video";
 import { farmTimeLabel } from "@/features/worker/format";
 import { useT } from "@/i18n/locale-provider";
 import type { OwnerStory } from "@/types/domain";
@@ -126,12 +127,11 @@ export function MomentPlayer({
 
   return (
     <div className="fixed inset-0 z-50 bg-black text-white">
-      <video
-        key={clip.mainId}
-        src={`/api/v1/proofs/${clip.mainId}/media`}
+      <ProofVideo
+        proofId={clip.mainId}
         autoPlay
         muted
-        playsInline
+        controls={false}
         className="absolute inset-0 h-full w-full object-cover"
         onEnded={() => go(1)}
       />
@@ -181,12 +181,12 @@ export function MomentPlayer({
       />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-end gap-3 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
         {clip.beforeId ? (
-          <video
-            src={`/api/v1/proofs/${clip.beforeId}/media`}
+          <ProofVideo
+            proofId={clip.beforeId}
             muted
-            playsInline
             autoPlay
             loop
+            controls={false}
             className="pointer-events-none h-24 w-16 rounded-xl object-cover ring-2 ring-white/80"
           />
         ) : null}

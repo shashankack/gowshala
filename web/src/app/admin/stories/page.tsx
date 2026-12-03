@@ -4,6 +4,7 @@ import { OwnerBackBar, OwnerMain } from "@/components/owner/shell";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { MomentPlayer } from "@/features/owner/moment-player";
+import { ProofVideo } from "@/features/proof/proof-video";
 import { categoryTone, farmTimeLabel } from "@/features/worker/format";
 import { getTranslator } from "@/i18n/server";
 import { requireOwnerMe } from "@/lib/api/auth";
@@ -53,11 +54,10 @@ export default async function StoriesPage({
                       <p className="text-sm text-muted-foreground">
                         {story.workerName} · {farmTimeLabel(story.at)}
                       </p>
-                      <video
-                        className="mt-3 aspect-video w-full rounded-xl bg-black object-cover"
+                      <ProofVideo
+                        proofId={story.proofId}
                         controls
-                        playsInline
-                        src={`/api/v1/proofs/${story.proofId}/media`}
+                        className="mt-3 aspect-video w-full rounded-xl bg-black object-cover"
                       />
                     </div>
                   </Card>
