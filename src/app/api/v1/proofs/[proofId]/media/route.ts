@@ -1,11 +1,22 @@
-import { corsPreflight, withCors } from "@/server/api/http";
+import { withCors } from "@/server/api/http";
 import { requireUser } from "@/server/auth/session";
 import { userHasPermission } from "@/server/permissions/check";
 import { verifyMediaTicket } from "@/server/proof/media-ticket";
 import { getProofHead, getProofObject } from "@/server/proof/service";
 
-export function OPTIONS(request: Request) {
-  return corsPreflight(request);
+function mediaCorsHeaders() {
+  return {
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
+    "Access-Control-Allow-Headers": "Range, Content-Type",
+    "Access-Control-Expose-Headers": "Content-Length, Content-Range, Accept-Ranges, Content-Type",
+    "Access-Control-Max-Age": "86400",
+  };
+}
+
+/** iPhone sends a CORS check before it will play a clip from this host. */
+export function OPTIONS() {
+  return new Response(null, { status: 204, headers: mediaCorsHeaders() });
 }
 
 /** Safari rejects `video/mp4;codecs=...` and will not play without a bare type. */
@@ -52,8 +63,9 @@ function mediaHeaders(contentType: string, size: number, range?: { start: number
   // no-store and gzip both make iOS refuse the file. no-transform stops a proxy from compressing it.
   headers.set("Cache-Control", "private, max-age=3600, no-transform");
   headers.set("Content-Disposition", "inline");
-  headers.set("Access-Control-Allow-Origin", "*");
-  headers.set("Access-Control-Expose-Headers", "Content-Length, Content-Range, Accept-Ranges");
+  for (const [key, value] of Object.entries(mediaCorsHeaders())) {
+    headers.set(key, value);
+  }
   if (range) {
     headers.set("Content-Range", `bytes ${range.start}-${range.end}/${size}`);
     headers.set("Content-Length", String(range.end - range.start + 1));
@@ -85,7 +97,7 @@ async function serve(request: Request, proofId: string, method: "GET" | "HEAD") 
   if (range === "invalid") {
     const headers = mediaHeaders(contentType, size);
     headers.set("Content-Range", `bytes */${size}`);
-    return withCors(request, new Response(null, { status: 416, headers }));
+    return new Response(null, { status: 416, headers });
   }
 
   if (method === "HEAD") {

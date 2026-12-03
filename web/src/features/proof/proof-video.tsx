@@ -54,10 +54,11 @@ export function ProofVideo({
       src={src}
       controls={controls}
       playsInline
+      crossOrigin="anonymous"
       autoPlay={autoPlay}
       muted={muted}
       loop={loop}
-      preload="metadata"
+      preload="auto"
       className={className}
       onEnded={onEnded}
     />
